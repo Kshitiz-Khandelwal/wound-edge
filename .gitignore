@@ -1,0 +1,38 @@
+# Dependencies & Build Artifacts
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Python Environments & Cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Datasets & Large Weights (keep .gitkeep)
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/annotations/*
+!datasets/annotations/.gitkeep
+models/segmentation/*
+!models/segmentation/.gitkeep
+models/fusion/*
+!models/fusion/.gitkeep
+storage/raw/*
+!storage/raw/.gitkeep
+storage/processed/*
+!storage/processed/.gitkeep
+database/*.db
+database/*.sqlite
