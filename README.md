@@ -1,152 +1,92 @@
-# WoundTrack-Edge AI
+# WoundTrack Edge
 
-> **Engineering & Demo Prototype** for non-invasive, multimodal longitudinal wound-healing trajectory monitoring.
+> **Research & Engineering Prototype** for standardized RGB wound-image capture, U-Net segmentation review, and longitudinal wound-area tracking.
 >
-> **Disclaimer:** This is an engineering prototype, **not** a clinically validated medical device or autonomous diagnostic/treatment system. Thermal, geometric, and AI outputs in the current demo are simulated/prototype values.
+> **Clinical Disclaimer:** WoundTrack Edge is an engineering and research prototype—**not** a clinically validated medical device. It must not be used for autonomous diagnosis, triage, or treatment decisions. Physical `cm²` values are presented only where calibration provenance is verified; otherwise measurements remain in pixels (`px²`).
 
 ---
 
-## 1. Project Overview
-WoundTrack-Edge is a prototype monitoring system designed to track wound-healing progression over time and highlight deviations from an expected healing trajectory using multimodal indicators (RGB imagery, thermal readings, capture distance/geometry, and Percentage Area Reduction — PAR) surfaced as `NORMAL`, `WATCH`, or `REVIEW` signals.
+## 1. Overview & Visual Identity
 
-## 2. Problem Statement
-Standard wound assessments rely on periodic manual visual inspection and ruler measurements, making longitudinal trend tracking inconsistent and making early divergence (e.g., stalled healing or thermal anomalies) easy to miss between visits.
+WoundTrack Edge is designed as a **Modern Clinical Field Journal** combining warm paper surfaces (`#F6F2E9`), terracotta accents (`#B85E46`), olive/sage status cues (`#78836B`), editorial serif headings, and a cohesive **Two-Crossing-Bandages** brand mark (`frontend/app/icon.svg`).
 
-## 3. Objectives
-- Provide a unified dashboard for longitudinal wound area, thermal, and capture-geometry tracking.
-- Compute Percentage Area Reduction (PAR) relative to baseline observations.
-- Surface interpretable review states (`NORMAL`, `WATCH`, `REVIEW`) for human-in-the-loop oversight.
-- Expose a clean FastAPI + Next.js architecture ready for future edge model and sensor integration.
+The platform supports two clearly separated demo experiences (selectable in the workspace sidebar):
+- **Doctor / Reviewer View:** Triage-first dashboard, pseudonymous subject management, 10 mm calibration verification, synchronized `Original / Mask / Overlay` inspection with zoom & split slider, longitudinal `CompareViewer`, scoped model analytics, and printable provenance reports.
+- **Patient / User View:** Plain-language wound journal, next follow-up reminder, simplified check-in history, and easy RGB photo upload without exposing raw internal model telemetry.
 
-## 4. Features (Implemented in Demo)
-- **Interactive Dashboard (`frontend/app/page.tsx`)**:
-  - KPI cards for Wound Area (`cm²`), Mean Thermal (`°C`), Capture Distance (`mm`), and PAR (`%`).
-  - SVG Healing Trajectory chart across longitudinal observations (`OBS-001`–`OBS-005`).
-  - Review Signal panel (`WATCH` / `NORMAL`) with checklist indicators.
-  - Latest Multimodal Evidence cards (RGB vision, Thermal, Geometry).
-  - Interactive Observation History selector and "New observation" upload modal UI.
-  - Navigation tabs (`Overview`, `Observations`, `Trajectory`, `Review`, `Reports`).
-- **FastAPI Backend (`backend/main.py`)**:
-  - `GET /api/health` — service health check.
-  - `GET /api/observations` — returns longitudinal demo observations (`OBS-001`–`OBS-005`).
-  - `POST /api/observations` — calculates PAR against baseline (`10.8 cm²`) and returns `NORMAL` or `REVIEW` state.
-  - `POST /api/analyze` — accepts an uploaded image file and returns a prototype segmentation/thermal/geometry JSON response.
-- **Containerization**: `docker-compose.yml` with `backend/Dockerfile` and `frontend/Dockerfile`.
+---
 
-## 5. System Architecture
-```text
-Capture (RGB + Thermal + Distance)
-   │
-   ▼
-Backend API (FastAPI :8000) ──► /api/health, /api/observations, /api/analyze
-   │
-   ▼
-Frontend Dashboard (Next.js :3000) ──► Trajectory Chart, KPIs, Review Signal, History
-```
+## 2. Implemented Routes (`frontend/app/`)
 
-Planned AI pipeline stages (see `ai/README.md` and `docs/ARCHITECTURE.md`):
-`Capture → Segment → Measure → Fuse → Track over time → Detect deviation → Review`
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Public landing page: editorial hero, 3-step workflow (`Capture → Analyze → Review`), scroll-driven 5-stage healing story, Latest Analysis showcase, verified architecture summary, and research-prototype disclosures. |
+| `/dashboard` | Role-adaptive workspace home: **Reviewer Dashboard** (4 summary cards, recent assessments, follow-ups due, observed area trend) or **Patient Wound Journal**. |
+| `/patients` | Searchable & filterable pseudonymous subject list (`PT-0104`, etc.), protected-data pattern (no thumbnails in list), wound history drawer, and add-subject dialog. |
+| `/assessment` | Two-step capture/upload workflow with immediate `FileReader` image preview, pixel dimensions, `Remove / Replace`, webcam capture with permission-denied fallback, 10 mm marker verification or uncalibrated opt-in, and sequential analysis progress. |
+| `/review` | Dominant `ImageCanvas` (`Original`, `Mask`, `Overlay`, `Opacity`, `Split view`, `Zoom / Reset zoom`), measurement facts rail with plain-language explanations, and overlay-review save gate. |
+| `/follow-up` | Same-wound visit timeline and lockable side-by-side `CompareViewer` with observed area delta and reviewer flag. |
+| `/analytics` | Dataset-scoped model & system evaluation metrics (Lower Limb V3, CO2Wounds subset, SurgWound) with explicit empty state—zero stale hardcoded scores. |
+| `/reports` | Audit-friendly printable research summary with calibration provenance and prototype disclaimer. |
+| `/settings` | Live FastAPI `/api/health` integration check with timestamp & retry path, model versions, and retention/display preferences. |
 
-## 6. Technology Stack
-- **Frontend**: Next.js `16.3.8` (App Router, Turbopack), React `19.2.0`, TypeScript `^5.0.0`, Tailwind CSS `^4.0.0`, `lucide-react` `^0.468.0`
-- **Backend**: Python, FastAPI, Uvicorn, Pydantic, `python-multipart`
-- **DevOps**: Docker & Docker Compose
+---
 
-## 7. Directory Structure
-```text
-WoundTrack_Edge_AI/
-├── ai/                  # Planned AI pipeline documentation (README.md)
-├── backend/             # FastAPI application (main.py, requirements.txt, Dockerfile)
-├── database/            # Database directory (.gitkeep)
-├── datasets/            # Raw & annotated dataset placeholders (.gitkeep)
-├── deployment/          # Deployment configs (.gitkeep)
-├── docs/                # Architecture documentation (ARCHITECTURE.md)
-├── frontend/            # Next.js 16 + TypeScript + Tailwind CSS dashboard
-├── models/              # Segmentation & fusion model weights placeholders (.gitkeep)
-├── scripts/             # Utility scripts (.gitkeep)
-├── storage/             # Raw & processed media placeholders (.gitkeep)
-├── tests/               # Test directory (.gitkeep)
-├── .env.example         # Example environment variables
-├── .gitignore           # Excludes node_modules, .next, .venv, .env, datasets, models
-├── docker-compose.yml   # Multi-service orchestration (backend + frontend)
-└── README.md
-```
+## 3. Backend API Integration (`backend/main.py`)
 
-## 8. Installation Instructions
+The FastAPI backend (`:8000`) is preserved unchanged and exposes:
+- `GET /api/health` — Service status check
+- `GET /api/observations` — Longitudinal observations
+- `POST /api/observations` — Persist observation & compute PAR
+- `POST /api/analyze` — Analyze uploaded RGB wound image
+
+When the backend is offline, `frontend/lib/api.ts` switches to an isolated, internally consistent demo-data layer and surfaces an explicit **`DEMO DATA — NOT CONNECTED TO LIVE BACKEND`** banner.
+
+---
+
+## 4. Verified Visual Assets (`frontend/public/assets/`)
+
+All external photographs were downloaded locally from **Wikimedia Commons** with verified open licenses (`CC BY 4.0`, `CC BY-SA 4.0`, `CC BY-SA 3.0`, `Attribution`)—no external hotlinks and no identifiable patient information. See [frontend/public/assets/ASSET_MANIFEST.md](frontend/public/assets/ASSET_MANIFEST.md) and [docs/ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md).
+
+---
+
+## 5. Documentation (`docs/`)
+
+- [docs/REDESIGN_AUDIT.md](docs/REDESIGN_AUDIT.md) — Pre-redesign audit of architecture, backend contracts, and gaps
+- [docs/PLANNING_AND_DESIGN_DIRECTION.md](docs/PLANNING_AND_DESIGN_DIRECTION.md) — Initial unslop audit, color system, and page-by-skill plan
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — Clinical Field Journal tokens, typography, and Two-Crossing-Bandages mark
+- [docs/ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md) — License-verified asset provenance
+- [docs/LANDING_PAGE_IMPLEMENTATION.md](docs/LANDING_PAGE_IMPLEMENTATION.md) — Landing page & scroll-driven healing story spec
+- [docs/WORKSPACE_IMPLEMENTATION.md](docs/WORKSPACE_IMPLEMENTATION.md) — Collapsible shell, role views, and workspace pages
+- [docs/ANIMATION_SPECIFICATION.md](docs/ANIMATION_SPECIFICATION.md) — Scroll story, reduced-motion, and transition rules
+- [docs/API_INTEGRATION_NOTES.md](docs/API_INTEGRATION_NOTES.md) — FastAPI endpoints & demo fallback architecture
+- [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md) & [frontend/UI_TEST_CHECKLIST.md](frontend/UI_TEST_CHECKLIST.md) — Verification checklists
+- [docs/IMPLEMENTATION_CHANGELOG.md](docs/IMPLEMENTATION_CHANGELOG.md) — Phased implementation log
+
+---
+
+## 6. Getting Started
+
 ### Prerequisites
-- Node.js 20+ (tested on `v24.16.0`) and `npm`
-- Python 3.11+ (tested on `3.14.5`)
-- Optional: Docker & Docker Compose
+- **Node.js 20+** and `npm`
+- **Python 3.11+** (optional, for the FastAPI backend)
 
-### Backend
-```bash
-cd backend
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-### Frontend
+### Run Frontend
 ```bash
 cd frontend
 npm install
-```
-
-## 9. Setup Instructions
-Copy `.env.example` to `.env` if customizing ports or API URLs:
-```bash
-cp .env.example .env
-```
-
-Start both services locally (two terminals):
-```bash
-# Terminal 1 — Backend
-cd backend
-uvicorn main:app --reload --port 8000
-
-# Terminal 2 — Frontend
-cd frontend
 npm run dev
+# Production build:
+npm run lint && npx tsc --noEmit && npm run build && npm run start
 ```
-Or with Docker Compose:
+Open **http://localhost:3000**.
+
+### Run Backend (Optional)
 ```bash
-docker compose up --build
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
-
-## 10. Environment Variables
-See `.env.example`:
-- `NEXT_PUBLIC_API_URL` (optional, default `http://localhost:8000`)
-- `BACKEND_PORT` (optional, default `8000`)
-- `FRONTEND_PORT` (optional, default `3000`)
-
-## 11. API Documentation
-| Method | Endpoint | Description | Request | Sample Response |
-|---|---|---|---|---|
-| `GET` | `/api/health` | Health check | — | `{"status":"ok","service":"WoundTrack Edge AI"}` |
-| `GET` | `/api/observations` | List demo observations | — | `{"items":[...]}` |
-| `POST` | `/api/observations` | Compute PAR & state | `Observation` JSON (`patient_id`, `wound_id`, `area_cm2`, `temperature_c`, `distance_mm`, `quality`, `note`) | `{"id":"OBS-006","area":6.5,"par":39.8,"state":"NORMAL","created_at":"..."}` |
-| `POST` | `/api/analyze` | Prototype image analysis | `multipart/form-data` (`file`) | `{"filename":"...","segmentation":{"status":"prototype",...},"monitoring_state":"WATCH",...}` |
-
-## 12. Demo Instructions
-1. Start the backend on `http://localhost:8000` and frontend on `http://localhost:3000`.
-2. Open `http://localhost:3000` in a browser.
-3. Click through observations in **Observation history** (`OBS-001` to `OBS-005`) to inspect KPI updates.
-4. Click **New observation** to open the image capture/upload modal.
-5. Verify backend endpoints directly via `http://localhost:8000/docs` (Swagger UI).
-
-## 13. Screenshots
-*No static screenshots are currently committed in this repository.*
-
-## 14. Limitations
-- **Simulated Data**: Both frontend (`OBS-001`–`OBS-005`) and backend (`/api/observations`, `/api/analyze`) currently serve simulated/prototype values rather than live database records or trained ML inference.
-- **Disconnected Frontend-Backend Upload**: The frontend upload modal is a UI prototype and does not yet submit `multipart/form-data` to `POST /api/analyze`.
-- **Empty Model/Dataset Directories**: `models/`, `datasets/`, `database/`, and `tests/` currently contain `.gitkeep` placeholders.
-- **Not Clinically Validated**: Intended solely for engineering demonstration and architecture prototyping.
-
-## 15. Future Improvements
-1. Connect frontend upload modal and observation history to live FastAPI endpoints (`NEXT_PUBLIC_API_URL`).
-2. Integrate trained wound segmentation (`models/segmentation/`) and multimodal fusion (`models/fusion/`) models.
-3. Add persistent SQLite/PostgreSQL storage in `database/` for longitudinal patient/wound records.
-4. Add automated `pytest` backend suite in `tests/` and resolve the ESLint `react/no-unescaped-entities` check in `frontend/app/page.tsx`.
-5. Integrate calibrated RGB + thermal + ToF distance edge hardware capture.

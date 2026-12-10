@@ -1,16 +1,467 @@
-"use client";
-import {useState} from "react";
-import {Activity,ArrowUpRight,Bell,CalendarDays,Camera,CheckCircle2,ChevronRight,CircleGauge,Cloud,FileText,HeartPulse,Layers3,Menu,Ruler,ScanLine,ShieldCheck,Thermometer,Upload,UserRound,X,Zap} from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Camera,
+  CheckCircle2,
+  Database,
+  GitCompare,
+  Layers,
+  ScanLine,
+  ShieldAlert,
+} from "lucide-react";
+import { BandageMark } from "@/components/layout/AppShell";
+import { HealingStorySection } from "@/components/landing/HealingStorySection";
+import {
+  CalibrationStatus,
+  PrototypeBanner,
+  StatusBadge,
+} from "@/components/ui/primitives";
+import { ImageCanvas } from "@/components/wound/ImageCanvas";
 
-const data=[
-{id:"OBS-001",date:"01 Sep",area:10.8,temp:33.9,distance:118,par:0,state:"NORMAL"},
-{id:"OBS-002",date:"08 Sep",area:9.9,temp:33.5,distance:119,par:8.3,state:"NORMAL"},
-{id:"OBS-003",date:"15 Sep",area:8.7,temp:33.2,distance:120,par:19.4,state:"NORMAL"},
-{id:"OBS-004",date:"22 Sep",area:7.9,temp:33.0,distance:120,par:26.9,state:"NORMAL"},
-{id:"OBS-005",date:"29 Sep",area:7.2,temp:32.8,distance:121,par:33.3,state:"WATCH"}];
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen bg-linen text-[#30241F]">
+      {/* Sticky Field-Journal Header */}
+      <header className="sticky top-0 z-30 border-b border-[#DFD5C5] bg-[#F6F2E9]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 md:px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <BandageMark size={30} />
+            <span className="text-base font-bold tracking-tight text-[#30241F]">
+              WoundTrack Edge
+            </span>
+          </Link>
 
-function Badge({state}:{state:string}){return <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-widest ${state==="NORMAL"?"text-emerald-300 bg-emerald-400/10 border-emerald-400/20":"text-amber-300 bg-amber-400/10 border-amber-400/20"}`}>{state}</span>}
-function Metric({icon:Icon,label,value,unit,delta}:{icon:any,label:string,value:string,unit?:string,delta?:string}){return <div className="glass rounded-2xl p-5 transition hover:-translate-y-1 hover:border-cyan-300/20"><div className="flex justify-between"><div className="rounded-xl bg-white/5 p-2.5 text-cyan-300"><Icon size={18}/></div><span className="text-xs text-emerald-300">{delta}</span></div><p className="mt-5 text-xs uppercase tracking-[.18em] text-slate-500">{label}</p><p className="mt-1 text-2xl font-semibold">{value} <span className="text-sm text-slate-500">{unit}</span></p></div>}
-function Chart(){return <div className="relative h-64 rounded-2xl bg-black/10 p-2"><svg viewBox="0 0 520 180" className="h-full w-full"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4de1c1" stopOpacity=".28"/><stop offset="100%" stopColor="#4de1c1" stopOpacity="0"/></linearGradient></defs>{[30,70,110,150].map(y=><line key={y} x1="20" x2="510" y1={y} y2={y} stroke="white" strokeOpacity=".06"/>)}<polygon points="20,150 115,126 210,92 305,70 400,53 495,37 495,170 20,170" fill="url(#fill)"/><polyline points="20,150 115,126 210,92 305,70 400,53 495,37" fill="none" stroke="#4de1c1" strokeWidth="3" strokeLinecap="round"/>{[[20,150],[115,126],[210,92],[305,70],[400,53],[495,37]].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="#07111f" stroke="#4de1c1" strokeWidth="2"/>)}</svg><div className="absolute bottom-2 left-4 right-4 flex justify-between text-[10px] text-slate-500">{data.map(x=><span key={x.id}>{x.date.split(" ")[0]}</span>)}</div></div>}
-function Modal({close}:{close:()=>void}){const [file,setFile]=useState("");return <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-5 backdrop-blur-sm"><div className="glass fade-up w-full max-w-xl rounded-3xl p-7"><div className="flex justify-between"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">New observation</p><h2 className="mt-2 text-2xl font-semibold">Capture wound image</h2></div><button onClick={close} className="rounded-full bg-white/5 p-2"><X/></button></div><label className="mt-7 block cursor-pointer rounded-2xl border border-dashed border-white/10 bg-black/10 p-12 text-center hover:border-cyan-300/40"><div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-cyan-300/10 text-cyan-300"><Upload/></div><p className="mt-4 font-medium">{file||"Choose an RGB wound image"}</p><p className="mt-2 text-sm text-slate-500">PNG or JPG · standardized capture recommended</p><input type="file" accept="image/*" className="hidden" onChange={e=>setFile(e.target.files?.[0]?.name||"")}/></label><div className="mt-5 flex justify-end gap-3"><button onClick={close} className="rounded-xl px-4 py-3 text-sm text-slate-400">Cancel</button><button onClick={close} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950">Analyze observation</button></div></div></div>}
-export default function Home(){const [modal,setModal]=useState(false);const [selected,setSelected]=useState(data[4]);const [tab,setTab]=useState("Overview");return <main className="min-h-screen"><aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 border-r border-white/5 bg-[#081321]/85 p-5 backdrop-blur-xl lg:block"><div className="flex items-center gap-3 px-2 py-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-blue-400 text-slate-950"><HeartPulse/></div><div><p className="font-bold">WoundTrack</p><p className="text-[10px] uppercase tracking-[.2em] text-cyan-300">Edge AI</p></div></div><nav className="mt-10 space-y-1">{["Overview","Observations","Trajectory","Review","Reports"].map((x,i)=>{const I=[CircleGauge,Camera,Activity,ShieldCheck,FileText][i];return <button key={x} onClick={()=>setTab(x)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm ${tab===x?"bg-white/8 text-white":"text-slate-500 hover:bg-white/5"}`}><I size={17}/>{x}</button>})}</nav><div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-cyan-300/10 bg-cyan-300/5 p-4"><div className="flex gap-2 text-cyan-300"><Cloud size={15}/><span className="text-xs font-semibold">Edge synced</span></div><p className="mt-2 text-[11px] text-slate-500">Latest device sync · 29 Sep 2026</p></div></aside><section className="lg:ml-64"><header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-white/5 bg-[#07111f]/75 px-5 backdrop-blur-xl md:px-8"><div className="flex items-center gap-3"><button className="rounded-xl bg-white/5 p-2 lg:hidden"><Menu/></button><div><p className="text-xs text-slate-500">Patient workspace</p><p className="font-semibold">Wound #WT-1048</p></div></div><div className="flex items-center gap-3"><button className="relative rounded-xl bg-white/5 p-2.5"><Bell size={18}/><span className="pulse-dot absolute right-1 top-1 h-2 w-2 rounded-full bg-cyan-300"/></button><div className="hidden items-center gap-2 rounded-xl bg-white/5 px-3 py-2 sm:flex"><UserRound size={16} className="text-cyan-300"/>Clinician</div></div></header><div className="mx-auto max-w-7xl p-5 md:p-8"><div className="fade-up flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><div className="mb-3 flex items-center gap-2 text-xs text-slate-500"><CalendarDays size={14}/> Monitoring since 01 Sep 2026</div><h1 className="text-3xl font-semibold md:text-4xl">Good evening, clinician.</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">A multimodal view of the wound&apos;s trajectory — visual, thermal, geometric and longitudinal evidence in one place.</p></div><button onClick={()=>setModal(true)} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-xl shadow-cyan-300/10 hover:bg-cyan-200"><Zap size={16}/> New observation <ArrowUpRight size={16}/></button></div><div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><Metric icon={ScanLine} label="Wound area" value={selected.area.toFixed(1)} unit="cm²" delta="↓ 33.3%"/><Metric icon={Thermometer} label="Mean thermal" value={selected.temp.toFixed(1)} unit="°C" delta="stable"/><Metric icon={Ruler} label="Capture distance" value={String(selected.distance)} unit="mm" delta="calibrated"/><Metric icon={Layers3} label="PAR" value={selected.par.toFixed(1)} unit="%" delta="from baseline"/></div><div className="mt-6 grid gap-6 xl:grid-cols-[1.65fr_1fr]"><div className="glass glow rounded-3xl p-6 fade-up"><div className="flex justify-between"><div><div className="flex gap-2"><Activity size={17} className="text-cyan-300"/><h2 className="font-semibold">Healing trajectory</h2></div><p className="mt-1 text-xs text-slate-500">Estimated wound area across standardized observations</p></div><Badge state={selected.state}/></div><div className="mt-5 flex justify-between"><div><span className="text-3xl font-semibold">−33.3%</span><p className="text-xs text-slate-500">area change from baseline</p></div><div className="text-right text-xs text-slate-500">Last 30 days<br/><span className="text-slate-300">5 observations</span></div></div><div className="mt-5"><Chart/></div></div><div className="glass rounded-3xl p-6 fade-up"><div className="flex justify-between"><div><h2 className="font-semibold">Review signal</h2><p className="mt-1 text-xs text-slate-500">Decision-support summary</p></div><ShieldCheck className="text-cyan-300"/></div><div className="mt-7 rounded-2xl border border-amber-300/15 bg-amber-300/5 p-5"><div className="flex items-center gap-3"><div className="h-3 w-3 rounded-full bg-amber-300 shadow-lg"/><span className="font-bold text-amber-200">WATCH</span></div><p className="mt-3 text-sm leading-6 text-slate-300">Trajectory is improving, but the latest observation deserves review.</p></div><div className="mt-5 space-y-3">{[["Visual area trend","Improving"],["Thermal consistency","Stable"],["Geometry quality","High"],["Observation completeness","96%"]].map(([a,b])=><div key={a} className="flex justify-between border-b border-white/5 pb-3 text-sm"><span className="text-slate-500">{a}</span><span className="text-emerald-300">{b}</span></div>)}</div><button onClick={()=>setTab("Review")} className="mt-5 flex w-full justify-center gap-2 rounded-xl bg-white/7 py-3 text-sm font-semibold">Open review <ChevronRight size={15}/></button></div></div><div className="mt-6 grid gap-6 lg:grid-cols-3"><div className="glass rounded-3xl p-6 lg:col-span-2"><div className="flex justify-between"><div><h2 className="font-semibold">Latest multimodal evidence</h2><p className="mt-1 text-xs text-slate-500">Observation {selected.id} · 29 Sep 2026</p></div><Badge state="NORMAL"/></div><div className="mt-5 grid gap-4 md:grid-cols-3">{[{I:Camera,t:"RGB vision",v:"7.2 cm²",s:"segmented region"},{I:Thermometer,t:"Thermal",v:"32.8 °C",s:"mean surface"},{I:Ruler,t:"Geometry",v:"121 mm",s:"capture distance"}].map(({I,t,v,s})=><div key={t} className="group rounded-2xl border border-white/6 bg-black/10 p-5 transition hover:-translate-y-1 hover:bg-white/[.04]"><div className="flex justify-between"><I size={18} className="text-cyan-300"/><CheckCircle2 size={15} className="text-emerald-300"/></div><p className="mt-7 text-xs text-slate-500">{t}</p><p className="mt-1 text-xl font-semibold">{v}</p><p className="mt-1 text-[11px] text-slate-600">{s}</p></div>)}</div></div><div className="glass rounded-3xl p-6"><div className="flex justify-between"><h2 className="font-semibold">Observation history</h2><span className="text-xs text-slate-500">5 total</span></div><div className="mt-4 space-y-2">{data.slice().reverse().map(o=><button key={o.id} onClick={()=>setSelected(o)} className={`w-full rounded-xl p-3 text-left ${selected.id===o.id?"bg-white/8":"hover:bg-white/5"}`}><div className="flex justify-between"><span className="text-xs font-semibold">{o.date}</span><Badge state={o.state}/></div><div className="mt-2 flex justify-between text-xs"><span className="text-slate-500">{o.id}</span><span>{o.area} cm²</span></div></button>)}</div></div></div><div className="mt-8 rounded-2xl border border-white/5 bg-white/[.02] p-4 text-center text-[11px] text-slate-600">WoundTrack Edge AI · Engineering prototype · Review-oriented monitoring only · Not for autonomous diagnosis, treatment or clinical decision-making.</div></div></section>{modal&&<Modal close={()=>setModal(false)}/>}</main>}
+          <nav
+            aria-label="Landing sections"
+            className="hidden items-center gap-6 text-sm font-medium text-[#6B5B53] md:flex"
+          >
+            <a href="#how-it-works" className="hover:text-[#30241F]">
+              How It Works
+            </a>
+            <a href="#technology" className="hover:text-[#30241F]">
+              Technology
+            </a>
+            <a href="#analysis-showcase" className="hover:text-[#30241F]">
+              Analysis
+            </a>
+            <a href="#validation" className="hover:text-[#30241F]">
+              Validation
+            </a>
+          </nav>
+
+          <Link
+            href="/dashboard"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-[#FFFFFF] transition-ui hover:bg-[#934632]"
+          >
+            <span>Open Workspace</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </header>
+
+      <main>
+        {/* Editorial Hero Section */}
+        <section className="mx-auto max-w-[1240px] px-4 py-8 md:px-6 md:py-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Left Editorial Column */}
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#DFD5C5] bg-[#EFE7DA] px-3 py-1 text-xs font-semibold text-[#30241F]">
+                Clinical Computer Vision · Research Prototype
+              </span>
+
+              <h1 className="font-editorial mt-4 text-4xl font-bold leading-[1.12] tracking-tight text-[#30241F] sm:text-5xl">
+                Every wound has a story. Track every change.
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6B5B53]">
+                WoundTrack Edge transforms standard camera images into structured
+                wound observations using computer vision, U-Net segmentation,
+                and longitudinal measurement.
+              </p>
+
+              <div className="mt-5">
+                <PrototypeBanner />
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-ui hover:bg-[#934632]"
+                >
+                  <span>Open Workspace</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-[#934632] underline-offset-4 hover:underline"
+                >
+                  See how it works
+                </a>
+              </div>
+            </div>
+
+            {/* Right Clinical Field-Journal Composition */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-[14px] border border-[#DFD5C5] bg-[#FFFFFF] p-4 shadow-[0_8px_24px_rgba(48,36,31,0.08)]">
+                {/* Restrained scrapbook tape accent */}
+                <div
+                  aria-hidden="true"
+                  className="journal-tape absolute -top-2.5 right-8 h-5 w-20 rotate-2 rounded-[2px]"
+                />
+
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6B5B53]">
+                      Field Journal Entry · Demonstration Sample
+                    </p>
+                    <p className="text-sm font-bold text-[#30241F]">
+                      Standard RGB + Segmentation Overlay Preview
+                    </p>
+                  </div>
+                  <StatusBadge state="DEMO" labelOverride="Demo sample" />
+                </div>
+
+                <ImageCanvas
+                  imageSrc="/assets/clinical/wound-photography/arm-abrasion-day0.jpg"
+                  alt="Authentic clinical abrasion photograph with demonstration segmentation overlay"
+                  showCompareToggle={false}
+                  caption="Authentic clinical demonstration photo (Wikimedia CC BY-SA 3.0). Switch Original, Mask, or Overlay."
+                />
+
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-3">
+                    <p className="text-xs text-[#6B5B53]">Bandage motif</p>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/assets/brand/bandages/adhesive-bandage.jpg"
+                        alt="Adhesive bandage texture reference"
+                        className="h-8 w-8 rounded object-cover"
+                      />
+                      <span className="text-xs font-semibold text-[#30241F]">
+                        Care log
+                      </span>
+                    </div>
+                  </div>
+                  <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-3">
+                    <p className="text-xs text-[#6B5B53]">Segmentation</p>
+                    <p className="mt-1 text-sm font-bold text-[#30241F] tabular-nums">
+                      96% confidence
+                    </p>
+                    <p className="text-[11px] text-[#6B5B53]">Not a diagnosis</p>
+                  </div>
+                  <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-3">
+                    <p className="text-xs text-[#6B5B53]">Demo area</p>
+                    <p className="mt-1 text-sm font-bold text-[#30241F] tabular-nums">
+                      4.21 cm²
+                    </p>
+                    <p className="text-[11px] text-[#6B5B53]">Marker verified</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works: 3-Step Editorial Workflow */}
+        <section
+          id="how-it-works"
+          className="border-t border-[#DFD5C5] bg-[#FFFFFF] py-14"
+        >
+          <div className="mx-auto max-w-[1240px] px-4 md:px-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B85E46]">
+              Structured Workflow
+            </p>
+            <h2 className="font-editorial mt-1 text-2xl font-bold text-[#30241F] sm:text-3xl">
+              How WoundTrack Edge works
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B5B53]">
+              Three deliberate steps keep capture conditions, model estimates,
+              and human review transparent.
+            </p>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  step: "Step 1 — Capture",
+                  title: "Acquire a standard RGB image",
+                  body: "Capture via webcam or upload a photograph with consistent lighting and an optional 10 mm reference marker.",
+                  img: "/assets/clinical/dressings/medical-gauze.jpg",
+                  alt: "Medical gauze dressings for standardized wound care",
+                },
+                {
+                  step: "Step 2 — Analyze",
+                  title: "Run classification & U-Net segmentation",
+                  body: "The backend pipeline generates a predicted binary mask, pixel area, and bounding box coordinates.",
+                  img: "/assets/clinical/wound-photography/finger-abrasion.jpg",
+                  alt: "Clinical finger abrasion demonstration photograph",
+                },
+                {
+                  step: "Step 3 — Review",
+                  title: "Inspect overlay & record observation",
+                  body: "Review Original, Mask, and Overlay side by side. Measurements are explicitly labelled with calibration caveats.",
+                  img: "/assets/clinical/dressings/surgical-paper-tape.jpg",
+                  alt: "Surgical paper tape used in clinical wound documentation",
+                },
+              ].map((card) => (
+                <article
+                  key={card.step}
+                  className="overflow-hidden rounded-[12px] border border-[#DFD5C5] bg-[#F6F2E9]"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#DFD5C5] bg-[#EFE7DA]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={card.img}
+                      alt={card.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#B85E46]">
+                      {card.step}
+                    </p>
+                    <h3 className="mt-1 text-base font-bold text-[#30241F]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#6B5B53]">{card.body}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Scroll-Driven Healing Story */}
+        <HealingStorySection />
+
+        {/* Latest Analysis Showcase */}
+        <section
+          id="analysis-showcase"
+          className="border-t border-[#DFD5C5] bg-[#FFFFFF] py-14"
+        >
+          <div className="mx-auto max-w-[1240px] px-4 md:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#B85E46]">
+                  Transparent Model Output
+                </p>
+                <h2 className="font-editorial mt-1 text-2xl font-bold text-[#30241F] sm:text-3xl">
+                  Latest analysis showcase
+                </h2>
+              </div>
+              <StatusBadge state="DEMO" labelOverride="Demonstration values" />
+            </div>
+
+            <div className="mt-8 grid gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <ImageCanvas
+                  imageSrc="/assets/clinical/wound-photography/finger-abrasion.jpg"
+                  alt="Demonstration RGB wound photograph with segmentation overlay"
+                  caption="Demonstration output: toggle Original, Mask, Overlay, or Zoom to inspect boundary alignment."
+                />
+              </div>
+
+              <div className="space-y-4 rounded-[12px] border border-[#DFD5C5] bg-[#F6F2E9] p-5 lg:col-span-5">
+                <h3 className="text-base font-bold text-[#30241F]">
+                  Explained measurements
+                </h3>
+
+                <div className="space-y-3 text-sm">
+                  <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] p-3.5">
+                    <p className="text-xs text-[#6B5B53]">
+                      Segmentation confidence
+                    </p>
+                    <p className="text-base font-bold text-[#30241F] tabular-nums">
+                      96% — demonstration value
+                    </p>
+                    <p className="mt-1 text-xs text-[#6B5B53]">
+                      Model confidence in the predicted wound boundary; not a
+                      clinical diagnosis.
+                    </p>
+                  </div>
+
+                  <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] p-3.5">
+                    <p className="text-xs text-[#6B5B53]">
+                      Estimated wound region
+                    </p>
+                    <p className="text-base font-bold text-[#30241F] tabular-nums">
+                      4.21 cm² — demonstration value
+                    </p>
+                    <p className="mt-1 text-xs text-[#6B5B53]">
+                      Physical cm² is shown only when calibration provenance is
+                      confirmed; otherwise pixel area (18,442 px²) is used.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] p-3">
+                      <p className="text-xs text-[#6B5B53]">Bounding box</p>
+                      <p className="text-sm font-bold text-[#30241F] tabular-nums">
+                        284 × 198 px
+                      </p>
+                    </div>
+                    <div className="rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] p-3">
+                      <p className="text-xs text-[#6B5B53]">Inference time</p>
+                      <p className="text-sm font-bold text-[#30241F] tabular-nums">
+                        0.38 s (demo)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <CalibrationStatus status="verified_marker" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Technology & Validation */}
+        <section
+          id="technology"
+          className="mx-auto max-w-[1240px] px-4 py-14 md:px-6"
+        >
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6 lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#B85E46]">
+                Verified Repository Architecture
+              </p>
+              <h2 className="font-editorial mt-1 text-2xl font-bold text-[#30241F]">
+                Built for inspectable research pipelines
+              </h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {[
+                  {
+                    icon: Camera,
+                    title: "Standard RGB capture",
+                    desc: "Webcam or file upload decoded to RGB without proprietary hardware.",
+                  },
+                  {
+                    icon: ScanLine,
+                    title: "ResNet-18 classification",
+                    desc: "Binary wound-versus-healthy baseline trained on Lower Limb V3.",
+                  },
+                  {
+                    icon: Layers,
+                    title: "U-Net segmentation",
+                    desc: "Produces binary mask, pixel area, and bounding box extents.",
+                  },
+                  {
+                    icon: Database,
+                    title: "Longitudinal storage",
+                    desc: "FastAPI observation endpoints linking repeat visits by wound ID.",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-4"
+                    >
+                      <Icon size={18} className="text-[#B85E46]" />
+                      <h3 className="mt-2 text-sm font-bold text-[#30241F]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-[#6B5B53]">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div
+              id="validation"
+              className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6 lg:col-span-5"
+            >
+              <div className="flex items-center gap-2 text-[#B85E46]">
+                <ShieldAlert size={20} aria-hidden="true" />
+                <h2 className="font-editorial text-2xl font-bold text-[#30241F]">
+                  Validation &amp; limitations
+                </h2>
+              </div>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#6B5B53]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#78836B]"
+                  />
+                  <span>
+                    <strong className="text-[#30241F]">
+                      Research prototype:
+                    </strong>{" "}
+                    Not clinically validated or cleared for diagnosis, triage,
+                    or treatment decisions.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <GitCompare
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#78836B]"
+                  />
+                  <span>
+                    <strong className="text-[#30241F]">
+                      Calibration required:
+                    </strong>{" "}
+                    Physical cm² estimates require a verified reference marker
+                    on the wound plane.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Layers
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#78836B]"
+                  />
+                  <span>
+                    <strong className="text-[#30241F]">Human review:</strong>{" "}
+                    Every segmentation overlay and longitudinal delta requires
+                    reviewer confirmation.
+                  </span>
+                </li>
+              </ul>
+
+              <div className="mt-6 rounded-[10px] border border-[#DFD5C5] bg-[#EFE7DA] p-4">
+                <p className="text-sm font-bold text-[#30241F]">
+                  Start with an observation.
+                </p>
+                <p className="mt-1 text-xs text-[#6B5B53]">
+                  Switch between Doctor/Reviewer and Patient demo views inside
+                  the workspace.
+                </p>
+                <Link
+                  href="/dashboard"
+                  className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white hover:bg-[#934632]"
+                >
+                  <span>Open Workspace</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#DFD5C5] bg-[#FFFFFF] py-8">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-4 px-4 text-xs text-[#6B5B53] sm:flex-row sm:items-center md:px-6">
+          <div className="flex items-center gap-2.5">
+            <BandageMark size={22} />
+            <span className="font-semibold text-[#30241F]">
+              WoundTrack Edge
+            </span>
+            <span>· Research prototype — not clinically validated.</span>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/dashboard" className="hover:text-[#30241F]">
+              Workspace
+            </Link>
+            <Link href="/analytics" className="hover:text-[#30241F]">
+              Analytics
+            </Link>
+            <Link href="/reports" className="hover:text-[#30241F]">
+              Reports
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

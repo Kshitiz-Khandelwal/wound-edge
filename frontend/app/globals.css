@@ -1,4 +1,126 @@
 @import "tailwindcss";
-:root{--bg:#07111f;--text:#edf6ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,rgba(77,225,193,.12),transparent 28%),radial-gradient(circle at 90% 10%,rgba(98,169,255,.12),transparent 25%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-button{font:inherit}.glass{background:linear-gradient(135deg,rgba(18,35,58,.82),rgba(9,20,35,.72));border:1px solid rgba(148,163,184,.14);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.18)}.glow{box-shadow:0 0 40px rgba(77,225,193,.1)}.fade-up{animation:fadeUp .65s ease both}.pulse-dot{animation:pulse 2s infinite}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(77,225,193,.35)}50%{box-shadow:0 0 0 8px rgba(77,225,193,0)}}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#24384f;border-radius:10px}
+
+:root {
+  --bg-canvas: #F6F2E9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFE7DA;
+  --ink-primary: #30241F;
+  --ink-muted: #6B5B53;
+  --accent-terracotta: #B85E46;
+  --accent-terracotta-hover: #934632;
+  --accent-terracotta-soft: #F5E6E1;
+  --accent-olive: #78836B;
+  --accent-olive-soft: #ECF0E8;
+  --status-verified: #2F7A61;
+  --status-verified-soft: #EAF4EF;
+  --status-attention: #A66B16;
+  --status-attention-soft: #FDF3E7;
+  --status-error: #B42318;
+  --status-error-soft: #FEECEB;
+  --border-subtle: #DFD5C5;
+  --shadow-card: 0 8px 24px rgba(48, 36, 31, 0.06);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+/* Subtle clinical field-journal paper grain <= 4% opacity */
+.bg-linen {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(rgba(48, 36, 31, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(184, 94, 70, 0.02) 1px, transparent 0);
+  background-size: 18px 18px, 31px 31px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Restrained scrapbook tape accent */
+.journal-tape {
+  background-color: rgba(239, 231, 218, 0.85);
+  border: 1px solid rgba(223, 213, 197, 0.9);
+  box-shadow: 0 1px 2px rgba(48, 36, 31, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-terracotta-soft);
+  color: var(--ink-primary);
+}
+
+.transition-ui {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chart-line-reveal {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  animation: drawLine 240ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1C5B4;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8A996;
+}

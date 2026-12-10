@@ -1,0 +1,50 @@
+[
+  {
+    "file": "brand/bandages/adhesive-bandage.jpg",
+    "bytes": 308395,
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adhesive_bandage.jpg",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "file": "clinical/dressings/surgical-paper-tape.jpg",
+    "bytes": 283573,
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adhesive_surgical_paper_tape.jpg",
+    "width": 1200,
+    "height": 1190
+  },
+  {
+    "file": "clinical/dressings/medical-gauze.jpg",
+    "bytes": 247277,
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ThreeTypesOfGauze.JPG",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "clinical/wound-photography/arm-abrasion-day0.jpg",
+    "bytes": 463717,
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abrasion_wound_on_arm.jpg",
+    "width": 1200,
+    "height": 2134
+  },
+  {
+    "file": "clinical/wound-photography/finger-abrasion.jpg",
+    "bytes": 253316,
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Finger_abrasion.jpg",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "clinical/wound-photography/arm-abrasion-day2.jpg",
+    "bytes": 459662,
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abrasion_wound_on_arm_after_2_days.jpg",
+    "width": 1200,
+    "height": 2134
+  }
+]
