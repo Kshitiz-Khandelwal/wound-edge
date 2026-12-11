@@ -1,185 +1,304 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Flag, MessageSquarePlus } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
+import {
+  BackendErrorPanel,
+  BandageLoader,
+} from "@/components/feedback/BandageLoader";
 import { AppShell } from "@/components/layout/AppShell";
 import {
-  CalibrationStatus,
   EmptyState,
   PrototypeBanner,
   StatusBadge,
-  Toast,
 } from "@/components/ui/primitives";
-import { CompareViewer, Timeline } from "@/components/wound/WoundWidgets";
-import { DEMO_OBSERVATIONS } from "@/lib/api";
 import {
-  formatAreaDelta,
-  formatPhysicalArea,
-  formatShortDate,
-} from "@/lib/format";
-import type { ObservationRecord } from "@/lib/types";
+  ApiError,
+  fetchNearbyProviders,
+  fetchObservations,
+  fetchPatientWounds,
+  fetchWoundSchedule,
+} from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
+import {
+  DEMO_OBSERVATIONS,
+  DEMO_SCHEDULE,
+  DEMO_WOUNDS,
+} from "@/lib/demo-fixtures";
+import { formatShortDate } from "@/lib/format";
+import type {
+  ObservationDetail,
+  ProviderEntry,
+  WoundScheduleResponse,
+  WoundSummary,
+} from "@/lib/types";
 
 export default function FollowUpPage() {
-  // Filter longitudinal observations for PT-0104 / WD-03
-  const subjectHistory = DEMO_OBSERVATIONS.filter(
-    (o) => o.patientId === "PT-0104" && o.woundId === "WD-03"
-  );
-  const [selectedCurrent, setSelectedCurrent] = useState<ObservationRecord>(
-    subjectHistory[0]
-  );
-  const baseline = subjectHistory[subjectHistory.length - 1];
-  const [needsReviewer, setNeedsReviewer] = useState(
-    selectedCurrent.needsReviewer
-  );
-  const [followUpNote, setFollowUpNote] = useState(
-    selectedCurrent.note || ""
-  );
-  const [toast, setToast] = useState<string | null>(null);
+  const { user, isDemoMode } = useAuth();
+  const [wounds, setWounds] = useState<WoundSummary[]>([]);
+  const [selectedWoundId, setSelectedWoundId] = useState("");
+  const [schedule, setSchedule] = useState<WoundScheduleResponse | null>(null);
+  const [observations, setObservations] = useState<ObservationDetail[]>([]);
+  const [providers, setProviders] = useState<ProviderEntry[]>([]);
+  const [radiusKm, setRadiusKm] = useState(10);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  if (subjectHistory.length < 2) {
+  const loadData = useCallback(async () => {
+    if (!user) return;
+    if (isDemoMode) {
+      setWounds(DEMO_WOUNDS);
+      const wid = selectedWoundId || DEMO_WOUNDS[0]?.id || "";
+      setSelectedWoundId(wid);
+      setSchedule(DEMO_SCHEDULE);
+      setObservations(DEMO_OBSERVATIONS.filter((o) => o.wound_id === wid));
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      if (user.patient_id) {
+        const wRes = await fetchPatientWounds(user.patient_id);
+        setWounds(wRes.items);
+        const wid = selectedWoundId || wRes.items[0]?.id || "";
+        setSelectedWoundId(wid);
+        if (wid) {
+          const [sched, obs] = await Promise.all([
+            fetchWoundSchedule(wid),
+            fetchObservations({ wound_id: wid, limit: 20 }),
+          ]);
+          setSchedule(sched);
+          setObservations(obs.items);
+        }
+      } else {
+        const obs = await fetchObservations({ limit: 20 });
+        setObservations(obs.items);
+      }
+      try {
+        const prov = await fetchNearbyProviders({
+          lat: 13.1339,
+          lon: 77.5681,
+          radius_km: radiusKm,
+        });
+        setProviders(prov.items);
+      } catch {
+        setProviders([]);
+      }
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Unable to load follow-up schedule."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [user, isDemoMode, selectedWoundId, radiusKm]);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  if (!user) {
     return (
-      <AppShell title="Follow-up" context="Longitudinal visit comparison">
-        <EmptyState
-          icon={<MessageSquarePlus size={22} />}
-          title="No prior visit to compare"
-          description="At least two observations of the same wound ID are required to compare area change over time."
-          action={
-            <Link
-              href="/assessment"
-              className="inline-flex min-h-[44px] items-center rounded-[10px] bg-[#B85C43] px-4 text-sm font-semibold text-white"
-            >
-              Start follow-up capture
-            </Link>
-          }
-        />
+      <AppShell title="Follow-up & Schedule" context="Sign in required">
+        <div className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6 text-sm text-[#6B5B53]">
+          Please{" "}
+          <Link href="/login" className="font-semibold text-[#934632] underline">
+            sign in
+          </Link>{" "}
+          to view observation schedules and same-wound history.
+        </div>
       </AppShell>
     );
   }
 
-  const deltaText = formatAreaDelta(selectedCurrent.parPercent);
-  const currentArea = formatPhysicalArea(
-    selectedCurrent.areaCm2,
-    selectedCurrent.calibrationStatus
-  );
-  const baselineArea = formatPhysicalArea(
-    baseline.areaCm2,
-    baseline.calibrationStatus
-  );
-
   return (
     <AppShell
-      title="Follow-up & compare"
-      context={`${selectedCurrent.patientId} · ${selectedCurrent.woundId} · ${subjectHistory.length} recorded visits`}
-      action={
-        <Link
-          href="/assessment"
-          className="inline-flex min-h-[44px] items-center rounded-[10px] bg-[#B85C43] px-4 text-sm font-semibold text-white hover:bg-[#8F3F2D]"
-        >
-          Start follow-up
-        </Link>
-      }
+      title="Follow-up & Calendar"
+      context="Same-wound observation schedule, longitudinal timeline, and nearby directory"
     >
       <div className="space-y-6">
         <PrototypeBanner compact />
+        {error && (
+          <BackendErrorPanel message={error} onRetry={() => void loadData()} />
+        )}
+        {loading && <BandageLoader label="Loading schedule & history…" />}
 
-        {/* Headline delta banner without automated clinical claim */}
-        <div className="rounded-[12px] border border-[#E6DED5] bg-[#FFFFFF] p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#6E625B]">
-                Observed longitudinal change
-              </p>
-              <h2 className="mt-1 text-xl font-bold text-[#241B18] tabular-nums">
-                Area changed by {deltaText} since {formatShortDate(baseline.date)}
-              </h2>
-              <p className="mt-1 text-sm text-[#6E625B] tabular-nums">
-                Baseline: {baselineArea.primary} ({formatShortDate(baseline.date)}) →
-                Selected: {currentArea.primary} (
-                {formatShortDate(selectedCurrent.date)}). Delta is an observed
-                measurement and requires human review.
-              </p>
-            </div>
-            <StatusBadge
-              state={needsReviewer ? "WATCH" : "NORMAL"}
-              labelOverride={needsReviewer ? "Needs reviewer" : "Reviewed"}
-            />
+        {wounds.length > 0 && (
+          <div className="max-w-sm">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#6B5B53]">
+              Active wound
+              <select
+                value={selectedWoundId}
+                onChange={(e) => setSelectedWoundId(e.target.value)}
+                className="mt-1.5 min-h-[42px] w-full rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] px-3 text-sm font-medium text-[#30241F]"
+              >
+                {wounds.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-        </div>
+        )}
 
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Visit Timeline */}
-          <div className="space-y-4 lg:col-span-4">
-            <h3 className="text-base font-bold text-[#241B18]">
-              Visit timeline
-            </h3>
-            <Timeline
-              observations={subjectHistory}
-              selectedId={selectedCurrent.id}
-              onSelect={(obs) => {
-                setSelectedCurrent(obs);
-                setNeedsReviewer(obs.needsReviewer);
-                setFollowUpNote(obs.note || "");
-              }}
-            />
-            <CalibrationStatus
-              status={selectedCurrent.calibrationStatus}
-              method={selectedCurrent.calibrationMethod}
-            />
-          </div>
-
-          {/* Linked Compare Viewer + Reviewer Note */}
-          <div className="space-y-4 lg:col-span-8">
-            <CompareViewer prior={baseline} current={selectedCurrent} />
-
-            <div className="rounded-[12px] border border-[#E6DED5] bg-[#FFFFFF] p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-base font-bold text-[#241B18]">
-                  Follow-up review &amp; note
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setNeedsReviewer((v) => !v)}
-                  aria-pressed={needsReviewer}
-                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border px-3.5 text-xs font-semibold transition-ui ${
-                    needsReviewer
-                      ? "border-[#A66B16] bg-[#FDF3E7] text-[#A66B16]"
-                      : "border-[#E6DED5] bg-[#FFFFFF] text-[#241B18]"
-                  }`}
-                >
-                  <Flag size={14} />
-                  <span>
-                    {needsReviewer ? "Flagged: Needs reviewer" : "Flag for reviewer"}
-                  </span>
-                </button>
-              </div>
-
-              <textarea
-                rows={3}
-                value={followUpNote}
-                onChange={(e) => setFollowUpNote(e.target.value)}
-                aria-label="Follow-up observation note"
-                placeholder="Document capture angle, marker visibility, or visual observations..."
-                className="mt-3 w-full rounded-[10px] border border-[#E6DED5] p-3 text-sm"
-              />
-
-              <div className="mt-3 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setToast(`Updated follow-up review for ${selectedCurrent.id}`)
-                  }
-                  className="min-h-[44px] rounded-[10px] bg-[#B85C43] px-4 text-sm font-semibold text-white hover:bg-[#8F3F2D]"
-                >
-                  Save follow-up note
-                </button>
-              </div>
+          {/* Observation Calendar & Schedule */}
+          <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-4 lg:col-span-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-editorial text-base font-bold text-[#30241F]">
+                Observation schedule
+              </h2>
+              <Calendar size={18} className="text-[#B85E46]" />
             </div>
-          </div>
-        </div>
-      </div>
 
-      <Toast message={toast} onDismiss={() => setToast(null)} />
+            {!schedule || !schedule.configured ? (
+              <p className="text-sm text-[#6B5B53]">
+                {schedule?.message || "Observation schedule not configured."}
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-xs text-[#6B5B53]">
+                  Protocol:{" "}
+                  <strong className="text-[#30241F]">
+                    Every {schedule.schedule?.interval_days} days
+                  </strong>{" "}
+                  · Next due:{" "}
+                  <strong className="text-[#30241F] tabular-nums">
+                    {schedule.next_due_date
+                      ? formatShortDate(schedule.next_due_date)
+                      : "—"}
+                  </strong>
+                </p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {(schedule.slots ?? []).map((slot) => (
+                    <div
+                      key={slot.date}
+                      className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-2.5 text-xs"
+                    >
+                      <p className="font-semibold text-[#30241F] tabular-nums">
+                        {formatShortDate(slot.date)}
+                      </p>
+                      <div className="mt-1.5">
+                        <StatusBadge
+                          state={
+                            slot.status === "completed"
+                              ? "VERIFIED"
+                              : slot.status === "overdue"
+                              ? "REVIEW"
+                              : "WATCH"
+                          }
+                          labelOverride={slot.status}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Same-Wound History */}
+          <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-3 lg:col-span-6">
+            <h2 className="font-editorial text-base font-bold text-[#30241F]">
+              Same-wound observation history
+            </h2>
+            {observations.length === 0 ? (
+              <EmptyState
+                icon={<Calendar size={20} />}
+                title="No observations for this wound"
+                description="Submit an observation to start longitudinal tracking."
+              />
+            ) : (
+              <div className="divide-y divide-[#EFE7DA]">
+                {observations.map((obs) => (
+                  <div
+                    key={obs.id}
+                    className="flex items-center justify-between gap-2 py-2.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-semibold text-[#30241F] tabular-nums">
+                        {formatShortDate(obs.capture_timestamp)}
+                      </p>
+                      <p className="text-[#6B5B53]">
+                        Model: {obs.model_run?.execution_status ?? "unavailable"}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/analysis/${obs.id}`}
+                      className="font-semibold text-[#934632] hover:underline"
+                    >
+                      Open
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Nearby Medical Provider Directory */}
+        <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-editorial text-base font-bold text-[#30241F]">
+                Nearby medical provider directory (Informational only)
+              </h2>
+              <p className="text-xs text-[#6B5B53]">
+                Default center: BMS Institute of Technology and Management,
+                Avalahalli, Yelahanka, Bengaluru 560119
+              </p>
+            </div>
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#30241F]">
+              <span>Radius</span>
+              <select
+                value={radiusKm}
+                onChange={(e) => setRadiusKm(Number(e.target.value))}
+                className="min-h-[36px] rounded-[8px] border border-[#DFD5C5] bg-[#FFFFFF] px-2"
+              >
+                <option value={5}>5 km</option>
+                <option value={10}>10 km</option>
+                <option value={20}>20 km</option>
+              </select>
+            </label>
+          </div>
+
+          {providers.length === 0 ? (
+            <div className="flex items-center gap-2 rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-4 text-xs text-[#6B5B53]">
+              <MapPin size={15} className="shrink-0 text-[#B85E46]" />
+              <span>
+                No verified provider listings returned from backend directory
+                endpoint for this radius.
+              </span>
+            </div>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {providers.map((prov) => (
+                <div
+                  key={prov.id}
+                  className="rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-3 text-xs space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-bold text-[#30241F]">{prov.name}</p>
+                    <span className="tabular-nums text-[#6B5B53]">
+                      ~{prov.distance_km.toFixed(1)} km (straight-line)
+                    </span>
+                  </div>
+                  <p className="text-[#6B5B53]">
+                    {prov.category} · {prov.address}
+                  </p>
+                  <p className="text-[11px] text-[#6B5B53]">
+                    Source: {prov.source} · Status: {prov.listing_status}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </AppShell>
   );
 }

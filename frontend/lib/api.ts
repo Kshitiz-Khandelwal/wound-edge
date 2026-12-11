@@ -1,345 +1,440 @@
 import type {
-  AnalysisResponse,
-  DataSourceMeta,
+  AnalysisStreamEvent,
+  AuthTokenResponse,
+  AuthUser,
   HealthStatus,
-  ObservationRecord,
-  PatientRecord,
+  ObservationDetail,
+  PaginatedResponse,
+  PatientSummary,
+  ProviderEntry,
+  ReviewDecisionStatus,
+  WoundScheduleResponse,
+  WoundSummary,
 } from "./types";
 
-const API_BASE =
+export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
 
-export const DEMO_OBSERVATIONS: ObservationRecord[] = [
-  {
-    id: "OBS-005",
-    patientId: "PT-0104",
-    woundId: "WD-03",
-    date: "2026-09-29",
-    areaCm2: 4.21,
-    pixelArea: 18442,
-    boundingBox: "284 × 198 px",
-    parPercent: -62.5,
-    confidence: 0.96,
-    inferenceTimeSec: 0.38,
-    modelVersion: "U-Net-Binary v0.9-proto",
-    calibrationStatus: "verified_marker",
-    calibrationMethod: "10 mm fiducial marker (user verified)",
-    state: "WATCH",
-    needsReviewer: true,
-    note: "Observed area decreased relative to 01 Sep 2026 baseline; awaiting reviewer check of boundary overlay.",
-    imageLabel: "Distal lower limb site — standardized RGB",
-  },
-  {
-    id: "OBS-004",
-    patientId: "PT-0104",
-    woundId: "WD-03",
-    date: "2026-09-22",
-    areaCm2: 5.48,
-    pixelArea: 23980,
-    boundingBox: "312 × 224 px",
-    parPercent: -51.2,
-    confidence: 0.94,
-    inferenceTimeSec: 0.41,
-    modelVersion: "U-Net-Binary v0.9-proto",
-    calibrationStatus: "verified_marker",
-    calibrationMethod: "10 mm fiducial marker (user verified)",
-    state: "NORMAL",
-    needsReviewer: false,
-    note: "Consistent lighting and 90° capture plane.",
-    imageLabel: "Distal lower limb site — standardized RGB",
-  },
-  {
-    id: "OBS-003",
-    patientId: "PT-0103",
-    woundId: "WD-01",
-    date: "2026-09-15",
-    areaCm2: 7.86,
-    pixelArea: 34210,
-    boundingBox: "356 × 268 px",
-    parPercent: -27.2,
-    confidence: 0.91,
-    inferenceTimeSec: 0.39,
-    modelVersion: "U-Net-Binary v0.9-proto",
-    calibrationStatus: "verified_marker",
-    calibrationMethod: "10 mm fiducial marker (user verified)",
-    state: "NORMAL",
-    needsReviewer: false,
-    imageLabel: "Lateral malleolus site — standardized RGB",
-  },
-  {
-    id: "OBS-002",
-    patientId: "PT-0102",
-    woundId: "WD-02",
-    date: "2026-09-08",
-    areaCm2: null,
-    pixelArea: 21540,
-    boundingBox: "298 × 210 px",
-    parPercent: null,
-    confidence: 0.88,
-    inferenceTimeSec: 0.44,
-    modelVersion: "U-Net-Binary v0.9-proto",
-    calibrationStatus: "uncalibrated",
-    calibrationMethod: "No reference marker detected",
-    state: "REVIEW",
-    needsReviewer: true,
-    note: "Captured without calibration marker; pixel measurements recorded only.",
-    imageLabel: "Plantar margin site — uncalibrated RGB",
-  },
-  {
-    id: "OBS-001",
-    patientId: "PT-0104",
-    woundId: "WD-03",
-    date: "2026-09-01",
-    areaCm2: 11.23,
-    pixelArea: 48920,
-    boundingBox: "418 × 310 px",
-    parPercent: 0,
-    confidence: 0.93,
-    inferenceTimeSec: 0.42,
-    modelVersion: "U-Net-Binary v0.9-proto",
-    calibrationStatus: "verified_marker",
-    calibrationMethod: "10 mm fiducial marker (user verified)",
-    state: "NORMAL",
-    needsReviewer: false,
-    note: "Baseline research observation.",
-    imageLabel: "Distal lower limb site — baseline RGB",
-  },
-];
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  isNetworkError: boolean;
 
-export const DEMO_PATIENTS: PatientRecord[] = [
-  {
-    id: "PT-0104",
-    alias: "Research Subject 0104",
-    cohort: "Lower Limb Longitudinal Study",
-    activeWounds: 1,
-    lastVisit: "2026-09-29",
-    nextFollowUp: "2026-10-06",
-    status: "WATCH",
-    wounds: [
+  constructor(
+    message: string,
+    options: { status?: number; code?: string; isNetworkError?: boolean } = {}
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.status = options.status ?? 0;
+    this.code = options.code ?? "UNKNOWN_ERROR";
+    this.isNetworkError = options.isNetworkError ?? false;
+  }
+}
+
+let accessTokenMemory: string | null = null;
+
+export function setAccessToken(token: string | null) {
+  accessTokenMemory = token;
+  if (typeof window !== "undefined") {
+    if (token) {
+      sessionStorage.setItem("wt_access_token", token);
+    } else {
+      sessionStorage.removeItem("wt_access_token");
+    }
+  }
+}
+
+export function getAccessToken(): string | null {
+  if (accessTokenMemory) return accessTokenMemory;
+  if (typeof window !== "undefined") {
+    accessTokenMemory = sessionStorage.getItem("wt_access_token");
+  }
+  return accessTokenMemory;
+}
+
+async function apiRequest<T>(
+  path: string,
+  init: RequestInit = {},
+  { skipAuth = false }: { skipAuth?: boolean } = {}
+): Promise<T> {
+  const headers = new Headers(init.headers);
+  if (!skipAuth) {
+    const token = getAccessToken();
+    if (token && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers,
+      cache: "no-store",
+      credentials: "include",
+    });
+  } catch (err) {
+    throw new ApiError(
+      `Cannot reach backend at ${API_BASE}${path}. Ensure System B FastAPI server is running.`,
       {
-        woundId: "WD-03",
-        site: "Right distal lower limb",
-        baselineDate: "2026-09-01",
-        latestDate: "2026-09-29",
-        latestAreaCm2: 4.21,
-        calibrationStatus: "verified_marker",
-        observationCount: 3,
-      },
-    ],
-  },
-  {
-    id: "PT-0103",
-    alias: "Research Subject 0103",
-    cohort: "Lower Limb Longitudinal Study",
-    activeWounds: 1,
-    lastVisit: "2026-09-15",
-    nextFollowUp: "2026-10-01",
-    status: "NORMAL",
-    wounds: [
-      {
-        woundId: "WD-01",
-        site: "Left lateral malleolus",
-        baselineDate: "2026-09-01",
-        latestDate: "2026-09-15",
-        latestAreaCm2: 7.86,
-        calibrationStatus: "verified_marker",
-        observationCount: 2,
-      },
-    ],
-  },
-  {
-    id: "PT-0102",
-    alias: "Research Subject 0102",
-    cohort: "CO2Wounds Subset Evaluation",
-    activeWounds: 1,
-    lastVisit: "2026-09-08",
-    nextFollowUp: "2026-09-30",
-    status: "REVIEW",
-    wounds: [
-      {
-        woundId: "WD-02",
-        site: "Plantar margin",
-        baselineDate: "2026-09-08",
-        latestDate: "2026-09-08",
-        latestAreaCm2: null,
-        calibrationStatus: "uncalibrated",
-        observationCount: 1,
-      },
-    ],
-  },
-];
+        status: 0,
+        code: "NETWORK_ERROR",
+        isNetworkError: true,
+      }
+    );
+  }
+
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  let body: Record<string, unknown> | null = null;
+  try {
+    body = (await res.json()) as Record<string, unknown>;
+  } catch {
+    body = null;
+  }
+
+  if (!res.ok) {
+    const detail =
+      (typeof body?.detail === "string" && body.detail) ||
+      `Request failed with HTTP ${res.status}`;
+    const code =
+      (typeof body?.code === "string" && body.code) ||
+      (res.status === 401
+        ? "UNAUTHORIZED"
+        : res.status === 403
+        ? "FORBIDDEN"
+        : res.status === 404
+        ? "NOT_FOUND"
+        : res.status === 429
+        ? "RATE_LIMITED"
+        : "HTTP_ERROR");
+    throw new ApiError(detail, { status: res.status, code });
+  }
+
+  return body as T;
+}
 
 export async function fetchHealth(): Promise<HealthStatus> {
   const start = performance.now();
   try {
-    const res = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
-    const latencyMs = Math.round(performance.now() - start);
-    if (!res.ok) throw new Error("Health check failed");
-    const json = await res.json();
+    const json = await apiRequest<{
+      status?: string;
+      service?: string;
+      database?: string;
+      ml_inference?: string;
+    }>("/api/health", {}, { skipAuth: true });
     return {
       status: json.status === "ok" ? "ok" : "offline",
       service: json.service || "WoundTrack Edge AI",
+      database: json.database,
+      ml_inference: json.ml_inference,
       checkedAt: new Date().toISOString(),
-      latencyMs,
+      latencyMs: Math.round(performance.now() - start),
     };
-  } catch {
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Backend unreachable";
     return {
       status: "offline",
       service: "WoundTrack Edge AI",
       checkedAt: new Date().toISOString(),
       latencyMs: null,
+      errorDetail: msg,
     };
   }
 }
 
-export async function fetchObservations(): Promise<{
-  items: ObservationRecord[];
-  meta: DataSourceMeta;
-}> {
-  try {
-    const res = await fetch(`${API_BASE}/api/observations`, {
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error("API unavailable");
-    const data = await res.json();
-    const rawItems = Array.isArray(data?.items) ? data.items : [];
-    if (rawItems.length === 0) {
-      return {
-        items: [],
-        meta: {
-          mode: "live_api",
-          label: "Live API (/api/observations)",
-          lastUpdated: new Date().toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-        },
-      };
-    }
-    const mapped: ObservationRecord[] = rawItems.map(
-      (item: Record<string, unknown>, idx: number) => ({
-        id: String(item.id || `OBS-${idx + 1}`),
-        patientId: String(item.patient_id || "PT-0104"),
-        woundId: String(item.wound_id || "WD-03"),
-        date: String(item.date || "2026-09-29"),
-        areaCm2: typeof item.area === "number" ? item.area : null,
-        pixelArea: typeof item.pixel_area === "number" ? item.pixel_area : 18442 + idx * 3200,
-        boundingBox: "284 × 198 px",
-        parPercent: typeof item.par === "number" ? -Math.abs(item.par) : null,
-        confidence: 0.91,
-        inferenceTimeSec: 0.38,
-        modelVersion: "U-Net-Binary v0.9-proto",
-        calibrationStatus:
-          typeof item.area === "number" ? "verified_marker" : "uncalibrated",
-        calibrationMethod:
-          typeof item.area === "number"
-            ? "10 mm fiducial marker (verified)"
-            : "Uncalibrated",
-        state: (item.state as ObservationRecord["state"]) || "NORMAL",
-        needsReviewer: item.state === "WATCH" || item.state === "REVIEW",
-        imageLabel: "Standardized RGB capture",
-      })
-    );
-    return {
-      items: mapped,
-      meta: {
-        mode: "live_api",
-        label: "Live API (/api/observations)",
-        lastUpdated: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      },
-    };
-  } catch {
-    return {
-      items: DEMO_OBSERVATIONS,
-      meta: {
-        mode: "demo_fallback",
-        label: "Demo data (backend offline)",
-        lastUpdated: "29 Sep 2026, 11:24",
-      },
-    };
-  }
-}
-
-export async function analyzeWoundImage(
-  file: File,
-  calibrated: boolean
-): Promise<AnalysisResponse> {
-  try {
-    const form = new FormData();
-    form.append("file", file);
-    const res = await fetch(`${API_BASE}/api/analyze`, {
-      method: "POST",
-      body: form,
-    });
-    if (!res.ok) throw new Error("Analyze endpoint error");
-    const json = await res.json();
-    return {
-      filename: json.filename || file.name,
-      segmentation: {
-        status: json.segmentation?.status || "prototype",
-        confidence: json.segmentation?.confidence ?? 0.91,
-        estimated_area_cm2: calibrated
-          ? (json.segmentation?.estimated_area_cm2 ?? 4.21)
-          : null,
-        pixel_area: 18442,
-        bounding_box: "284 × 198 px",
-        inference_time_sec: 0.38,
-        model_version: "U-Net-Binary v0.9-proto",
-      },
-      geometry: json.geometry,
-      monitoring_state: json.monitoring_state || "WATCH",
-      message:
-        json.message ||
-        "Prototype result. Use trained models and calibrated markers for physical measurements.",
-      sourceMode: "live_api",
-    };
-  } catch {
-    return {
-      filename: file.name,
-      segmentation: {
-        status: "prototype_demo",
-        confidence: 0.94,
-        estimated_area_cm2: calibrated ? 4.21 : null,
-        pixel_area: 18442,
-        bounding_box: "284 × 198 px",
-        inference_time_sec: 0.38,
-        model_version: "U-Net-Binary v0.9-proto (Demo)",
-      },
-      monitoring_state: "WATCH",
-      message:
-        "Demo fallback output (backend offline). Prototype result — not clinically validated.",
-      sourceMode: "demo_fallback",
-    };
-  }
-}
-
-export async function saveObservation(payload: {
-  patient_id: string;
-  wound_id: string;
-  area_cm2: number;
-  note?: string;
-}): Promise<{ ok: boolean; id: string; sourceMode: "live_api" | "demo_fallback" }> {
-  try {
-    const res = await fetch(`${API_BASE}/api/observations`, {
+// --- Auth ---
+export async function login(payload: {
+  email: string;
+  password: string;
+}): Promise<AuthTokenResponse> {
+  const res = await apiRequest<AuthTokenResponse>(
+    "/api/auth/login",
+    {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        patient_id: payload.patient_id,
-        wound_id: payload.wound_id,
-        area_cm2: payload.area_cm2,
-        temperature_c: 33.0,
-        distance_mm: 120,
-        quality: 0.95,
-        note: payload.note,
-      }),
-    });
-    if (!res.ok) throw new Error("Save failed");
-    const json = await res.json();
-    return { ok: true, id: json.id || "OBS-NEW", sourceMode: "live_api" };
-  } catch {
-    return { ok: true, id: "OBS-DEMO-006", sourceMode: "demo_fallback" };
+      body: JSON.stringify(payload),
+    },
+    { skipAuth: true }
+  );
+  if (res.access_token) setAccessToken(res.access_token);
+  return res;
+}
+
+export async function registerPatient(payload: {
+  email: string;
+  password: string;
+  display_name: string;
+  consent_acknowledged: boolean;
+  consent_version: string;
+}): Promise<AuthTokenResponse> {
+  const res = await apiRequest<AuthTokenResponse>(
+    "/api/auth/register",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    },
+    { skipAuth: true }
+  );
+  if (res.access_token) setAccessToken(res.access_token);
+  return res;
+}
+
+export async function acceptPatientInvite(payload: {
+  invite_token: string;
+  email: string;
+  password: string;
+  consent_acknowledged: boolean;
+  consent_version: string;
+}): Promise<AuthTokenResponse> {
+  const res = await apiRequest<AuthTokenResponse>(
+    "/api/auth/accept-invite",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    },
+    { skipAuth: true }
+  );
+  if (res.access_token) setAccessToken(res.access_token);
+  return res;
+}
+
+export async function logout(): Promise<void> {
+  try {
+    await apiRequest<void>("/api/auth/logout", { method: "POST" });
+  } finally {
+    setAccessToken(null);
   }
+}
+
+export async function fetchMe(): Promise<AuthUser> {
+  return apiRequest<AuthUser>("/api/auth/me");
+}
+
+// --- Patients & Wounds ---
+export async function fetchPatients(params?: {
+  q?: string;
+  status?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<PaginatedResponse<PatientSummary>> {
+  const qs = new URLSearchParams();
+  if (params?.q) qs.set("q", params.q);
+  if (params?.status) qs.set("status", params.status);
+  if (params?.limit) qs.set("limit", String(params.limit));
+  if (params?.offset) qs.set("offset", String(params.offset));
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return apiRequest<PaginatedResponse<PatientSummary>>(`/api/patients${suffix}`);
+}
+
+export async function fetchPatientDetail(
+  patientId: string
+): Promise<PatientSummary> {
+  return apiRequest<PatientSummary>(`/api/patients/${patientId}`);
+}
+
+export async function createPatient(payload: {
+  display_name: string;
+  consent_acknowledged: boolean;
+  consent_version: string;
+}): Promise<PatientSummary> {
+  return apiRequest<PatientSummary>("/api/patients", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function createPatientInvitation(
+  patientId: string,
+  expiresInHours = 72
+): Promise<{
+  invitation_id: string;
+  invite_token: string;
+  expires_at: string;
+}> {
+  return apiRequest(`/api/patients/${patientId}/invitations`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ expires_in_hours: expiresInHours }),
+  });
+}
+
+export async function fetchPatientWounds(
+  patientId: string
+): Promise<PaginatedResponse<WoundSummary>> {
+  return apiRequest<PaginatedResponse<WoundSummary>>(
+    `/api/patients/${patientId}/wounds`
+  );
+}
+
+export async function createWound(payload: {
+  patient_id?: string | null;
+  label: string;
+  anatomical_site: string;
+  onset_date?: string | null;
+  onset_source?: string;
+  onset_precision?: string;
+}): Promise<WoundSummary> {
+  return apiRequest<WoundSummary>("/api/wounds", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+// --- Observations & Canonical Upload ---
+export async function submitObservation(payload: {
+  wound_id: string;
+  file: File;
+  capture_timestamp: string;
+  capture_timezone: string;
+  scheduled_date?: string | null;
+  is_retrospective: boolean;
+  calibration_status: "uncalibrated" | "verified_marker";
+  reference_marker_mm?: number | null;
+}): Promise<ObservationDetail> {
+  const form = new FormData();
+  form.append("wound_id", payload.wound_id);
+  form.append("file", payload.file);
+  form.append("capture_timestamp", payload.capture_timestamp);
+  form.append("capture_timezone", payload.capture_timezone);
+  if (payload.scheduled_date) {
+    form.append("scheduled_date", payload.scheduled_date);
+  }
+  form.append("is_retrospective", String(payload.is_retrospective));
+  form.append("calibration_status", payload.calibration_status);
+  if (payload.reference_marker_mm != null) {
+    form.append("reference_marker_mm", String(payload.reference_marker_mm));
+  }
+
+  return apiRequest<ObservationDetail>("/api/observations", {
+    method: "POST",
+    body: form,
+  });
+}
+
+export async function fetchObservations(params?: {
+  wound_id?: string;
+  patient_id?: string;
+  review_status?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<PaginatedResponse<ObservationDetail>> {
+  const qs = new URLSearchParams();
+  if (params?.wound_id) qs.set("wound_id", params.wound_id);
+  if (params?.patient_id) qs.set("patient_id", params.patient_id);
+  if (params?.review_status) qs.set("review_status", params.review_status);
+  if (params?.limit) qs.set("limit", String(params.limit));
+  if (params?.offset) qs.set("offset", String(params.offset));
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return apiRequest<PaginatedResponse<ObservationDetail>>(
+    `/api/observations${suffix}`
+  );
+}
+
+export async function fetchObservationDetail(
+  observationId: string
+): Promise<ObservationDetail> {
+  return apiRequest<ObservationDetail>(`/api/observations/${observationId}`);
+}
+
+export async function fetchAuthorizedImageBlobUrl(
+  observationId: string
+): Promise<string> {
+  const token = getAccessToken();
+  const headers = new Headers();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  const res = await fetch(
+    `${API_BASE}/api/observations/${observationId}/image`,
+    {
+      headers,
+      credentials: "include",
+      cache: "no-store",
+    }
+  );
+  if (!res.ok) {
+    throw new ApiError(`Failed to load observation image (${res.status})`, {
+      status: res.status,
+    });
+  }
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
+}
+
+export async function submitReview(
+  observationId: string,
+  payload: { status: ReviewDecisionStatus; notes: string }
+): Promise<{ id: string; status: ReviewDecisionStatus; reviewed_at: string }> {
+  return apiRequest(`/api/observations/${observationId}/review`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+// --- Schedules, Providers & Reports ---
+export async function fetchWoundSchedule(
+  woundId: string
+): Promise<WoundScheduleResponse> {
+  return apiRequest<WoundScheduleResponse>(`/api/wounds/${woundId}/schedule`);
+}
+
+export async function fetchNearbyProviders(params?: {
+  lat?: number;
+  lon?: number;
+  radius_km?: number;
+  category?: string;
+}): Promise<PaginatedResponse<ProviderEntry>> {
+  const qs = new URLSearchParams();
+  if (params?.lat != null) qs.set("lat", String(params.lat));
+  if (params?.lon != null) qs.set("lon", String(params.lon));
+  if (params?.radius_km != null) qs.set("radius_km", String(params.radius_km));
+  if (params?.category) qs.set("category", params.category);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return apiRequest<PaginatedResponse<ProviderEntry>>(
+    `/api/providers/nearby${suffix}`
+  );
+}
+
+// --- Live SSE Analysis Events ---
+export function subscribeAnalysisEvents(
+  runId: string,
+  onEvent: (ev: AnalysisStreamEvent) => void,
+  onError: (err: Error) => void
+): () => void {
+  const url = `${API_BASE}/api/runs/${encodeURIComponent(runId)}/events`;
+  const es = new EventSource(url, { withCredentials: true });
+
+  es.onmessage = (msg) => {
+    try {
+      const parsed = JSON.parse(msg.data) as AnalysisStreamEvent;
+      onEvent(parsed);
+      if (
+        parsed.status === "completed" ||
+        parsed.status === "unavailable" ||
+        parsed.status === "failed"
+      ) {
+        es.close();
+      }
+    } catch {
+      // Ignore malformed keepalive frames
+    }
+  };
+
+  es.onerror = () => {
+    es.close();
+    onError(
+      new Error(
+        `Analysis event stream disconnected (${url}). Check backend connectivity or refresh status.`
+      )
+    );
+  };
+
+  return () => es.close();
 }

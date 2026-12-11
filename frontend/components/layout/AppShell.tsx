@@ -2,15 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
+  AlertTriangle,
   ArrowLeft,
   Camera,
   CheckSquare,
   FileText,
   GitCompare,
   LayoutDashboard,
+  LogIn,
+  LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -20,13 +23,15 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useWorkspaceRole, type WorkspaceRole } from "@/lib/role-context";
+import { isReviewerRole, useAuth } from "@/lib/auth-context";
+import { DEMO_BANNER_LABEL } from "@/lib/demo-fixtures";
+import type { UserRole } from "@/lib/types";
 
 interface NavItem {
   href: string;
   label: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  roles?: WorkspaceRole[];
+  roles?: UserRole[];
 }
 
 const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
@@ -38,14 +43,19 @@ const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
         href: "/patients",
         label: "Patients",
         icon: Users,
-        roles: ["doctor"],
+        roles: ["reviewer", "admin"],
       },
-      { href: "/assessment", label: "New assessment", icon: Camera },
+      {
+        href: "/assessment",
+        label: "New observation",
+        icon: Camera,
+        roles: ["patient"],
+      },
       {
         href: "/review",
         label: "Result review",
         icon: CheckSquare,
-        roles: ["doctor"],
+        roles: ["reviewer", "admin"],
       },
       { href: "/follow-up", label: "Follow-up", icon: GitCompare },
     ],
@@ -57,7 +67,7 @@ const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
         href: "/analytics",
         label: "Analytics",
         icon: Activity,
-        roles: ["doctor"],
+        roles: ["reviewer", "admin"],
       },
       { href: "/reports", label: "Reports", icon: FileText },
     ],
@@ -68,10 +78,6 @@ const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
   },
 ];
 
-/**
- * Cohesive Two-Crossing-Bandages brand mark.
- * Legible at 16px favicon, 28px sidebar, and monochrome print.
- */
 export function BandageMark({ size = 28 }: { size?: number }) {
   return (
     <svg
@@ -133,15 +139,29 @@ export function SideNav({
   onCloseMobile: () => void;
 }) {
   const pathname = usePathname();
-  const { role, setRole } = useWorkspaceRole();
+  const router = useRouter();
+  const { user, isDemoMode, signOut } = useAuth();
+  const activeRole: UserRole = user?.role ?? "patient";
+
+  const handleSignOut = async () => {
+    await signOut();
+    onCloseMobile();
+    router.push("/login");
+  };
 
   const renderContent = (isCompact: boolean) => (
     <div className="flex h-full flex-col border-r border-[#DFD5C5] bg-[#FFFFFF]">
-      {/* Brand header */}
-      <div className="flex h-16 items-center justify-between border-b border-[#DFD5C5] px-3.5">
+      {/* Dedicated non-overlapping Brand + Toggle header */}
+      <div
+        className={`flex border-b border-[#DFD5C5] ${
+          isCompact
+            ? "flex-col items-center gap-2 py-3 px-2"
+            : "h-16 items-center justify-between gap-2 px-3.5"
+        }`}
+      >
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 rounded-[10px] py-1 pr-1"
+          className="flex min-w-0 items-center gap-2.5 rounded-[10px] py-1"
           title="Return to WoundTrack Edge landing page"
         >
           <BandageMark size={28} />
@@ -157,64 +177,70 @@ export function SideNav({
           )}
         </Link>
 
-        {!mobileOpen && (
+        {!mobileOpen ? (
           <button
             type="button"
             onClick={onToggleCollapse}
             aria-label={isCompact ? "Expand sidebar" : "Collapse sidebar"}
             title={isCompact ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden min-h-[40px] min-w-[40px] items-center justify-center rounded-[10px] text-[#6B5B53] hover:bg-[#EFE7DA] hover:text-[#30241F] xl:inline-flex"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] text-[#6B5B53] hover:bg-[#EFE7DA] hover:text-[#30241F] xl:inline-flex"
           >
-            {isCompact ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            {isCompact ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
           </button>
-        )}
-
-        {mobileOpen && (
+        ) : (
           <button
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#6B5B53] hover:bg-[#EFE7DA] md:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] text-[#6B5B53] hover:bg-[#EFE7DA] md:hidden"
           >
             <X size={20} />
           </button>
         )}
       </div>
 
-      {/* Demo Role Switcher */}
+      {/* Authenticated Session Status (no fake role switcher) */}
       {!isCompact && (
-        <div className="border-b border-[#DFD5C5] bg-[#FAF7F2] px-3 py-3">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B5B53]">
-            Demo workspace role
-          </p>
-          <div className="grid grid-cols-2 gap-1 rounded-[10px] border border-[#DFD5C5] bg-[#EFE7DA] p-1">
-            <button
-              type="button"
-              onClick={() => setRole("doctor")}
-              aria-pressed={role === "doctor"}
-              className={`inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[8px] px-2 text-xs font-semibold transition-ui ${
-                role === "doctor"
-                  ? "bg-[#FFFFFF] text-[#30241F] shadow-sm"
-                  : "text-[#6B5B53] hover:text-[#30241F]"
-              }`}
+        <div className="border-b border-[#DFD5C5] bg-[#FAF7F2] px-3.5 py-3">
+          {user ? (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFD5C5] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#30241F]">
+                  {isReviewerRole(user.role) ? (
+                    <Stethoscope size={12} aria-hidden="true" />
+                  ) : (
+                    <UserRound size={12} aria-hidden="true" />
+                  )}
+                  <span className="capitalize">{user.role}</span>
+                </span>
+                {isDemoMode && (
+                  <span className="rounded-full bg-[#FDF3E7] px-2 py-0.5 text-[10px] font-bold uppercase text-[#A66B16]">
+                    Demo
+                  </span>
+                )}
+              </div>
+              <p className="truncate text-xs font-medium text-[#30241F]">
+                {user.display_name || user.email}
+              </p>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#934632] hover:underline"
+              >
+                <LogOut size={12} aria-hidden="true" />
+                <span>{isDemoMode ? "Exit demo mode" : "Sign out"}</span>
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              onClick={onCloseMobile}
+              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B85E46] px-3 text-xs font-semibold text-white hover:bg-[#934632]"
             >
-              <Stethoscope size={13} />
-              <span>Reviewer</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setRole("patient")}
-              aria-pressed={role === "patient"}
-              className={`inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[8px] px-2 text-xs font-semibold transition-ui ${
-                role === "patient"
-                  ? "bg-[#FFFFFF] text-[#30241F] shadow-sm"
-                  : "text-[#6B5B53] hover:text-[#30241F]"
-              }`}
-            >
-              <UserRound size={13} />
-              <span>Patient</span>
-            </button>
-          </div>
+              <LogIn size={14} aria-hidden="true" />
+              <span>Sign in to workspace</span>
+            </Link>
+          )}
         </div>
       )}
 
@@ -225,7 +251,7 @@ export function SideNav({
       >
         {NAV_GROUPS.map((group) => {
           const visibleItems = group.items.filter(
-            (item) => !item.roles || item.roles.includes(role)
+            (item) => !item.roles || item.roles.includes(activeRole)
           );
           if (visibleItems.length === 0) return null;
           return (
@@ -248,25 +274,23 @@ export function SideNav({
                         onClick={onCloseMobile}
                         title={isCompact ? item.label : undefined}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-sm font-medium transition-ui ${
+                        className={`flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-sm font-medium transition-ui ${
+                          isCompact ? "justify-center px-0" : ""
+                        } ${
                           active
-                            ? "bg-[#F5E6E1] font-semibold text-[#30241F]"
-                            : "text-[#6B5B53] hover:bg-[#F6F2E9] hover:text-[#30241F]"
-                        } ${isCompact ? "justify-center px-0" : ""}`}
+                            ? "border-l-[3px] border-[#B85E46] bg-[#EFE7DA] font-semibold text-[#30241F]"
+                            : "text-[#6B5B53] hover:bg-[#FAF7F2] hover:text-[#30241F]"
+                        }`}
                       >
-                        {active && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute bottom-1.5 left-0 top-1.5 w-1 rounded-r bg-[#B85E46]"
-                          />
-                        )}
                         <Icon
-                          size={20}
+                          size={18}
                           className={
                             active ? "text-[#B85E46]" : "text-[#6B5B53]"
                           }
                         />
-                        {!isCompact && <span>{item.label}</span>}
+                        {!isCompact && (
+                          <span className="truncate">{item.label}</span>
+                        )}
                       </Link>
                     </li>
                   );
@@ -277,39 +301,19 @@ export function SideNav({
         })}
       </nav>
 
-      {/* Back to landing + profile */}
-      <div className="space-y-2 border-t border-[#DFD5C5] p-3">
+      {/* Footer link back to Landing Page */}
+      <div className="border-t border-[#DFD5C5] p-3">
         <Link
           href="/"
           onClick={onCloseMobile}
-          title={isCompact ? "Back to public landing page" : undefined}
-          className={`flex min-h-[40px] items-center gap-2 rounded-[10px] border border-[#DFD5C5] bg-[#F6F2E9] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA] ${
+          title={isCompact ? "Landing page" : undefined}
+          className={`flex min-h-[40px] items-center gap-2 rounded-[10px] px-3 text-xs font-medium text-[#6B5B53] hover:bg-[#FAF7F2] hover:text-[#30241F] ${
             isCompact ? "justify-center px-0" : ""
           }`}
         >
-          <ArrowLeft size={14} />
-          {!isCompact && <span>Public landing page</span>}
+          <ArrowLeft size={15} aria-hidden="true" />
+          {!isCompact && <span>Public overview</span>}
         </Link>
-
-        <div
-          className={`flex items-center gap-3 rounded-[10px] bg-[#FAF7F2] p-2.5 ${
-            isCompact ? "justify-center" : ""
-          }`}
-        >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5E6E1] text-xs font-bold text-[#934632]">
-            {role === "doctor" ? "DR" : "PT"}
-          </div>
-          {!isCompact && (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#30241F]">
-                {role === "doctor" ? "Clinical Reviewer" : "Research Subject"}
-              </p>
-              <p className="truncate text-xs text-[#6B5B53]">
-                {role === "doctor" ? "Demo reviewer mode" : "Demo patient mode"}
-              </p>
-            </div>
-          )}
-        </div>
       </div>
     </div>
   );
@@ -317,71 +321,33 @@ export function SideNav({
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden transition-all duration-200 xl:block ${
-          collapsed ? "w-[76px]" : "w-[272px]"
+        className={`hidden shrink-0 transition-all duration-200 md:block ${
+          collapsed ? "w-[76px]" : "w-[260px]"
         }`}
       >
-        {renderContent(collapsed)}
-      </aside>
-
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[76px] md:block xl:hidden">
-        {renderContent(true)}
+        <div className="sticky top-0 h-screen">
+          {renderContent(collapsed)}
+        </div>
       </aside>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
+        <div
+          className="fixed inset-0 z-50 flex md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
           <div
             className="fixed inset-0 bg-[#30241F]/40"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[272px] max-w-[85vw]">
+          <div className="relative z-10 h-full w-[260px]">
             {renderContent(false)}
-          </aside>
+          </div>
         </div>
       )}
     </>
-  );
-}
-
-export function PageHeader({
-  title,
-  context,
-  action,
-  onOpenMobileMenu,
-}: {
-  title: string;
-  context?: string;
-  action?: React.ReactNode;
-  onOpenMobileMenu: () => void;
-}) {
-  return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[#DFD5C5] bg-[#FFFFFF]/95 px-4 md:px-6">
-      <div className="flex min-w-0 items-center gap-3">
-        <button
-          type="button"
-          onClick={onOpenMobileMenu}
-          aria-label="Open navigation menu"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-[#DFD5C5] text-[#30241F] hover:bg-[#EFE7DA] md:hidden"
-        >
-          <Menu size={20} />
-        </button>
-        <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <h1 className="truncate text-lg font-bold text-[#30241F] md:text-xl">
-              {title}
-            </h1>
-            <span className="hidden rounded-full border border-[#DFD5C5] bg-[#F6F2E9] px-2.5 py-0.5 text-xs font-medium text-[#6B5B53] sm:inline-flex">
-              Research prototype
-            </span>
-          </div>
-          {context && (
-            <p className="truncate text-xs text-[#6B5B53]">{context}</p>
-          )}
-        </div>
-      </div>
-      {action && <div className="shrink-0">{action}</div>}
-    </header>
   );
 }
 
@@ -396,56 +362,58 @@ export function AppShell({
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { isDemoMode } = useAuth();
 
   return (
-    <div className="min-h-screen bg-linen text-[#30241F]">
+    <div className="flex min-h-screen bg-[#F6F2E9] text-[#30241F]">
       <SideNav
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((c) => !c)}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
-      <div
-        className={`transition-all duration-200 md:pl-[76px] ${
-          collapsed ? "xl:pl-[76px]" : "xl:pl-[272px]"
-        }`}
-      >
-        <PageHeader
-          title={title}
-          context={context}
-          action={action}
-          onOpenMobileMenu={() => setMobileOpen(true)}
-        />
-        <main className="mx-auto max-w-[1360px] px-4 py-6 pb-24 md:px-6 md:pb-8">
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        {isDemoMode && (
+          <div
+            role="status"
+            className="flex items-center justify-center gap-2 border-b border-[#F0D5AF] bg-[#FDF3E7] px-4 py-1.5 text-xs font-semibold text-[#A66B16]"
+          >
+            <AlertTriangle size={14} aria-hidden="true" />
+            <span>{DEMO_BANNER_LABEL}</span>
+          </div>
+        )}
+
+        <header className="sticky top-0 z-20 border-b border-[#DFD5C5] bg-[#F6F2E9]/95 backdrop-blur-sm">
+          <div className="mx-auto flex min-h-16 max-w-[1320px] items-center justify-between gap-3 px-4 md:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] text-[#30241F] md:hidden"
+              >
+                <Menu size={20} />
+              </button>
+              <div className="min-w-0">
+                <h1 className="font-editorial truncate text-lg font-bold text-[#30241F] md:text-xl">
+                  {title}
+                </h1>
+                {context && (
+                  <p className="truncate text-xs text-[#6B5B53]">{context}</p>
+                )}
+              </div>
+            </div>
+            {action && <div className="shrink-0">{action}</div>}
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-6 md:px-6">
           {children}
         </main>
       </div>
-
-      <nav
-        aria-label="Mobile quick navigation"
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#DFD5C5] bg-[#FFFFFF] px-2 py-1 md:hidden"
-      >
-        {[
-          { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-          { href: "/patients", label: "Patients", icon: Users },
-          { href: "/assessment", label: "Assess", icon: Camera },
-          { href: "/follow-up", label: "Compare", icon: GitCompare },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-[10px] px-2 text-xs font-medium text-[#6B5B53] hover:text-[#B85E46]"
-            >
-              <Icon size={18} />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
     </div>
   );
 }

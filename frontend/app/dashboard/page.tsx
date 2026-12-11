@@ -1,477 +1,511 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
-  ArrowRight,
-  CalendarClock,
   Camera,
-  ClipboardCheck,
-  RefreshCw,
+  CheckSquare,
+  LogIn,
+  Plus,
+  UserPlus,
+  Users,
 } from "lucide-react";
+import {
+  BackendErrorPanel,
+  BandageLoader,
+} from "@/components/feedback/BandageLoader";
 import { AppShell } from "@/components/layout/AppShell";
 import {
-  Alert,
-  DataTable,
+  Dialog,
   EmptyState,
   MetricCard,
   PrototypeBanner,
-  Skeleton,
   StatusBadge,
 } from "@/components/ui/primitives";
-import { ImageCanvas } from "@/components/wound/ImageCanvas";
-import { AreaChart, AssessmentSummary } from "@/components/wound/WoundWidgets";
-import { DEMO_PATIENTS, fetchObservations } from "@/lib/api";
 import {
-  formatAreaDelta,
-  formatConfidencePercent,
-  formatPhysicalArea,
-  formatShortDate,
-} from "@/lib/format";
-import { useWorkspaceRole } from "@/lib/role-context";
-import type { DataSourceMeta, ObservationRecord } from "@/lib/types";
+  ApiError,
+  createWound,
+  fetchObservations,
+  fetchPatients,
+  fetchPatientWounds,
+} from "@/lib/api";
+import { isReviewerRole, useAuth } from "@/lib/auth-context";
+import {
+  DEMO_OBSERVATIONS,
+  DEMO_PATIENTS,
+  DEMO_WOUNDS,
+} from "@/lib/demo-fixtures";
+import { formatShortDate } from "@/lib/format";
+import type {
+  ObservationDetail,
+  PatientSummary,
+  WoundSummary,
+} from "@/lib/types";
 
 export default function DashboardPage() {
-  const { role } = useWorkspaceRole();
-  const [observations, setObservations] = useState<ObservationRecord[]>([]);
-  const [meta, setMeta] = useState<DataSourceMeta | null>(null);
-  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+  const { user, loading: authLoading, isDemoMode, enterDemoMode } = useAuth();
+
+  const [wounds, setWounds] = useState<WoundSummary[]>([]);
+  const [observations, setObservations] = useState<ObservationDetail[]>([]);
+  const [patients, setPatients] = useState<PatientSummary[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const load = async () => {
+  const [newWoundOpen, setNewWoundOpen] = useState(false);
+  const [woundLabel, setWoundLabel] = useState("");
+  const [woundSite, setWoundSite] = useState("");
+  const [creatingWound, setCreatingWound] = useState(false);
+
+  const loadWorkspace = useCallback(async () => {
+    if (!user) return;
+    if (isDemoMode) {
+      setWounds(DEMO_WOUNDS);
+      setObservations(DEMO_OBSERVATIONS);
+      setPatients(DEMO_PATIENTS);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchObservations();
-      setObservations(res.items);
-      setMeta(res.meta);
-    } catch {
-      setError("Unable to load observations from the API.");
+      if (isReviewerRole(user.role)) {
+        const [pts, obs] = await Promise.all([
+          fetchPatients({ limit: 50 }),
+          fetchObservations({ limit: 25 }),
+        ]);
+        setPatients(pts.items);
+        setObservations(obs.items);
+      } else if (user.patient_id) {
+        const [wRes, obsRes] = await Promise.all([
+          fetchPatientWounds(user.patient_id),
+          fetchObservations({ patient_id: user.patient_id, limit: 25 }),
+        ]);
+        setWounds(wRes.items);
+        setObservations(obsRes.items);
+      }
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Unable to load workspace data from backend."
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, [user, isDemoMode]);
 
   useEffect(() => {
-    let active = true;
-    fetchObservations()
-      .then((res) => {
-        if (!active) return;
-        setObservations(res.items);
-        setMeta(res.meta);
-      })
-      .catch(() => {
-        if (!active) return;
-        setError("Unable to load observations from the API.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+    void loadWorkspace();
+  }, [loadWorkspace]);
 
-  const attentionQueue = observations.filter(
-    (o) => o.needsReviewer || o.state === "WATCH" || o.state === "REVIEW"
-  );
-  const latest = observations[0] || null;
+  const handleCreateWound = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!woundLabel.trim() || !woundSite.trim()) return;
+    setCreatingWound(true);
+    try {
+      if (isDemoMode) {
+        const created: WoundSummary = {
+          id: `demo-wd-${Date.now()}`,
+          patient_id: user?.patient_id ?? "demo-pt-0104",
+          label: woundLabel.trim(),
+          anatomical_site: woundSite.trim(),
+          onset_date: null,
+          onset_source: "unknown",
+          onset_precision: "unknown",
+          baseline_observation_id: null,
+          status: "active",
+          created_at: new Date().toISOString(),
+          observation_count: 0,
+        };
+        setWounds((prev) => [created, ...prev]);
+      } else {
+        const created = await createWound({
+          label: woundLabel.trim(),
+          anatomical_site: woundSite.trim(),
+          onset_source: "unknown",
+          onset_precision: "unknown",
+        });
+        setWounds((prev) => [created, ...prev]);
+      }
+      setWoundLabel("");
+      setWoundSite("");
+      setNewWoundOpen(false);
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : "Unable to create wound record."
+      );
+    } finally {
+      setCreatingWound(false);
+    }
+  };
 
-  // Patient View: scoped to own pseudonymous record (PT-0104) with plain language
-  const patientObservations = observations.filter(
-    (o) => o.patientId === "PT-0104"
+  if (authLoading) {
+    return (
+      <AppShell title="Workspace" context="Verifying session…">
+        <BandageLoader label="Checking authenticated session…" />
+      </AppShell>
+    );
+  }
+
+  if (!user) {
+    return (
+      <AppShell
+        title="Workspace sign-in required"
+        context="Sign in or create a patient account to access protected records"
+      >
+        <div className="mx-auto max-w-xl space-y-5 rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6">
+          <PrototypeBanner compact />
+          <h2 className="font-editorial text-xl font-bold text-[#30241F]">
+            Welcome to WoundTrack Edge
+          </h2>
+          <p className="text-sm text-[#6B5B53]">
+            Patient and reviewer records are protected by backend
+            authentication. Sign in to connect to the live System B API, or
+            explicitly enter Demo Mode to preview the UI offline.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/login"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white hover:bg-[#934632]"
+            >
+              <LogIn size={16} />
+              <span>Sign in</span>
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
+            >
+              <UserPlus size={16} />
+              <span>Patient registration</span>
+            </Link>
+          </div>
+          <div className="border-t border-[#DFD5C5] pt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#6B5B53]">
+              Offline UI Preview (Demo Mode)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => enterDemoMode("patient")}
+                className="min-h-[38px] rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
+              >
+                Preview as Patient
+              </button>
+              <button
+                type="button"
+                onClick={() => enterDemoMode("reviewer")}
+                className="min-h-[38px] rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
+              >
+                Preview as Reviewer
+              </button>
+            </div>
+          </div>
+        </div>
+      </AppShell>
+    );
+  }
+
+  const isReviewer = isReviewerRole(user.role);
+  const pendingReviews = observations.filter(
+    (o) => o.review_status === "pending" || o.review_status === "flagged"
   );
-  const patientLatest = patientObservations[0] || null;
 
   return (
     <AppShell
-      title={role === "doctor" ? "Reviewer Dashboard" : "My Wound Journal"}
+      title={isReviewer ? "Reviewer Dashboard" : "My Wound Journal"}
       context={
-        meta
-          ? `${meta.label} · Last updated ${meta.lastUpdated}`
-          : "Loading workspace..."
+        isDemoMode
+          ? "Explicit Demo Mode (offline fixtures)"
+          : `Signed in as ${user.display_name || user.email}`
       }
       action={
-        <Link
-          href="/assessment"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-[#FFFFFF] transition-ui hover:bg-[#934632]"
-        >
-          <Camera size={16} aria-hidden="true" />
-          <span>{role === "doctor" ? "New assessment" : "Add photo"}</span>
-        </Link>
+        isReviewer ? (
+          <Link
+            href="/patients"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white hover:bg-[#934632]"
+          >
+            <Users size={16} />
+            <span>Patient directory</span>
+          </Link>
+        ) : (
+          <Link
+            href="/assessment"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white hover:bg-[#934632]"
+          >
+            <Camera size={16} />
+            <span>New observation</span>
+          </Link>
+        )
       }
     >
       <div className="space-y-6">
         <PrototypeBanner compact />
 
-        {meta?.mode === "demo_fallback" && (
-          <Alert
-            variant="warning"
-            title="DEMO DATA — NOT CONNECTED TO LIVE BACKEND"
-            action={
-              <button
-                type="button"
-                onClick={load}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
-              >
-                <RefreshCw size={14} />
-                <span>Retry API</span>
-              </button>
-            }
-          >
-            Backend API is currently offline; displaying internally consistent
-            sample records.
-          </Alert>
-        )}
-
         {error && (
-          <Alert
-            variant="error"
-            title="Dashboard load error"
-            action={
-              <button
-                type="button"
-                onClick={load}
-                className="min-h-[44px] rounded-[10px] bg-[#B42318] px-3 text-xs font-semibold text-white"
-              >
-                Retry
-              </button>
+          <BackendErrorPanel
+            message={error}
+            onRetry={() => void loadWorkspace()}
+            onEnterDemo={
+              !isDemoMode
+                ? () => enterDemoMode(isReviewer ? "reviewer" : "patient")
+                : undefined
             }
-          >
-            {error}
-          </Alert>
+          />
         )}
 
-        {/* PATIENT / USER VIEW */}
-        {role === "patient" ? (
-          <div className="space-y-6">
-            <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B85E46]">
-                Welcome · Subject PT-0104
-              </p>
-              <h2 className="font-editorial mt-1 text-2xl font-bold text-[#30241F]">
-                Your wound observation log
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#6B5B53]">
-                This journal helps you and your care team keep consistent
-                photographs across visits. It does not replace medical advice or
-                diagnosis.
-              </p>
+        {loading && <BandageLoader label="Loading records from backend…" />}
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[10px] border border-[#DFD5C5] bg-[#F6F2E9] p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#6B5B53]">
-                    <CalendarClock size={15} className="text-[#B85E46]" />
-                    <span>Next suggested check-in</span>
-                  </div>
-                  <p className="mt-1.5 text-lg font-bold text-[#30241F]">
-                    06 Oct 2026
-                  </p>
-                  <p className="mt-1 text-xs text-[#6B5B53]">
-                    Take a photo in bright, even lighting from a similar angle.
-                  </p>
-                </div>
-
-                <div className="rounded-[10px] border border-[#DFD5C5] bg-[#F6F2E9] p-4">
-                  <p className="text-xs font-semibold text-[#6B5B53]">
-                    Latest recorded visit
-                  </p>
-                  <p className="mt-1.5 text-lg font-bold text-[#30241F]">
-                    {patientLatest
-                      ? formatShortDate(patientLatest.date)
-                      : "No visits yet"}
-                  </p>
-                  <p className="mt-1 text-xs text-[#6B5B53]">
-                    {patientLatest
-                      ? "Saved in your observation history for reviewer check."
-                      : "Upload your first photograph to begin."}
-                  </p>
-                </div>
+        {!loading && !isReviewer && (
+          <>
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-editorial text-lg font-bold text-[#30241F]">
+                  Tracked wounds
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setNewWoundOpen(true)}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
+                >
+                  <Plus size={14} />
+                  <span>Add wound</span>
+                </button>
               </div>
-            </section>
 
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 lg:col-span-7">
-                <h3 className="text-base font-bold text-[#30241F]">
-                  Your recent check-ins
-                </h3>
-                {patientObservations.length === 0 ? (
-                  <div className="mt-4">
-                    <EmptyState
-                      icon={<Camera size={22} />}
-                      title="No observations yet"
-                      description="Create your first wound observation to begin tracking changes."
-                      action={
-                        <Link
-                          href="/assessment"
-                          className="inline-flex min-h-[44px] items-center rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white"
-                        >
-                          Add first photo
-                        </Link>
-                      }
-                    />
-                  </div>
-                ) : (
-                  <ul className="mt-4 space-y-2.5">
-                    {patientObservations.map((obs) => (
-                      <li
-                        key={obs.id}
-                        className="flex items-center justify-between gap-3 rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] p-3.5"
-                      >
+              {wounds.length === 0 ? (
+                <EmptyState
+                  icon={<Camera size={20} />}
+                  title="No wounds registered yet"
+                  description="Add a wound site (your study IDs are managed automatically by the backend) to begin submitting observations."
+                  action={
+                    <button
+                      type="button"
+                      onClick={() => setNewWoundOpen(true)}
+                      className="min-h-[44px] rounded-[10px] bg-[#B85E46] px-4 text-sm font-semibold text-white"
+                    >
+                      Register first wound
+                    </button>
+                  }
+                />
+              ) : (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {wounds.map((w) => (
+                    <div
+                      key={w.id}
+                      className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-4 space-y-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-[#30241F]">
-                            {formatShortDate(obs.date)}
-                          </p>
+                          <h3 className="text-base font-bold text-[#30241F]">
+                            {w.label}
+                          </h3>
                           <p className="text-xs text-[#6B5B53]">
-                            {obs.imageLabel}
+                            Site: {w.anatomical_site}
                           </p>
                         </div>
                         <StatusBadge
-                          state={obs.state}
-                          labelOverride={
-                            obs.needsReviewer ? "Awaiting review" : "Recorded"
-                          }
+                          state={w.status === "active" ? "VERIFIED" : "OFFLINE"}
+                          labelOverride={w.status}
                         />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 lg:col-span-5">
-                <h3 className="text-base font-bold text-[#30241F]">
-                  Observed area trend
-                </h3>
-                <p className="mt-1 text-xs text-[#6B5B53]">
-                  Shared with your reviewer for longitudinal follow-up.
-                </p>
-                <div className="mt-4">
-                  <AreaChart observations={patientObservations} />
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          /* DOCTOR / REVIEWER VIEW */
-          <>
-            {/* 1. Summary Row: Max 4 meaningful cards */}
-            <section aria-labelledby="metrics-heading">
-              <h2 id="metrics-heading" className="sr-only">
-                Clinical reviewer summary
-              </h2>
-              {loading ? (
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  {[1, 2, 3, 4].map((i) => (
-                    <Skeleton key={i} className="h-32 w-full" />
+                      </div>
+                      <p className="text-xs text-[#6B5B53] tabular-nums">
+                        Onset:{" "}
+                        {w.onset_date
+                          ? `${formatShortDate(w.onset_date)} (${w.onset_source})`
+                          : "Unknown (first documented observation used as baseline)"}
+                      </p>
+                      <div className="flex items-center justify-between pt-2 border-t border-[#EFE7DA]">
+                        <span className="text-xs text-[#6B5B53] tabular-nums">
+                          {w.observation_count ?? 0} observation(s)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(`/assessment?woundId=${w.id}`)
+                          }
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] bg-[#B85E46] px-3 text-xs font-semibold text-white hover:bg-[#934632]"
+                        >
+                          <Camera size={13} />
+                          <span>Submit photo</span>
+                        </button>
+                      </div>
+                    </div>
                   ))}
-                </div>
-              ) : (
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  <MetricCard
-                    label="Total patients"
-                    value={String(DEMO_PATIENTS.length)}
-                    unit="subjects"
-                    source={meta?.label}
-                    lastUpdated={meta?.lastUpdated}
-                  />
-                  <MetricCard
-                    label="Active wounds"
-                    value={String(
-                      DEMO_PATIENTS.reduce((acc, p) => acc + p.activeWounds, 0)
-                    )}
-                    unit="tracked"
-                    source={meta?.label}
-                    lastUpdated={meta?.lastUpdated}
-                  />
-                  <MetricCard
-                    label="Assessments"
-                    value={String(observations.length)}
-                    unit="recorded"
-                    source={meta?.label}
-                    lastUpdated={meta?.lastUpdated}
-                  />
-                  <MetricCard
-                    label="Follow-ups due"
-                    value={String(attentionQueue.length)}
-                    unit="needs review"
-                    source={meta?.label}
-                    lastUpdated={meta?.lastUpdated}
-                  />
                 </div>
               )}
             </section>
 
-            {/* 2. Primary Content: Recent Assessments + Follow-ups Requiring Attention */}
-            <div className="grid gap-6 xl:grid-cols-12">
-              <section className="space-y-3 xl:col-span-7">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-[#30241F]">
-                    Recent assessments
-                  </h2>
-                  <Link
-                    href="/patients"
-                    className="text-xs font-semibold text-[#934632] hover:underline"
-                  >
-                    View all subjects
-                  </Link>
-                </div>
-                {loading ? (
-                  <Skeleton className="h-56 w-full" />
-                ) : (
-                  <DataTable
-                    rows={observations}
-                    keyExtractor={(r) => r.id}
-                    emptyState={
-                      <EmptyState
-                        icon={<ClipboardCheck size={22} />}
-                        title="No observations yet"
-                        description="Create your first wound observation to begin tracking changes."
-                      />
-                    }
-                    columns={[
-                      {
-                        key: "id",
-                        header: "Observation",
-                        render: (r) => (
-                          <span className="font-semibold tabular-nums">
-                            {r.id}
-                          </span>
-                        ),
-                      },
-                      {
-                        key: "subject",
-                        header: "Subject / Wound",
-                        render: (r) => (
-                          <span className="tabular-nums">
-                            {r.patientId} · {r.woundId}
-                          </span>
-                        ),
-                      },
-                      {
-                        key: "date",
-                        header: "Date",
-                        render: (r) => (
-                          <span className="tabular-nums">
-                            {formatShortDate(r.date)}
-                          </span>
-                        ),
-                      },
-                      {
-                        key: "area",
-                        header: "Area",
-                        align: "right",
-                        render: (r) =>
-                          formatPhysicalArea(r.areaCm2, r.calibrationStatus)
-                            .primary,
-                      },
-                      {
-                        key: "state",
-                        header: "Status",
-                        render: (r) => <StatusBadge state={r.state} />,
-                      },
-                    ]}
-                  />
-                )}
-              </section>
-
-              <section className="space-y-3 xl:col-span-5">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-[#30241F]">
-                    Follow-ups requiring attention
-                  </h2>
-                  <Link
-                    href="/review"
-                    className="text-xs font-semibold text-[#934632] hover:underline"
-                  >
-                    Open review queue
-                  </Link>
-                </div>
-
-                {loading ? (
-                  <Skeleton className="h-48 w-full" />
-                ) : attentionQueue.length === 0 ? (
-                  <EmptyState
-                    icon={<ClipboardCheck size={22} />}
-                    title="Queue is clear"
-                    description="No observations are currently flagged for reviewer attention."
-                  />
-                ) : (
-                  <div className="space-y-3">
-                    {attentionQueue.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between gap-3 rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-4"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-[#30241F]">
-                              {item.patientId} · {item.woundId}
-                            </span>
-                            <StatusBadge state={item.state} />
-                          </div>
-                          <p className="mt-1 text-xs text-[#6B5B53] tabular-nums">
-                            {item.id} · {formatShortDate(item.date)} ·{" "}
-                            {
-                              formatPhysicalArea(
-                                item.areaCm2,
-                                item.calibrationStatus
-                              ).primary
-                            }
-                          </p>
-                        </div>
-                        <Link
-                          href="/review"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#DFD5C5] bg-[#FAF7F2] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
-                        >
-                          <span>Review</span>
-                          <ArrowRight size={14} />
-                        </Link>
+            <section className="space-y-3">
+              <h2 className="font-editorial text-lg font-bold text-[#30241F]">
+                Recent observations
+              </h2>
+              {observations.length === 0 ? (
+                <EmptyState
+                  icon={<Camera size={20} />}
+                  title="No observations submitted yet"
+                  description="Capture or upload an RGB photograph for one of your wounds."
+                />
+              ) : (
+                <div className="grid gap-3 md:grid-cols-3">
+                  {observations.slice(0, 6).map((obs) => (
+                    <Link
+                      key={obs.id}
+                      href={`/analysis/${obs.id}`}
+                      className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-4 transition-ui hover:border-[#B85E46]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#30241F] tabular-nums">
+                          {formatShortDate(obs.capture_timestamp)}
+                        </span>
+                        <StatusBadge
+                          state={
+                            obs.review_status === "reviewed"
+                              ? "NORMAL"
+                              : "WATCH"
+                          }
+                          labelOverride={obs.review_status}
+                        />
                       </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-            </div>
-
-            {/* 3. Secondary Content: Trend + Latest Image Analysis */}
-            <div className="grid gap-6 xl:grid-cols-12">
-              <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 xl:col-span-7">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h2 className="text-base font-bold text-[#30241F]">
-                      Observed area over time
-                    </h2>
-                    <p className="text-xs text-[#6B5B53]">
-                      Calibrated cm² measurements across visits (delta{" "}
-                      {latest ? formatAreaDelta(latest.parPercent) : "—"})
-                    </p>
-                  </div>
-                  <Link
-                    href="/follow-up"
-                    className="text-xs font-semibold text-[#934632] hover:underline"
-                  >
-                    Compare visits
-                  </Link>
+                      <p className="mt-2 text-xs text-[#6B5B53]">
+                        Model status:{" "}
+                        <strong className="text-[#30241F]">
+                          {obs.model_run?.execution_status ?? "unavailable"}
+                        </strong>
+                      </p>
+                      {obs.is_retrospective && (
+                        <p className="mt-1 text-[11px] font-medium text-[#A66B16]">
+                          Retrospective upload
+                        </p>
+                      )}
+                    </Link>
+                  ))}
                 </div>
-                <AreaChart observations={observations} />
-              </section>
+              )}
+            </section>
+          </>
+        )}
 
-              <section className="space-y-4 xl:col-span-5">
-                {latest && (
-                  <>
-                    <ImageCanvas
-                      caption={`Latest capture (${latest.id}) · Segmentation confidence: ${formatConfidencePercent(
-                        latest.confidence
-                      )} (model confidence, not a diagnosis)`}
-                    />
-                    <AssessmentSummary observation={latest} />
-                  </>
-                )}
-              </section>
+        {!loading && isReviewer && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MetricCard
+                label="Assigned patients"
+                value={String(patients.length)}
+                source="Live patient directory"
+              />
+              <MetricCard
+                label="Awaiting review"
+                value={String(pendingReviews.length)}
+                source="Observation queue"
+              />
+              <MetricCard
+                label="Total observations"
+                value={String(observations.length)}
+                source="Recent window"
+              />
             </div>
+
+            <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-editorial text-lg font-bold text-[#30241F]">
+                  Observations awaiting review
+                </h2>
+                <Link
+                  href="/review"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#934632] hover:underline"
+                >
+                  <CheckSquare size={14} />
+                  <span>Open review workspace</span>
+                </Link>
+              </div>
+              {pendingReviews.length === 0 ? (
+                <p className="text-sm text-[#6B5B53]">
+                  No observations currently awaiting review.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#EFE7DA]">
+                  {pendingReviews.map((obs) => (
+                    <div
+                      key={obs.id}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                    >
+                      <div>
+                        <p className="text-sm font-semibold text-[#30241F] tabular-nums">
+                          Captured {formatShortDate(obs.capture_timestamp)} (
+                          {obs.capture_timezone})
+                        </p>
+                        <p className="text-xs text-[#6B5B53]">
+                          Source: {obs.source_type} · Model:{" "}
+                          {obs.model_run?.execution_status ?? "unavailable"}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/analysis/${obs.id}`}
+                        className="min-h-[38px] inline-flex items-center rounded-[10px] border border-[#DFD5C5] px-3 text-xs font-semibold text-[#30241F] hover:bg-[#EFE7DA]"
+                      >
+                        Inspect observation
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
           </>
         )}
       </div>
+
+      <Dialog
+        open={newWoundOpen}
+        onClose={() => setNewWoundOpen(false)}
+        title="Register new wound"
+      >
+        <form onSubmit={handleCreateWound} className="space-y-4">
+          <p className="text-xs text-[#6B5B53]">
+            Your wound identifier is generated securely by the backend.
+          </p>
+          <label className="block text-sm font-semibold text-[#30241F]">
+            Wound description / label
+            <input
+              type="text"
+              required
+              value={woundLabel}
+              onChange={(e) => setWoundLabel(e.target.value)}
+              placeholder="e.g. Right heel dressing site"
+              className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[#DFD5C5] px-3 text-sm font-normal"
+            />
+          </label>
+          <label className="block text-sm font-semibold text-[#30241F]">
+            Anatomical site
+            <input
+              type="text"
+              required
+              value={woundSite}
+              onChange={(e) => setWoundSite(e.target.value)}
+              placeholder="e.g. Right posterior calcaneus"
+              className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[#DFD5C5] px-3 text-sm font-normal"
+            />
+          </label>
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setNewWoundOpen(false)}
+              className="min-h-[40px] rounded-[10px] border border-[#DFD5C5] px-4 text-xs font-semibold text-[#30241F]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={creatingWound}
+              className="min-h-[40px] rounded-[10px] bg-[#B85E46] px-4 text-xs font-semibold text-white hover:bg-[#934632] disabled:opacity-60"
+            >
+              {creatingWound ? "Saving…" : "Save wound"}
+            </button>
+          </div>
+        </form>
+      </Dialog>
     </AppShell>
   );
 }
