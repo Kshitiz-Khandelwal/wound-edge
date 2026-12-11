@@ -105,6 +105,10 @@ export default function LiveAnalysisPage() {
     const run = observation?.model_run;
     if (!run || run.execution_status !== "pending" || isDemoMode) return;
 
+    const timer = setInterval(() => {
+      void loadDetail();
+    }, 1000);
+
     const unsubscribe = subscribeAnalysisEvents(
       run.id,
       (ev) => {
@@ -127,7 +131,10 @@ export default function LiveAnalysisPage() {
       }
     );
 
-    return () => unsubscribe();
+    return () => {
+      clearInterval(timer);
+      unsubscribe();
+    };
   }, [observation?.model_run, isDemoMode, loadDetail]);
 
   const run = observation?.model_run ?? null;
