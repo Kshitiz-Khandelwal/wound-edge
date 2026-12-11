@@ -1,250 +1,244 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Trash2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import {
+  BackendErrorPanel,
+  BandageLoader,
+} from "@/components/feedback/BandageLoader";
 import { AppShell } from "@/components/layout/AppShell";
 import {
-  Alert,
-  CalibrationStatus,
-  MeasurementFact,
+  EmptyState,
   PrototypeBanner,
   StatusBadge,
   Toast,
 } from "@/components/ui/primitives";
-import { ImageCanvas, type ImageViewMode } from "@/components/wound/ImageCanvas";
-import { DEMO_OBSERVATIONS, saveObservation } from "@/lib/api";
+import { ImageCanvas } from "@/components/wound/ImageCanvas";
 import {
-  formatConfidencePercent,
-  formatPhysicalArea,
-  formatPixelArea,
-} from "@/lib/format";
-import type { CalibrationStatusType } from "@/lib/types";
+  ApiError,
+  fetchAuthorizedImageBlobUrl,
+  fetchObservations,
+  submitReview,
+} from "@/lib/api";
+import { isReviewerRole, useAuth } from "@/lib/auth-context";
+import { DEMO_OBSERVATIONS } from "@/lib/demo-fixtures";
+import { formatShortDate } from "@/lib/format";
+import type { ObservationDetail, ReviewDecisionStatus } from "@/lib/types";
 
 export default function ResultReviewPage() {
-  const fallback = DEMO_OBSERVATIONS[0];
-  const [patientId, setPatientId] = useState(fallback.patientId);
-  const [woundId, setWoundId] = useState(fallback.woundId);
-  const [confidence, setConfidence] = useState(fallback.confidence);
-  const [areaCm2, setAreaCm2] = useState<number | null>(fallback.areaCm2);
-  const [pixelArea, setPixelArea] = useState(fallback.pixelArea);
-  const [boundingBox, setBoundingBox] = useState(fallback.boundingBox);
-  const [inferenceTime, setInferenceTime] = useState(fallback.inferenceTimeSec);
-  const [modelVersion, setModelVersion] = useState(fallback.modelVersion);
-  const [calibrationStatus, setCalibrationStatus] =
-    useState<CalibrationStatusType>(fallback.calibrationStatus);
-  const [imageSrc, setImageSrc] = useState<string | null>(
-    "/assets/clinical/wound-photography/finger-abrasion.jpg"
-  );
+  const { user, isDemoMode } = useAuth();
+  const [observations, setObservations] = useState<ObservationDetail[]>([]);
+  const [selected, setSelected] = useState<ObservationDetail | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const [viewMode, setViewMode] = useState<ImageViewMode>("overlay");
-  const [overlayReviewed, setOverlayReviewed] = useState(true);
-  const [note, setNote] = useState("");
+  const [decision, setDecision] = useState<ReviewDecisionStatus>("approved");
+  const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
-  const [savedId, setSavedId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const raw = sessionStorage.getItem("wt_pending_review");
-    if (!raw) return;
-    queueMicrotask(() => {
-      try {
-        const parsed = JSON.parse(raw);
-        setPatientId(parsed.patientId || fallback.patientId);
-        setWoundId(parsed.woundId || fallback.woundId);
-        setConfidence(parsed.result?.segmentation?.confidence ?? 0.94);
-        const isCalibrated = Boolean(parsed.calibrated);
-        setCalibrationStatus(isCalibrated ? "verified_marker" : "uncalibrated");
-        setAreaCm2(
-          isCalibrated
-            ? (parsed.result?.segmentation?.estimated_area_cm2 ?? 4.21)
-            : null
-        );
-        setPixelArea(parsed.result?.segmentation?.pixel_area ?? 18442);
-        setBoundingBox(
-          parsed.result?.segmentation?.bounding_box ?? "284 × 198 px"
-        );
-        setInferenceTime(
-          parsed.result?.segmentation?.inference_time_sec ?? 0.38
-        );
-        setModelVersion(
-          parsed.result?.segmentation?.model_version ?? "U-Net-Binary v0.9-proto"
-        );
-        if (parsed.imageDataUrl) {
-          setImageSrc(parsed.imageDataUrl);
+  const loadQueue = useCallback(async () => {
+    if (!user || !isReviewerRole(user.role)) return;
+    if (isDemoMode) {
+      setObservations(DEMO_OBSERVATIONS);
+      setSelected(DEMO_OBSERVATIONS[0] ?? null);
+      setImageUrl("/assets/clinical/wound-photography/finger-abrasion.jpg");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetchObservations({ limit: 30 });
+      setObservations(res.items);
+      const first = res.items[0] ?? null;
+      setSelected(first);
+      if (first) {
+        try {
+          setImageUrl(await fetchAuthorizedImageBlobUrl(first.id));
+        } catch {
+          setImageUrl(null);
         }
-        setOverlayReviewed(false);
-      } catch {
-        // ignore malformed session data
       }
-    });
-  }, [fallback.patientId, fallback.woundId]);
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Unable to load observations for review."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [user, isDemoMode]);
 
-  const area = formatPhysicalArea(areaCm2, calibrationStatus);
+  useEffect(() => {
+    void loadQueue();
+  }, [loadQueue]);
 
-  const handleSave = async () => {
-    if (!overlayReviewed) return;
-    setSaving(true);
-    const res = await saveObservation({
-      patient_id: patientId,
-      wound_id: woundId,
-      area_cm2: areaCm2 ?? 0,
-      note,
-    });
-    setSaving(false);
-    setSavedId(res.id);
-    setToast(
-      `Saved ${res.id} (${
-        res.sourceMode === "live_api" ? "Live API" : "Demo mode"
-      })`
-    );
+  const handleSelect = async (obs: ObservationDetail) => {
+    setSelected(obs);
+    if (isDemoMode) {
+      setImageUrl("/assets/clinical/wound-photography/finger-abrasion.jpg");
+      return;
+    }
+    try {
+      setImageUrl(await fetchAuthorizedImageBlobUrl(obs.id));
+    } catch {
+      setImageUrl(null);
+    }
   };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selected) return;
+    setSaving(true);
+    try {
+      if (!isDemoMode) {
+        await submitReview(selected.id, { status: decision, notes });
+      }
+      setToast(`Review recorded (${decision}).`);
+      setNotes("");
+      await loadQueue();
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : "Failed to submit review."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!user || !isReviewerRole(user.role)) {
+    return (
+      <AppShell title="Result review" context="Reviewer access required">
+        <div className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-6 text-sm text-[#6B5B53]">
+          Reviewer authentication is required to inspect and sign off
+          observations.{" "}
+          <Link href="/login" className="font-semibold text-[#934632] underline">
+            Sign in
+          </Link>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell
       title="Result review"
-      context={`${patientId} · ${woundId} · Inspect overlay before saving`}
-      action={
-        <Link
-          href="/assessment"
-          className="inline-flex min-h-[44px] items-center rounded-[10px] border border-[#E6DED5] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#241B18] hover:bg-[#F8F5F0]"
-        >
-          New capture
-        </Link>
-      }
+      context="Inspect original captures, model artifacts, and append reviewer decisions"
     >
       <div className="space-y-6">
         <PrototypeBanner compact />
-
-        {savedId && (
-          <Alert
-            variant="success"
-            title={`Observation ${savedId} recorded`}
-            action={
-              <Link
-                href="/follow-up"
-                className="inline-flex min-h-[44px] items-center rounded-[10px] bg-[#2F7A61] px-3.5 text-xs font-semibold text-white"
-              >
-                Compare in Follow-up
-              </Link>
-            }
-          >
-            Saved with calibration provenance and model metadata.
-          </Alert>
+        {error && (
+          <BackendErrorPanel
+            message={error}
+            onRetry={() => void loadQueue()}
+          />
         )}
+        {loading && <BandageLoader label="Loading observation queue…" />}
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Dominant Image Canvas (7 cols on desktop, full width on mobile) */}
-          <div className="space-y-4 lg:col-span-7">
-            <ImageCanvas
-              imageSrc={imageSrc}
-              mode={viewMode}
-              onModeChange={(m) => {
-                setViewMode(m);
-                if (m === "overlay") setOverlayReviewed(true);
-              }}
-              caption="Switch between Original, Binary Mask, and Overlay, or use Zoom & Split view to verify boundary alignment."
-            />
-
-            <div className="rounded-[12px] border border-[#E6DED5] bg-[#FFFFFF] p-5">
-              <label className="block text-sm font-semibold text-[#241B18]">
-                Reviewer observation note
-                <textarea
-                  rows={3}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder="Record lighting, marker placement, or boundary observations..."
-                  className="mt-2 w-full rounded-[10px] border border-[#E6DED5] p-3 text-sm text-[#241B18]"
-                />
-              </label>
-
-              <label className="mt-4 flex min-h-[44px] cursor-pointer items-center gap-3 rounded-[10px] border border-[#E6DED5] bg-[#FAF8F5] px-3.5 py-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={overlayReviewed}
-                  onChange={(e) => setOverlayReviewed(e.target.checked)}
-                  className="h-4 w-4 accent-[#B85C43]"
-                />
-                <span>
-                  I have reviewed the segmentation overlay against the original
-                  image.
-                </span>
-              </label>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  href="/dashboard"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#E6DED5] px-4 text-sm font-semibold text-[#6E625B] hover:text-[#241B18]"
-                >
-                  <Trash2 size={15} />
-                  <span>Discard</span>
-                </Link>
-                <button
-                  type="button"
-                  disabled={!overlayReviewed || saving}
-                  onClick={handleSave}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85C43] px-5 text-sm font-semibold text-white transition-ui hover:bg-[#8F3F2D] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <CheckCircle2 size={16} />
-                  <span>{saving ? "Saving..." : "Save assessment"}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Facts Rail (5 cols on desktop, moves below canvas on mobile) */}
-          <aside className="space-y-4 lg:col-span-5">
-            <div className="rounded-[12px] border border-[#E6DED5] bg-[#FFFFFF] p-5">
-              <div className="flex items-center justify-between border-b border-[#E6DED5] pb-3">
-                <h2 className="text-base font-bold text-[#241B18]">
-                  Measurement facts
+        {!loading && observations.length === 0 ? (
+          <EmptyState
+            icon={<CheckCircle2 size={20} />}
+            title="No observations in queue"
+            description="Observations submitted by patients will appear here for review."
+          />
+        ) : (
+          selected && (
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B5B53]">
+                  Observations ({observations.length})
                 </h2>
-                <StatusBadge state="WATCH" labelOverride="Pending save" />
+                {observations.map((obs) => (
+                  <button
+                    key={obs.id}
+                    type="button"
+                    onClick={() => void handleSelect(obs)}
+                    className={`w-full rounded-[10px] border p-3 text-left text-xs transition-ui ${
+                      selected.id === obs.id
+                        ? "border-[#B85E46] bg-[#FAF7F2]"
+                        : "border-[#DFD5C5] bg-[#FFFFFF]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[#30241F] tabular-nums">
+                        {formatShortDate(obs.capture_timestamp)}
+                      </span>
+                      <StatusBadge
+                        state={
+                          obs.review_status === "reviewed" ? "NORMAL" : "WATCH"
+                        }
+                        labelOverride={obs.review_status}
+                      />
+                    </div>
+                    <p className="mt-1 text-[#6B5B53]">
+                      Model: {obs.model_run?.execution_status ?? "unavailable"}
+                    </p>
+                  </button>
+                ))}
               </div>
 
-              <div className="mt-2">
-                <MeasurementFact
-                  label="Segmentation confidence"
-                  value={formatConfidencePercent(confidence)}
-                  qualifier="Model confidence in predicted boundary"
-                  helpText="Model confidence in the predicted wound boundary; not a diagnosis or clinical certainty."
-                />
-                <MeasurementFact
-                  label="Observed area"
-                  value={area.primary}
-                  qualifier={area.qualifier}
-                  helpText="Physical cm² is estimated only when a reference marker is verified on the wound plane."
-                />
-                <MeasurementFact
-                  label="Pixel area"
-                  value={formatPixelArea(pixelArea)}
-                  qualifier="Raw segmented mask pixel count"
-                />
-                <MeasurementFact
-                  label="Bounding box"
-                  value={boundingBox}
-                  qualifier="Pixel extents of predicted region"
-                />
-                <MeasurementFact
-                  label="Inference time"
-                  value={`${inferenceTime.toFixed(2)} s`}
-                  qualifier="Single-frame segmentation latency"
-                />
-                <MeasurementFact
-                  label="Model & run"
-                  value={modelVersion}
-                  qualifier="Research prototype checkpoint"
+              <div className="lg:col-span-6">
+                <ImageCanvas
+                  imageSrc={imageUrl}
+                  maskSrc={selected.model_run?.mask_url ?? null}
+                  overlaySrc={selected.model_run?.overlay_url ?? null}
+                  contourPoints={selected.model_run?.contour_points ?? null}
+                  imageWidth={selected.image_asset?.width_px ?? 640}
+                  imageHeight={selected.image_asset?.height_px ?? 400}
+                  modelVersion={selected.model_run?.model_version ?? null}
                 />
               </div>
+
+              <form
+                onSubmit={handleSubmitReview}
+                className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-4 lg:col-span-3"
+              >
+                <h2 className="font-editorial text-base font-bold text-[#30241F]">
+                  Reviewer decision
+                </h2>
+                <label className="block text-xs font-semibold text-[#30241F]">
+                  Status
+                  <select
+                    value={decision}
+                    onChange={(e) =>
+                      setDecision(e.target.value as ReviewDecisionStatus)
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded-[10px] border border-[#DFD5C5] bg-[#FFFFFF] px-3 text-sm font-normal"
+                  >
+                    <option value="approved">Approved</option>
+                    <option value="needs_retake">Needs retake</option>
+                    <option value="flagged">Flagged for follow-up</option>
+                  </select>
+                </label>
+
+                <label className="block text-xs font-semibold text-[#30241F]">
+                  Reviewer notes
+                  <textarea
+                    rows={4}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Record image quality or boundary observations…"
+                    className="mt-1.5 w-full rounded-[10px] border border-[#DFD5C5] p-2.5 text-xs font-normal"
+                  />
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B85E46] px-4 text-xs font-semibold text-white hover:bg-[#934632] disabled:opacity-60"
+                >
+                  <CheckCircle2 size={15} />
+                  <span>{saving ? "Saving…" : "Submit review"}</span>
+                </button>
+              </form>
             </div>
-
-            <CalibrationStatus status={calibrationStatus} />
-          </aside>
-        </div>
+          )
+        )}
       </div>
-
-      <Toast message={toast} onDismiss={() => setToast(null)} />
+      {toast && <Toast message={toast} onDismiss={() => setToast(null)} />}
     </AppShell>
   );
 }
