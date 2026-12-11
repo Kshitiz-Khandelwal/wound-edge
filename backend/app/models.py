@@ -23,8 +23,10 @@ class User(Base):
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: _new_id("USR"))
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    display_name: Mapped[str] = mapped_column(String(120), nullable=False, default="Research User")
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    role: Mapped[str] = mapped_column(String(32), nullable=False, default="patient")  # patient | reviewer
+    role: Mapped[str] = mapped_column(String(32), nullable=False, default="patient")  # patient | reviewer | admin
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="active")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
@@ -41,8 +43,11 @@ class Patient(Base):
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: _new_id("PT"))
     owner_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
-    pseudonym: Mapped[str] = mapped_column(String(120), nullable=False)
+    research_subject_id: Mapped[str] = mapped_column(String(64), nullable=False, default=lambda: _new_id("SUBJ"))
+    display_name: Mapped[str] = mapped_column(String(120), nullable=False, default="Research Subject")
+    pseudonym: Mapped[str] = mapped_column(String(120), nullable=False, default="Research Subject")
     cohort: Mapped[str] = mapped_column(String(120), nullable=False, default="Research Cohort")
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="active")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     wounds: Mapped[list[Wound]] = relationship(back_populates="patient", cascade="all, delete-orphan")
@@ -53,7 +58,13 @@ class Wound(Base):
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: _new_id("WD"))
     patient_id: Mapped[str] = mapped_column(ForeignKey("patients.id"), nullable=False, index=True)
+    label: Mapped[str] = mapped_column(String(120), nullable=False, default="Wound site")
     site: Mapped[str] = mapped_column(String(160), nullable=False)
+    onset_date: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    onset_source: Mapped[str] = mapped_column(String(64), nullable=False, default="patient_reported")
+    onset_precision: Mapped[str] = mapped_column(String(32), nullable=False, default="day")
+    baseline_observation_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="active")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     patient: Mapped[Patient] = relationship(back_populates="wounds")
@@ -67,6 +78,12 @@ class Observation(Base):
     patient_id: Mapped[str] = mapped_column(ForeignKey("patients.id"), nullable=False, index=True)
     wound_id: Mapped[str] = mapped_column(ForeignKey("wounds.id"), nullable=False, index=True)
     created_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    capture_timestamp: Mapped[str] = mapped_column(String(64), nullable=False, default=lambda: _utcnow().isoformat())
+    capture_timezone: Mapped[str] = mapped_column(String(64), nullable=False, default="UTC")
+    scheduled_date: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    is_retrospective: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    source_type: Mapped[str] = mapped_column(String(32), nullable=False, default="patient_upload")
+    review_status: Mapped[str] = mapped_column(String(32), nullable=False, default="pending")
     calibration_status: Mapped[str] = mapped_column(String(32), nullable=False, default="uncalibrated")
     calibration_method: Mapped[str] = mapped_column(String(160), nullable=False, default="No reference marker")
     marker_mm: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -82,6 +99,7 @@ class Observation(Base):
     wound: Mapped[Wound] = relationship(back_populates="observations")
     assets: Mapped[list[ImageAsset]] = relationship(back_populates="observation", cascade="all, delete-orphan")
     model_runs: Mapped[list[ModelRun]] = relationship(back_populates="observation", cascade="all, delete-orphan")
+    reviews: Mapped[list[Review]] = relationship(back_populates="observation", cascade="all, delete-orphan")
 
 
 class ImageAsset(Base):
@@ -92,6 +110,7 @@ class ImageAsset(Base):
     asset_type: Mapped[str] = mapped_column(String(32), nullable=False)  # original | preprocessed | probability_map | mask | overlay
     storage_key: Mapped[str] = mapped_column(String(255), nullable=False)
     mime_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -110,6 +129,7 @@ class ModelRun(Base):
     classifier_version: Mapped[str | None] = mapped_column(String(120), nullable=True)
     classifier_label: Mapped[str | None] = mapped_column(String(32), nullable=True)
     classifier_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    checkpoint_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     segmenter_version: Mapped[str | None] = mapped_column(String(120), nullable=True)
     input_shape: Mapped[str | None] = mapped_column(String(64), nullable=True)
     output_shape: Mapped[str | None] = mapped_column(String(64), nullable=True)
@@ -122,6 +142,20 @@ class ModelRun(Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     observation: Mapped[Observation] = relationship(back_populates="model_runs")
+
+
+class Review(Base):
+    __tablename__ = "reviews"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: _new_id("REV"))
+    observation_id: Mapped[str] = mapped_column(ForeignKey("observations.id"), nullable=False, index=True)
+    reviewer_id: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)  # approved | needs_retake | flagged
+    notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    observation: Mapped[Observation] = relationship(back_populates="reviews")
 
 
 class AuditLog(Base):

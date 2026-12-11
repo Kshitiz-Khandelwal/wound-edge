@@ -309,24 +309,11 @@ export function CompareViewer({
                 alt={`${panel.label} clinical wound photograph`}
                 className="h-full w-full object-cover"
               />
-              <svg
-                viewBox="0 0 400 250"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                aria-hidden="true"
-              >
-                <g
-                  transform={`translate(200,125) scale(${panel.scale}) translate(-200,-125)`}
-                >
-                  <path
-                    d="M140,92 C175,65 238,70 258,104 C274,132 256,174 222,182 C186,192 142,174 132,140 C126,120 130,104 140,92 Z"
-                    fill="#B85E46"
-                    fillOpacity={(locked ? overlayOpacity : 40) / 100}
-                    stroke="#FFFFFF"
-                    strokeWidth="2.5"
-                  />
-                </g>
-              </svg>
+              {overlayOpacity > 0 && (
+                <span className="absolute bottom-2 left-2 rounded bg-[#30241F]/85 px-2 py-1 text-[11px] font-medium text-white">
+                  Segmentation overlay unavailable (no trained checkpoint)
+                </span>
+              )}
             </div>
             <p className="mt-2 text-xs text-[#6E625B]">
               {panel.obs.calibrationMethod}

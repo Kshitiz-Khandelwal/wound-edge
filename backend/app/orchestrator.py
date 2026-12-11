@@ -7,13 +7,13 @@ import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-from pathlib import Path
 
 from ai.inference.pipeline import (
     ModelRegistry,
     ValidatedImage,
     execute_inference_pipeline,
 )
+from ai.inference.surgwound_service import run_surgwound_healing_classification
 from app.config import MODELS_REGISTRY_DIR, STORAGE_DIR
 from app.db import SessionLocal
 from app.models import ImageAsset, ModelRun, Observation
@@ -23,15 +23,24 @@ _EVENTS_LOCK = threading.Lock()
 _RUN_EVENTS: dict[str, list[dict]] = {}
 
 
-def append_run_event(run_id: str, stage: str, status: str, detail: str) -> dict:
+def append_run_event(
+    run_id: str,
+    stage: str,
+    status: str,
+    detail: str,
+    progress_pct: int | None = None,
+) -> dict:
     with _EVENTS_LOCK:
         seq = len(_RUN_EVENTS.setdefault(run_id, [])) + 1
         evt = {
+            "event_id": f"{run_id}-{seq}",
             "run_id": run_id,
             "seq": seq,
             "stage": stage,
             "status": status,
+            "message": detail,
             "detail": detail,
+            "progress_pct": progress_pct,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
         _RUN_EVENTS[run_id].append(evt)
@@ -61,6 +70,7 @@ def _save_private_artifact(
         asset_type=asset_type,
         storage_key=key,
         mime_type="image/png",
+        file_size_bytes=len(data),
         width=width,
         height=height,
         sha256=sha256,
@@ -77,16 +87,38 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
         run.status = "running"
         db.commit()
 
+        # 1. Run genuine SurgWound Healing Status classification if checkpoint is present
+        append_run_event(run_id, "surgwound_classification", "started", "Checking SurgWound ResNet-18 checkpoint", 35)
+        sw_pred = run_surgwound_healing_classification(validated, MODELS_REGISTRY_DIR)
+        if sw_pred.status == "completed" and sw_pred.predicted_class and sw_pred.probabilities:
+            conf = sw_pred.probabilities.get(sw_pred.predicted_class, max(sw_pred.probabilities.values()))
+            append_run_event(
+                run_id,
+                "surgwound_classification",
+                "completed",
+                f"SurgWound Healing Status: {sw_pred.predicted_class} ({conf:.1%})",
+                60,
+            )
+        else:
+            append_run_event(
+                run_id,
+                "surgwound_classification",
+                sw_pred.status,
+                "SurgWound classification unavailable",
+                60,
+            )
+
+        # 2. Check segmentation pipeline (honestly unavailable if no segmentation checkpoint exists)
         registry = ModelRegistry(MODELS_REGISTRY_DIR)
         out = execute_inference_pipeline(
             validated,
             registry,
-            on_stage=lambda s, st, d: append_run_event(run_id, s, st, d),
+            on_stage=lambda s, st, d: append_run_event(run_id, s, st, d, 85),
         )
 
         for asset_type, png_bytes in out.artifacts.items():
             if asset_type == "original":
-                continue  # original already saved before background job
+                continue
             db.add(
                 _save_private_artifact(
                     obs_id,
@@ -98,18 +130,29 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
                 )
             )
 
-        run.status = out.status
-        run.device = out.device
-        run.classifier_version = out.classifier_version
-        run.classifier_label = out.classifier_label
-        run.classifier_confidence = out.classifier_confidence
+        # Combine real SurgWound classification + segmentation state without fabricating segmentation metrics
+        warnings = list(sw_pred.warnings) + list(out.warnings)
+        if sw_pred.status == "completed" and out.status == "unavailable":
+            run.status = "completed"
+        else:
+            run.status = out.status
+
+        run.device = sw_pred.device if sw_pred.status == "completed" else out.device
+        run.classifier_version = sw_pred.model_id if sw_pred.status == "completed" else out.classifier_version
+        run.classifier_label = sw_pred.predicted_class if sw_pred.status == "completed" else out.classifier_label
+        run.classifier_confidence = (
+            sw_pred.probabilities.get(sw_pred.predicted_class)
+            if (sw_pred.status == "completed" and sw_pred.probabilities and sw_pred.predicted_class)
+            else out.classifier_confidence
+        )
+        run.checkpoint_id = sw_pred.checkpoint_sha256[:16] if sw_pred.checkpoint_sha256 else None
         run.segmenter_version = out.segmenter_version
-        run.input_shape = out.input_shape
+        run.input_shape = sw_pred.input_shape or out.input_shape
         run.output_shape = out.output_shape
-        run.pixel_area = out.pixel_area
-        run.bounding_box = out.bounding_box
-        run.inference_time_sec = out.inference_time_sec
-        run.warnings_json = json.dumps(out.warnings)
+        run.pixel_area = out.pixel_area  # None when segmentation is unavailable
+        run.bounding_box = out.bounding_box  # None when segmentation is unavailable
+        run.inference_time_sec = sw_pred.inference_time_sec if sw_pred.status == "completed" else out.inference_time_sec
+        run.warnings_json = json.dumps(warnings)
         run.error_message = out.error_message
         run.completed_at = datetime.now(timezone.utc)
 
@@ -119,7 +162,13 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
             obs.bounding_box = out.bounding_box
 
         db.commit()
-        append_run_event(run_id, "done", out.status, f"Run finished with status={out.status}")
+        append_run_event(
+            run_id,
+            "done",
+            run.status,
+            f"Run finished (classification={run.classifier_label or 'unavailable'}, segmentation={out.status})",
+            100,
+        )
     except Exception as exc:
         db.rollback()
         run = db.get(ModelRun, run_id)
@@ -128,7 +177,7 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
             run.error_message = "Inference execution failed."
             run.completed_at = datetime.now(timezone.utc)
             db.commit()
-        append_run_event(run_id, "error", "failed", str(exc))
+        append_run_event(run_id, "error", "failed", str(exc), 100)
     finally:
         db.close()
 

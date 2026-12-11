@@ -100,47 +100,73 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
         assert h.status_code == 200
         assert h.json()["status"] == "ok"
 
-        # 2. Register two patients
+        # 2. Register patient1 (auto-creates Patient record) & patient2 & reviewer
         r1 = client.post(
             "/api/auth/register",
-            json={"email": "patient1@example.org", "password": "strongpassword1", "role": "patient"},
+            json={
+                "email": "patient1@example.org",
+                "password": "strongpassword1",
+                "display_name": "Patient One",
+                "consent_acknowledged": True,
+                "consent_version": "v1.0",
+                "role": "patient",
+            },
         )
         assert r1.status_code == 201
         token1 = r1.json()["access_token"]
+        patient_id = r1.json()["patient_id"]
+        assert patient_id is not None
         headers1 = {"Authorization": f"Bearer {token1}"}
 
         r2 = client.post(
             "/api/auth/register",
-            json={"email": "patient2@example.org", "password": "strongpassword2", "role": "patient"},
+            json={
+                "email": "patient2@example.org",
+                "password": "strongpassword2",
+                "display_name": "Patient Two",
+                "role": "patient",
+            },
         )
         assert r2.status_code == 201
         headers2 = {"Authorization": f"Bearer {r2.json()['access_token']}"}
 
-        # 3. Create patient & wound under patient1
-        p = client.post("/api/patients", json={"pseudonym": "PT-TEST-01", "cohort": "Test"}, headers=headers1)
-        assert p.status_code == 201
-        patient_id = p.json()["id"]
+        rev_reg = client.post(
+            "/api/auth/register",
+            json={
+                "email": "reviewer@example.org",
+                "password": "reviewerpassword1",
+                "display_name": "Dr Reviewer",
+                "role": "reviewer",
+            },
+        )
+        assert rev_reg.status_code == 201
+        rev_headers = {"Authorization": f"Bearer {rev_reg.json()['access_token']}"}
 
-        # Ownership check: patient2 cannot create a wound on patient1
+        # 3. Ownership check: patient2 cannot create a wound on patient1
         w_forbidden = client.post(
             "/api/wounds",
-            json={"patient_id": patient_id, "site": "Left ankle"},
+            json={"patient_id": patient_id, "label": "Ankle", "anatomical_site": "Left ankle"},
             headers=headers2,
         )
         assert w_forbidden.status_code == 403
 
         w = client.post(
             "/api/wounds",
-            json={"patient_id": patient_id, "site": "Left ankle"},
+            json={"label": "Ankle", "anatomical_site": "Left ankle"},
             headers=headers1,
         )
         assert w.status_code == 201
         wound_id = w.json()["id"]
 
-        # 4. Upload RGB image -> Observation + ModelRun
+        # 4. Upload RGB image (canonical contract: wound_id + file) -> Observation + ModelRun
         obs_res = client.post(
             "/api/observations",
-            data={"patient_id": patient_id, "wound_id": wound_id, "calibration_status": "uncalibrated"},
+            data={
+                "wound_id": wound_id,
+                "capture_timestamp": "2026-12-11T10:00:00Z",
+                "capture_timezone": "UTC",
+                "calibration_status": "uncalibrated",
+            },
             files={"file": ("wound.png", _make_png_bytes(240, 180), "image/png")},
             headers=headers1,
         )
@@ -148,9 +174,9 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
         obs_id = obs_res.json()["observation_id"]
         run_id = obs_res.json()["run_id"]
 
-        # 5. Poll run until background task settles (unavailable without checkpoints)
+        # 5. Poll run until background SurgWound classification + segmentation check settles
         run_data = None
-        for _ in range(30):
+        for _ in range(40):
             rr = client.get(f"/api/analysis-runs/{run_id}", headers=headers1)
             assert rr.status_code == 200
             run_data = rr.json()
@@ -159,30 +185,41 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
             time.sleep(0.05)
 
         assert run_data is not None
-        assert run_data["status"] == "unavailable"
+        assert run_data["classifier_label"] in ("Healed", "Not Healed")
+        assert run_data["pixel_area"] is None  # segmentation unavailable -> never fabricated
         assert "original" in run_data["available_artifacts"]
 
-        # 6. SSE events stream
-        sse = client.get(f"/api/analysis-runs/{run_id}/events", headers=headers1)
+        # 6. SSE events stream via /api/runs/{run_id}/events
+        sse = client.get(f"/api/runs/{run_id}/events")
         assert sse.status_code == 200
         assert "text/event-stream" in sse.headers["content-type"]
         assert "image_received" in sse.text
 
-        # 7. Private artifact retrieval (authorized vs unauthorized)
-        art_ok = client.get(f"/api/analysis-runs/{run_id}/artifacts/original", headers=headers1)
-        assert art_ok.status_code == 200
-        assert art_ok.headers["content-type"] == "image/png"
+        # 7. Private image retrieval via /api/observations/{id}/image (authorized vs unauthorized)
+        img_ok = client.get(f"/api/observations/{obs_id}/image", headers=headers1)
+        assert img_ok.status_code == 200
+        assert img_ok.headers["content-type"] == "image/png"
 
-        art_denied = client.get(f"/api/analysis-runs/{run_id}/artifacts/original", headers=headers2)
-        assert art_denied.status_code == 403
+        img_denied = client.get(f"/api/observations/{obs_id}/image", headers=headers2)
+        assert img_denied.status_code == 403
 
-        # 8. Report generation
+        # 8. Reviewer sign-off
+        rev_res = client.post(
+            f"/api/observations/{obs_id}/review",
+            json={"status": "approved", "notes": "Verified original image and SurgWound output."},
+            headers=rev_headers,
+        )
+        assert rev_res.status_code == 200
+        assert rev_res.json()["status"] == "approved"
+
+        # 9. Report generation
         rep = client.get(f"/api/reports/{obs_id}", headers=headers1)
         assert rep.status_code == 200
         assert rep.json()["observation_id"] == obs_id
+        assert rep.json()["pixel_area"] is None
         assert "not clinically validated" in rep.json()["disclaimer"].lower()
 
-        # 9. Logout revokes token
+        # 10. Logout revokes token
         out = client.post("/api/auth/logout", headers=headers1)
         assert out.status_code == 200
         me_after = client.get("/api/auth/me", headers=headers1)
