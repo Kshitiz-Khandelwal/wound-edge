@@ -1,0 +1,28 @@
+{
+  "total_valid_records": 686,
+  "excluded_count": 0,
+  "exclusions": [],
+  "split_class_counts": {
+    "train": {
+      "Healed": 282,
+      "Not Healed": 198
+    },
+    "val": {
+      "Healed": 42,
+      "Not Healed": 27
+    },
+    "test": {
+      "Not Healed": 55,
+      "Healed": 82
+    }
+  },
+  "cross_split_exact_sha256_count": 0,
+  "cross_split_image_name_count": 0,
+  "near_duplicate_ahash_groups": 1,
+  "label_map": {
+    "Not Healed": 0,
+    "Healed": 1
+  },
+  "patient_ids_available": false,
+  "segmentation_masks_available": false
+}

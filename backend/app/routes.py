@@ -29,6 +29,7 @@ from ai.inference.pipeline import (
     execute_inference_pipeline,
     validate_and_decode_image,
 )
+from ai.inference.surgwound_service import run_surgwound_healing_classification
 from app.config import (
     JWT_ALGORITHM,
     JWT_SECRET,
@@ -618,4 +619,65 @@ async def analyze_sync(file: UploadFile = File(...)):
             if out.status == "unavailable"
             else "Prototype model output. Physical cm² requires marker calibration."
         ),
+    }
+
+
+@router.post("/surgwound/classify")
+async def classify_surgwound_healing(
+    file: UploadFile = File(...),
+    observation_id: Optional[str] = Form(default=None),
+    user: User | None = Depends(get_current_user_optional),
+    db: Session = Depends(get_db),
+):
+    """SurgWound Healing Status attribute classification (Not Healed vs Healed)."""
+    raw_bytes = await file.read()
+    try:
+        validated = validate_and_decode_image(raw_bytes, max_bytes=MAX_UPLOAD_BYTES)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    pred = run_surgwound_healing_classification(validated, MODELS_REGISTRY_DIR)
+
+    run_id = None
+    if observation_id:
+        obs = db.get(Observation, observation_id)
+        if not obs:
+            raise HTTPException(status_code=404, detail="Observation not found")
+        if user:
+            patient = db.get(Patient, obs.patient_id)
+            if patient:
+                _assert_patient_access(patient, user)
+        run = ModelRun(
+            observation_id=obs.id,
+            status=pred.status,
+            device=pred.device,
+            classifier_version=pred.model_id,
+            classifier_label=pred.predicted_class,
+            classifier_confidence=(
+                max(pred.probabilities.values()) if pred.probabilities else None
+            ),
+            input_shape=pred.input_shape,
+            inference_time_sec=pred.inference_time_sec,
+            warnings_json=json.dumps(pred.warnings),
+        )
+        db.add(run)
+        db.commit()
+        db.refresh(run)
+        run_id = run.id
+
+    return {
+        "task": pred.task,
+        "status": pred.status,
+        "run_id": run_id,
+        "model_id": pred.model_id,
+        "promotion_status": pred.promotion_status,
+        "checkpoint_sha256": pred.checkpoint_sha256,
+        "predicted_class": pred.predicted_class,
+        "probabilities": pred.probabilities,
+        "device": pred.device,
+        "input_shape": pred.input_shape,
+        "inference_time_sec": pred.inference_time_sec,
+        "warnings": pred.warnings,
+        "limitations": pred.limitations,
+        "disclaimer": "Research prototype — SurgWound Healing Status attribute only; not a segmentation mask or clinical diagnosis.",
     }

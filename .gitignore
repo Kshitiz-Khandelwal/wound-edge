@@ -27,10 +27,14 @@ datasets/raw/*
 !datasets/raw/.gitkeep
 datasets/annotations/*
 !datasets/annotations/.gitkeep
+datasets/surgwound/raw/
+datasets/surgwound/processed/
 models/segmentation/*
 !models/segmentation/.gitkeep
 models/fusion/*
 !models/fusion/.gitkeep
+models/registry/**/*.pth
+models/registry/**/*.pt
 storage/raw/*
 !storage/raw/.gitkeep
 storage/processed/*

@@ -1,0 +1,687 @@
+id,image_name,split,raw_label,label,width,height,sha256,ahash,processed_path
+606.jpg_healing_status,606.jpg,train,Healed,1,640,1385,785dca7cbeee619b5871d09c70a701a61e09d9e4dc5aa326efe58e59f78323ab,ffffff031f0f0f00,datasets/surgwound/processed/images/train/606.png
+76.jpg_healing_status,76.jpg,train,Not Healed,0,640,469,d1d18c1bee146ced21a0f231263c0bf08f35aeddaa1edc75d71d03dbfc4339bf,e0f3e3c3c7f7e7e7,datasets/surgwound/processed/images/train/76.png
+403.jpg_healing_status,403.jpg,train,Not Healed,0,640,853,1ebf1acd29dc37b94e499170b4400d5ecc75190a458f713ce2462bad591c46b0,cf4c08808999b9ff,datasets/surgwound/processed/images/train/403.png
+286.jpg_healing_status,286.jpg,train,Healed,1,640,853,37f7a174c8e8cb3df60f800541e81cc9d47bef43c9bd5cc90edb41c5c31fd636,8f0f0703083f3f1f,datasets/surgwound/processed/images/train/286.png
+678.jpg_healing_status,678.jpg,train,Not Healed,0,640,1138,19fa76386c13e464d39862b5b78e7f351ab0ed972f31894e87ae10a412d96274,1090f2e7e6e7c682,datasets/surgwound/processed/images/train/678.png
+561.jpg_healing_status,561.jpg,train,Not Healed,0,640,480,f53c27715ad8ba6ebbfafd792c8e32f172c248e79691c0c90e05dfb9fb525c72,3d1e1f1f1f3f0100,datasets/surgwound/processed/images/train/561.png
+792.jpg_healing_status,792.jpg,train,Not Healed,0,1440,1920,efa1f805dd76a058093aca67a97d8ccce5a3ecb01059f76f24592a17a71ce933,901808087ffffff1,datasets/surgwound/processed/images/train/792.png
+930.jpg_healing_status,930.jpg,train,Healed,1,1335,1080,82e0fb45d1073460b294d7ab270d158517bc09bcc1487a677d0b85c95383a75e,c0c098bf7f7f7f7f,datasets/surgwound/processed/images/train/930.png
+799.jpg_healing_status,799.jpg,train,Healed,1,640,480,ad0bd64277b3e3b1b1a9ec7db5e1d223c05d2a032cb86683016279d20c08690c,c0e0e0f0f0f0f0c0,datasets/surgwound/processed/images/train/799.png
+32.jpg_healing_status,32.jpg,train,Healed,1,640,640,b6b38b31e1b21ffe49479dc6f2ddf7391b8ab4fd3d8797c1e6e581a2c7beffeb,fcfefefcc48c0800,datasets/surgwound/processed/images/train/32.png
+548.jpg_healing_status,548.jpg,train,Healed,1,640,853,5f6741cfffd934efefa77b986e81eab0c47345c4ea1aab5b817f5bb8c0df9660,6f4fcfcffefcf878,datasets/surgwound/processed/images/train/548.png
+308.jpg_healing_status,308.jpg,train,Healed,1,618,464,6f56fe7f250682c8d5643736d6d1fd56a543d7d2fbf5e5e2aa3f90c52d413927,ffffe1c1c3838480,datasets/surgwound/processed/images/train/308.png
+497.jpg_healing_status,497.jpg,train,Healed,1,640,853,278fe98c32b5b173e1ca81ecfb6673fe7d4324d2f52057adf514ff98698e3f77,fc7c0c0c1c1c1c1c,datasets/surgwound/processed/images/train/497.png
+200.jpg_healing_status,200.jpg,train,Not Healed,0,640,264,2c833d8bd955c0ddce922a21331c72b6ed1c081b14a524530998d5bc698c08e7,ffffcfcf80000000,datasets/surgwound/processed/images/train/200.png
+839.jpg_healing_status,839.jpg,train,Healed,1,640,360,a337eca219095e5f7cb8aeefdf7cc5e42a0b37fe82f81689b51983e87e41e208,9efee0c0f0f8f8f8,datasets/surgwound/processed/images/train/839.png
+217.jpg_healing_status,217.jpg,train,Not Healed,0,640,853,4544ad2874d4f26cc88cc6f1ad2607b5de53ce707bb9a95acc4ace7752f14390,fffffff0e0e00000,datasets/surgwound/processed/images/train/217.png
+303.jpg_healing_status,303.jpg,train,Healed,1,640,853,2e828bb1b9ed7226458800530900b2f4ddc8c8db4cd5c198d67fab7e2d4ac83d,fdfd3f0f07070f0f,datasets/surgwound/processed/images/train/303.png
+542.jpg_healing_status,542.jpg,train,Healed,1,640,480,ecc590ab66ef64251cb330a8a1ed4543c12db3a83056de139173bd1d25a16f7a,fcfce0f0f0f0f000,datasets/surgwound/processed/images/train/542.png
+779.jpg_healing_status,779.jpg,train,Not Healed,0,640,1387,4b1362f3324cc02f5a075ca46ecc50ea20f1c5b467085393497f1037ecc3cc1b,0000ffffffff0000,datasets/surgwound/processed/images/train/779.png
+121.jpg_healing_status,121.jpg,train,Not Healed,0,640,480,3cbe9362df0d4ebac7ec153ff52c53aaa0f14af7e2453f38df3a0f1ea8f0a228,4eeeef0f1e1c1c18,datasets/surgwound/processed/images/train/121.png
+279.jpg_healing_status,279.jpg,train,Not Healed,0,640,427,c5f0773ec23e493fae7276beb2f75138cacaf47ff5f1287cd99ea86855fd6289,0020a4e6e0fcfcfc,datasets/surgwound/processed/images/train/279.png
+58.jpg_healing_status,58.jpg,train,Healed,1,640,853,52eb69749e75b26f4e85210d695c4061dc30f2a178bab43034c2a80504cfef89,0342626183ffffff,datasets/surgwound/processed/images/train/58.png
+538.jpg_healing_status,538.jpg,train,Healed,1,640,480,27f90142ccd66aa844cab4a8f2f85d0f2fc4b9d17cd6ccb7d6af7c7efb6e057f,98f8808000ffffff,datasets/surgwound/processed/images/train/538.png
+202.jpg_healing_status,202.jpg,train,Not Healed,0,640,480,6ee5b90f63947549b92c950a4dcddcb690af07e67195c449c8dcaaa57ae2c089,4fefc6c4c0c08e1f,datasets/surgwound/processed/images/train/202.png
+361.jpg_healing_status,361.jpg,train,Healed,1,640,1388,b6daeb692d3ed6994849db07527961607a62e9635aaf07f2c2efbf108348dc56,f8f8fc7c7c7c3838,datasets/surgwound/processed/images/train/361.png
+241.jpg_healing_status,241.jpg,train,Healed,1,640,855,15036cce515530e9412c9f7e39ac58deb14c70a5e5e2d07122f1f3bf9f639d10,1e1c1839f8f870f0,datasets/surgwound/processed/images/train/241.png
+401.jpg_healing_status,401.jpg,train,Not Healed,0,640,853,7488aa3751de5f35d84f93dd26375bedd9e2c0dfeb35341db0fc8e50282ec63a,7e1f0f0f0f0f0600,datasets/surgwound/processed/images/train/401.png
+400.jpg_healing_status,400.jpg,train,Not Healed,0,640,853,e9d11a38ba7b953e96ab464a224678833b838c5f407d9e0d80d477fb34bb6f15,ce7e7c00061e3f9f,datasets/surgwound/processed/images/train/400.png
+466.jpg_healing_status,466.jpg,train,Not Healed,0,640,853,31ef72e84eba4ca84d51e44587fffcd6745ca89f635be4d6557615c5243e1dc3,fbfbe3fde5010101,datasets/surgwound/processed/images/train/466.png
+841.jpg_healing_status,841.jpg,train,Healed,1,640,853,b8c8461652b5887eb78bcfa9887b13fc9eefe4c27cc6a20b937f832847c4e9ef,0500e0e001e3fbfb,datasets/surgwound/processed/images/train/841.png
+221.jpg_healing_status,221.jpg,train,Not Healed,0,640,853,1fadffba65254dfb55bb7759e74d27a45ead7fe488e62eeb52a27ce2cee1d3c1,8cfefffefafcb8b8,datasets/surgwound/processed/images/train/221.png
+223.jpg_healing_status,223.jpg,train,Healed,1,640,492,f0f9ef7de19ace0bdeacdfc17f741ab0fc3380032ec276f3f738359ffc4b5939,717f3f07030f1f3f,datasets/surgwound/processed/images/train/223.png
+920.jpg_healing_status,920.jpg,train,Not Healed,0,1080,1080,554e61cd1a39ebad28f7b79d9092277315b939eeb1554b266856de34aef18b4a,ff7f3e0c80f0f0f8,datasets/surgwound/processed/images/train/920.png
+345.jpg_healing_status,345.jpg,train,Not Healed,0,640,810,c1589d6c36b0d32ad47479ac93f37b5465cdc2ba717fc94d0157cac80e341fe1,fefe0f0f030f0f0f,datasets/surgwound/processed/images/train/345.png
+18.jpg_healing_status,18.jpg,train,Healed,1,640,480,3c7237e32c17c2dfc50a94892ebf92c71ada7664483cdf88cd6e0e8c8588832b,f0f0e0c1c1e1e3f3,datasets/surgwound/processed/images/train/18.png
+305.jpg_healing_status,305.jpg,train,Not Healed,0,640,853,7a189784e840a3f4a9cfbecd240b11d3e878de44ba657f3d5906b382b6ec4fc7,00c0f8ff7fffffff,datasets/surgwound/processed/images/train/305.png
+109.jpg_healing_status,109.jpg,train,Healed,1,640,480,a26fce35d4fbfb0e25f5c2d4c1e3c7af98b1ab8a4f44e4afa9ecec8e46689174,80f8f8fcf8f8fcfc,datasets/surgwound/processed/images/train/109.png
+498.jpg_healing_status,498.jpg,train,Healed,1,640,296,4f91ce9ae6baed593b858aa5110e53a266516e8242db796f40999ab2f9c6f930,7676767676767e7e,datasets/surgwound/processed/images/train/498.png
+744.jpg_healing_status,744.jpg,train,Healed,1,640,1395,c654f9c923141c236aaf776178eb749680bc24802777ac60f1e182b8ddc3d4b3,ffe0ffffffff0000,datasets/surgwound/processed/images/train/744.png
+62.jpg_healing_status,62.jpg,train,Healed,1,640,480,03515cd3550fd0ebfbaaaa8aa7d6c85604cae7398a09a565e47512e3175f220b,fefefcf8f8f08083,datasets/surgwound/processed/images/train/62.png
+197.jpg_healing_status,197.jpg,train,Not Healed,0,640,853,6eef75b9d6d0036facac45f2be6141d9a97c1a5129c43f2d46b2a238b7c543ea,c0feffff4e00031f,datasets/surgwound/processed/images/train/197.png
+313.jpg_healing_status,313.jpg,train,Healed,1,640,853,38b14d37db406795445d5abb947819704ea78cf4db6429a2bee35aaaad01d557,ffff030001d3ffff,datasets/surgwound/processed/images/train/313.png
+669.jpg_healing_status,669.jpg,train,Not Healed,0,640,853,f29f5245297fe023a9889680804aa1f7e5414a5c705b90e824b8ab8565843302,f8f8fcfcfcf8f8f0,datasets/surgwound/processed/images/train/669.png
+990.jpg_healing_status,990.jpg,train,Not Healed,0,1080,1080,97089634bf5c7b96036f3290073c6efbb3377daf46abed15fa28c3d8f3119c44,0000607cfefcf8fe,datasets/surgwound/processed/images/train/990.png
+749.jpg_healing_status,749.jpg,train,Healed,1,640,1382,8496af4e3401721aa7f46a45107f8eb3474583caaea444e3bae703f4191b640b,ffffc303078f0f0f,datasets/surgwound/processed/images/train/749.png
+428.jpg_healing_status,428.jpg,train,Not Healed,0,640,853,10a994ceffe42b417d7f5e94adf4cb016a7f94af7965af53550299ce752473c2,000000c0c1c8ffff,datasets/surgwound/processed/images/train/428.png
+624.jpg_healing_status,624.jpg,train,Not Healed,0,640,480,211718fd95b8791d85f0e626257a58d072e0d03f1d773709e784fcf9e73ad88b,c0c0c0c3c78fffff,datasets/surgwound/processed/images/train/624.png
+687.jpg_healing_status,687.jpg,train,Healed,1,640,853,b6fbb716f1a8d748e7b3f814412d58d6e7d313c064e5a9edfe02281236cfdf05,7f7f5f0f07070301,datasets/surgwound/processed/images/train/687.png
+963.jpg_healing_status,963.jpg,train,Healed,1,1080,1080,27d80a351b44885fd7c9fa63790db91ce8c24bc20cf5017e4bdeb1976fddfe74,e08038ff3f070707,datasets/surgwound/processed/images/train/963.png
+637.jpg_healing_status,637.jpg,train,Not Healed,0,640,853,61ff7347daa8353d4cb83455ca25d7e02ac7c54d5d8bc2d8fe06d0730d78a8da,ffffffc301010f0f,datasets/surgwound/processed/images/train/637.png
+677.jpg_healing_status,677.jpg,train,Not Healed,0,640,1002,97fa0ae642d3e952b2dbe32bce3e893d68a1d315a6f6b8e8bc92059cd381addb,f8fcfc7e73373f1f,datasets/surgwound/processed/images/train/677.png
+74.jpg_healing_status,74.jpg,train,Healed,1,1689,841,784a82546c50b154b2e2908a7938d931a49a0846a528bc63e691702e04f9fe10,0c0e38307c3c3e3f,datasets/surgwound/processed/images/train/74.png
+752.jpg_healing_status,752.jpg,train,Not Healed,0,640,853,5263468841a472df78450a58a6a674282a3abebc969437455872aeb1c9656cdc,83071f3f0f03c7c3,datasets/surgwound/processed/images/train/752.png
+660.jpg_healing_status,660.jpg,train,Healed,1,640,853,149bbca29d259f1b1e43c79b7cff439aa6893084a586b65112085a28bf487340,f8f8f8f0e0f8f8e0,datasets/surgwound/processed/images/train/660.png
+352.jpg_healing_status,352.jpg,train,Not Healed,0,640,853,bceef953f16d90ee078abab0a3aac830ee2e1803a3a5e8af3954acd280afb28d,070f07870f0383e6,datasets/surgwound/processed/images/train/352.png
+591.jpg_healing_status,591.jpg,train,Not Healed,0,640,853,3fe857feca1d08be93f7f3c1749b6eb42b26b936e1bafab7cd2359de5866ecb5,040466e08f3f7f1f,datasets/surgwound/processed/images/train/591.png
+843.jpg_healing_status,843.jpg,train,Not Healed,0,640,360,76f82ad7ef3e81f2e4a659b12007f97e381526e9a1e7cf646218217f22a9798d,3f1f1f0f0f070703,datasets/surgwound/processed/images/train/843.png
+151.jpg_healing_status,151.jpg,train,Healed,1,640,853,cd1eb73355c97d1fd25fc466da09e2c8cc046dc3717aeedb5f89f68715205eef,81c3c3c3c3c38383,datasets/surgwound/processed/images/train/151.png
+98.jpg_healing_status,98.jpg,train,Healed,1,640,931,7da9676200c75c9089526d10d94b8afff3ed84a0b0c0dbaa8b697df7e03bfbf7,e0f0f8e0e0f0f0fa,datasets/surgwound/processed/images/train/98.png
+525.jpg_healing_status,525.jpg,train,Not Healed,0,640,853,2050293560841e4473732c6c736cb8d09a94b7b48a6a9798f726656c5567cec3,0f1f1f1f3ef84000,datasets/surgwound/processed/images/train/525.png
+152.jpg_healing_status,152.jpg,train,Healed,1,640,715,a618e3e4faf9707878acde603884dcf2ff92cf6244df9ccabace86aea34ea09c,ffffe7e120000000,datasets/surgwound/processed/images/train/152.png
+72.jpg_healing_status,72.jpg,train,Healed,1,1080,1920,6cfc0d91724f62ca25ce8f3f589752830db6c84fe77aaaa8a3f518c3b02d7394,ffffff0000ff8000,datasets/surgwound/processed/images/train/72.png
+290.jpg_healing_status,290.jpg,train,Healed,1,640,853,d965c335ed464759e479bbd92cee4d6732ae046db63e8bfa32fc259601033caa,fff0c01e0e0e0e0f,datasets/surgwound/processed/images/train/290.png
+853.jpg_healing_status,853.jpg,train,Not Healed,0,640,360,e4202f23a41a8c3a599806028a4eb0b5199f9c9391fd953d10b01e33d77c19b4,3c3cfcb8f8f8f8fc,datasets/surgwound/processed/images/train/853.png
+580.jpg_healing_status,580.jpg,train,Not Healed,0,640,632,d394a64f2b28e3690e313356471dbe919a05abafb5d77f2963376f14a9a33692,a0c0e2fc7c1627a7,datasets/surgwound/processed/images/train/580.png
+820.jpg_healing_status,820.jpg,train,Not Healed,0,640,853,58fab2a7bbdd37a501691ca5714ed2b3b0e8e20bc55d270d1504e184cf6c26b5,80feffff3f0f0300,datasets/surgwound/processed/images/train/820.png
+609.jpg_healing_status,609.jpg,train,Not Healed,0,640,1217,5f48f207fbfe374d70d49fca3f186479753cdf6c9e080eb1d085214798f7b6c5,fffff3e103060000,datasets/surgwound/processed/images/train/609.png
+161.jpg_healing_status,161.jpg,train,Healed,1,640,854,e2efa7b10c9a81e3b1300043b792e6eb937602b855b3e617919531d90de22f95,3fe7ffff7b030080,datasets/surgwound/processed/images/train/161.png
+444.jpg_healing_status,444.jpg,train,Not Healed,0,640,853,389e55e4423be3a298fe1f33eb621f50cca62d8028b445fef607a70ad45cc1c6,06070707c7e3fffc,datasets/surgwound/processed/images/train/444.png
+17.jpg_healing_status,17.jpg,train,Healed,1,640,853,0bb685c56f81e225decc3a914a172dcbf429e302300e4fd0394b53f1788b0b28,f8e2e0f9f99e1f03,datasets/surgwound/processed/images/train/17.png
+600.jpg_healing_status,600.jpg,train,Not Healed,0,640,482,af7f52ba014bc31031299fdf3b992d5d204dc0bcb774241ff2d34c08a31c3d4b,fffff0800c000000,datasets/surgwound/processed/images/train/600.png
+309.jpg_healing_status,309.jpg,train,Not Healed,0,640,480,095899f691947d0dea67b0f06e5dcc757b32c6b73480c8ecf138157a3d9affcb,f0e0c0c0f1f1f9f9,datasets/surgwound/processed/images/train/309.png
+579.jpg_healing_status,579.jpg,train,Not Healed,0,640,1138,5c64f820fcddc91037efabdb020a435c396a9e1f6fb1e7de3f6c020f804400c5,fffefcfcc0800000,datasets/surgwound/processed/images/train/579.png
+165.jpg_healing_status,165.jpg,train,Healed,1,640,853,0469d1ad7e4125226a5f769d843d75f259fa27f6760a75e5a2b7f0fdd5d1fb74,83ffffe3e3800000,datasets/surgwound/processed/images/train/165.png
+968.jpg_healing_status,968.jpg,train,Not Healed,0,1080,1080,ef53cca980c0843bdf4bc0371803f1bee3744a89190804b0e2a3f281b2dbfb7d,ffff7e3800801038,datasets/surgwound/processed/images/train/968.png
+641.jpg_healing_status,641.jpg,train,Healed,1,640,853,2d7363fdbb7f2b93c1214f76931dbc276f349fa45c6f17fa9c919bb437fad8dc,000030f3fffffffc,datasets/surgwound/processed/images/train/641.png
+785.jpg_healing_status,785.jpg,train,Healed,1,1080,1438,1311b48456f443d5e65e28e681129e5f10c1b29ebbce52d41c55d51129685868,f0180c6c7c7c3f0f,datasets/surgwound/processed/images/train/785.png
+69.jpg_healing_status,69.jpg,train,Healed,1,640,1385,8c3f347ed09f7bc215a622e60f8fe786a5f315ba8877fe8ec4df2c23b2ab91fc,fcfec701ff010000,datasets/surgwound/processed/images/train/69.png
+607.jpg_healing_status,607.jpg,train,Healed,1,640,480,20b77338b74844cd38a96dc75e12c372c1f5fcb10f4933d643059f8991a3585b,f8f8f8c8cce0f0e0,datasets/surgwound/processed/images/train/607.png
+158.jpg_healing_status,158.jpg,train,Not Healed,0,460,676,01c3b87c86175e4e29015bac248099eff6ff0ebd1d2d95ab4a1c85b02ca16c2c,70f8f8f170fcfcf8,datasets/surgwound/processed/images/train/158.png
+473.jpg_healing_status,473.jpg,train,Not Healed,0,640,853,d822ba996bc62f4f4300f459f212c4a6471569da8949c2703f366049fc8c7c73,f8fcfcfcfc7c3c38,datasets/surgwound/processed/images/train/473.png
+86.jpg_healing_status,86.jpg,train,Not Healed,0,1080,1440,aea46e15362b415a9a5edb9c268f9bf549333041ad8f5b78759853bcac96ff32,e17b77372223e1c0,datasets/surgwound/processed/images/train/86.png
+868.jpg_healing_status,868.jpg,train,Not Healed,0,1080,1080,6e01a24512958b79b8c2ec35b9596df1f3ff06c8d421281e7428f83857933f4b,1cbc330707070f0f,datasets/surgwound/processed/images/train/868.png
+129.jpg_healing_status,129.jpg,train,Healed,1,640,1138,c4aff78df6cf72b52200b847ba401932b1bd59bdce04323ff50ce8b6c9c0304e,fcf8c0e0703c1f0f,datasets/surgwound/processed/images/train/129.png
+475.jpg_healing_status,475.jpg,train,Healed,1,640,853,b8691d3b51f202a059ea928211c1afa96f77421d833bb4553b778159f0afed3b,f81cfff020a7e7e5,datasets/surgwound/processed/images/train/475.png
+269.jpg_healing_status,269.jpg,train,Healed,1,640,853,daf787af49f939a24eff8dec508b01d14d8cce9313a68201bb71a6f0ff5d1011,00e0e0f3ffffffbf,datasets/surgwound/processed/images/train/269.png
+170.jpg_healing_status,170.jpg,train,Healed,1,640,480,edc0c7dcb75f585c4cfaf7f63b0f03267487c0f9038cc932f680417ba9a9c43b,e7c78f8f0303017f,datasets/surgwound/processed/images/train/170.png
+778.jpg_healing_status,778.jpg,train,Healed,1,640,535,1ffdd1621f257329413e11b8962f0f20bf41491d5aa04531abc32b613201ceda,030f4f07430f0f1f,datasets/surgwound/processed/images/train/778.png
+167.jpg_healing_status,167.jpg,train,Healed,1,640,480,1f9beac23843a18692db168197300607889522932e6edc92a768f549793c18f5,346400c0f6f67f7f,datasets/surgwound/processed/images/train/167.png
+878.jpg_healing_status,878.jpg,train,Healed,1,1440,1439,6bb21c76c8f8f5a269e1eba0181955ff2a31c0ca6ee298c962fd8d824fc15592,db9f0f07c7c3c1c0,datasets/surgwound/processed/images/train/878.png
+259.jpg_healing_status,259.jpg,train,Healed,1,640,479,06433b79a6ce6156721e82e5963936e4c9491c688dc1381b8757df9eff4462aa,0787878787c3dfdf,datasets/surgwound/processed/images/train/259.png
+453.jpg_healing_status,453.jpg,train,Healed,1,640,1387,73df29f46505141ad25da97f6f7b2474f8cf0749be1909a17a5a69215bd78b02,ff0840048f0781ff,datasets/surgwound/processed/images/train/453.png
+45.jpg_healing_status,45.jpg,train,Healed,1,640,412,65019d530feeff12cd459115a352140181ea034dc5db28127286c19f030c6693,74f0e0e0e0f0fcff,datasets/surgwound/processed/images/train/45.png
+829.jpg_healing_status,829.jpg,train,Healed,1,640,747,399f8fc7bbb1403cd9a1858b58b38269b606783265af749fea61317ff6382fff,7efefcfcf8707070,datasets/surgwound/processed/images/train/829.png
+366.jpg_healing_status,366.jpg,train,Not Healed,0,640,853,1af72de9842e3b9f88afe994e972be8e0a6b6bc251fc88a920e3bd3c4abd1f22,fffff7e6cccc0c0c,datasets/surgwound/processed/images/train/366.png
+566.jpg_healing_status,566.jpg,train,Healed,1,640,853,6bcd057e7c8c3538b5ce9d52799d5b35c89ee18f60884346b3da6115ed9c4e5c,080fef0f0f0f0704,datasets/surgwound/processed/images/train/566.png
+737.jpg_healing_status,737.jpg,train,Not Healed,0,640,630,6f7b097a8de1454565fa732b5e27f90f367315199cfd75b928f3aeaea1544df5,3f3f3f7f60e0f0f8,datasets/surgwound/processed/images/train/737.png
+1007.jpg_healing_status,1007.jpg,train,Healed,1,1060,857,69f37b01fe9fd9c9dff94c1b1452af9c142f5d039f63e4a608da70cbb5e080ba,000000003effffff,datasets/surgwound/processed/images/train/1007.png
+145.jpg_healing_status,145.jpg,train,Not Healed,0,640,640,6f392be52a91659e9e146ab4cb527fa2799e3a9fa3e924ffaac63b5755cac760,0f00007ffffffffe,datasets/surgwound/processed/images/train/145.png
+999.jpg_healing_status,999.jpg,train,Not Healed,0,2048,1152,99a7045266a3096ab5aaf6dbc1baa196fba87ce78ab4f1e9392333d0a5e31d7b,ffffff878383e078,datasets/surgwound/processed/images/train/999.png
+642.jpg_healing_status,642.jpg,train,Healed,1,640,877,81bf5e54daaa750ccaaca52d5a3b632fcc906b8225f87d356201558435e66644,84840c0e1f1f1f3f,datasets/surgwound/processed/images/train/642.png
+208.jpg_healing_status,208.jpg,train,Healed,1,640,636,39ec5f1340d3c1c1d1ca7067078eecb7cd54b5d4c87b8ef9fc0cfa0dbe739842,3cfcfc60607c7870,datasets/surgwound/processed/images/train/208.png
+8.jpg_healing_status,8.jpg,train,Healed,1,640,853,6a45de83f36bbb7dcaeb0a6f8d70bfc5f79ea882ea1379b3901622ab7d40bd8a,f9fbc70703030383,datasets/surgwound/processed/images/train/8.png
+1008.jpg_healing_status,1008.jpg,train,Healed,1,644,841,bd17c36fd67606df2c3bdf7b2970140f14d6f3f6dcf01b2aad8c319527ae909e,fefefefeae040000,datasets/surgwound/processed/images/train/1008.png
+233.jpg_healing_status,233.jpg,train,Not Healed,0,640,853,7734bf7a83d4f925fc3e0ac8c43cc755b22cef31095b98c364ab42de68d1b8df,fffcffff67030000,datasets/surgwound/processed/images/train/233.png
+398.jpg_healing_status,398.jpg,train,Not Healed,0,640,374,dc04f3800a9e448102f2c5af8f814eb5efec291aac1c81319a23cdcdf02cbee9,3f3f3f3f373e3800,datasets/surgwound/processed/images/train/398.png
+735.jpg_healing_status,735.jpg,train,Healed,1,640,853,340dfa5d4d4824c5f3bc722505ff4c9b938a78eec25fcd20ebcdbd099bccebc9,07000000fcffffff,datasets/surgwound/processed/images/train/735.png
+817.jpg_healing_status,817.jpg,train,Healed,1,640,930,e53b7757b35883869a5d9ebddf28d0abee1b75bbbd7e18d15f784d4c1e1580ae,ffff7f3e3e1f0000,datasets/surgwound/processed/images/train/817.png
+336.jpg_healing_status,336.jpg,train,Healed,1,472,629,f3884e8c422b41b857d459c8191b8ab82e0b8426c9f9cf124eb40821e6d083d7,03fe7e3e3c7c7cfc,datasets/surgwound/processed/images/train/336.png
+611.jpg_healing_status,611.jpg,train,Healed,1,640,363,85687988d089b63c9d6ad871971eafcee64ccf2276903612ecbb52687ee3c59a,1c1c24f0f8f8f8f8,datasets/surgwound/processed/images/train/611.png
+827.jpg_healing_status,827.jpg,train,Healed,1,640,563,2e91900e659ab1c0d17dce4ac5e3b2cf390af8d02d71dda1f7e7f4a2a674f371,70f8fb7f7f1c80c1,datasets/surgwound/processed/images/train/827.png
+652.jpg_healing_status,652.jpg,train,Not Healed,0,640,484,a7b3d2bc38d26ecb62976f434db78de843246c62c0e98a9d94207e558eed43a3,ffffe7e383012303,datasets/surgwound/processed/images/train/652.png
+56.jpg_healing_status,56.jpg,train,Healed,1,640,853,c06a6e8a43f8f0c84d414a850ebdcc32c28d8af635638381188bba7fa31a1be1,7f3f070707070707,datasets/surgwound/processed/images/train/56.png
+317.jpg_healing_status,317.jpg,train,Not Healed,0,640,853,1bb114a79992fcc0207e85b6206288c4d241c94e381d6084982da4007b3ccf6b,fefedee6e6648000,datasets/surgwound/processed/images/train/317.png
+294.jpg_healing_status,294.jpg,train,Healed,1,640,1109,527a36c297caf2726d28eab7ab335a86cc3ee409e036b1105a5f2d148f83af74,f8f0e0e0c0873fff,datasets/surgwound/processed/images/train/294.png
+896.jpg_healing_status,896.jpg,train,Not Healed,0,1080,1350,b8aa9e6cd8f57bf6cc24cd3525169e1ea58267c3e000c5c4eac99124be071656,fefcfe47070f0706,datasets/surgwound/processed/images/train/896.png
+238.jpg_healing_status,238.jpg,train,Healed,1,640,1138,908c666176e01cea4a5a399650c40141d462165c9a26f4074c722a17e59e3b1a,03e7771000c0fcfc,datasets/surgwound/processed/images/train/238.png
+534.jpg_healing_status,534.jpg,train,Healed,1,640,480,d93f57891b805b3f9125adc42bedf18f61960a7b3aaec354fb74a8e327699e30,3f3f1f0f0f070301,datasets/surgwound/processed/images/train/534.png
+264.jpg_healing_status,264.jpg,train,Healed,1,640,749,4fb4b9e7ab40a5ea8f051c32f20247e6d3e43d457f894bc880bed6861691e521,c081fffff1e1f600,datasets/surgwound/processed/images/train/264.png
+987.jpg_healing_status,987.jpg,train,Healed,1,696,1640,5c8f6f0d636845a6ac6b23d0861c3a5109f688d06022a9015f162888ec12590b,fbf373e38383070f,datasets/surgwound/processed/images/train/987.png
+776.jpg_healing_status,776.jpg,train,Healed,1,640,853,ebaa981176d3eb877b9d6e61544a3e9eff60fe69221e7ad39e2788bd89bb73ee,ffef6f0f0f0f0705,datasets/surgwound/processed/images/train/776.png
+814.jpg_healing_status,814.jpg,train,Healed,1,640,1138,df662825f28e01f96158bcbbf9760ac3fe3a1ef0d5de1d071697ae4e547c0c34,f0fcffff1f030021,datasets/surgwound/processed/images/train/814.png
+154.jpg_healing_status,154.jpg,train,Healed,1,640,853,dc90f59a65b8fd16f16ab560e7a8f8e58744c26fceb16c6e5e5e7c74e1dffadf,030fffff0000191f,datasets/surgwound/processed/images/train/154.png
+423.jpg_healing_status,423.jpg,train,Not Healed,0,640,1138,0b8af87cc988f33b06a8f9367f98bac27c9e1a287691e2fd39743bbf95d3ab17,000003ffffffffff,datasets/surgwound/processed/images/train/423.png
+195.jpg_healing_status,195.jpg,train,Healed,1,640,853,c0248059676957b8ea1f85136cc19dd2eeb8d4aaba9596f4244a5130daa67d74,07070703313d7f7f,datasets/surgwound/processed/images/train/195.png
+904.jpg_healing_status,904.jpg,train,Not Healed,0,1440,1196,09d1cd7fecb191b850523e180007e6643d7b78cafd893c381d1be69b590b6dc7,00787cfcfcfcfc30,datasets/surgwound/processed/images/train/904.png
+828.jpg_healing_status,828.jpg,train,Healed,1,640,853,04acfef2098aff63bafc1ac5e85c23602b739812dc400cdc3eb59fbdfcbab776,f8f8f8f8fcdc9880,datasets/surgwound/processed/images/train/828.png
+455.jpg_healing_status,455.jpg,train,Not Healed,0,640,688,ae2d0b63bfb6e07ec56dff2196a227be644adb29380e4af28c804628e7a79e41,00e1f1f0f8f8ffcf,datasets/surgwound/processed/images/train/455.png
+80.jpg_healing_status,80.jpg,train,Healed,1,640,1138,e2d04449f640c664aa6e8286facd1abfa59f1159ca89a7b367fb1a29996a77fc,f8fbf3f330307070,datasets/surgwound/processed/images/train/80.png
+918.jpg_healing_status,918.jpg,train,Not Healed,0,1080,1080,534347930588345aece44885ec6fe4acb99cf991efe89332b9221c6222081ae5,fcc0fc600078feff,datasets/surgwound/processed/images/train/918.png
+879.jpg_healing_status,879.jpg,train,Not Healed,0,1440,1440,792fe62bca32262cec1c9835c9d050fe3b5f13280521ca67121f5796ca06789d,e7e7070b08081c1f,datasets/surgwound/processed/images/train/879.png
+108.jpg_healing_status,108.jpg,train,Healed,1,640,853,8e55c9fc1b6e4030d618ff63db263f1ed395ac720707c138fc3a88acf6eecacf,fffffbdf9e0f0600,datasets/surgwound/processed/images/train/108.png
+91.jpg_healing_status,91.jpg,train,Healed,1,640,853,f7880a46a0d20b430a47058e71a7f0cc63e32902b46c93abfab18265f573ea90,fffffefffe808000,datasets/surgwound/processed/images/train/91.png
+898.jpg_healing_status,898.jpg,train,Healed,1,720,720,8cdcd780c9760e98159f6a8ccb1d300d860f4388264df757229f60acce88c6e7,071803071f1f3f7f,datasets/surgwound/processed/images/train/898.png
+275.jpg_healing_status,275.jpg,train,Healed,1,640,410,8ef48cf11c384db1d6a868602e615f46be12bca4ebcf8a19c42c8e5a41ef0aa3,f0f8f8f878f8fcfd,datasets/surgwound/processed/images/train/275.png
+489.jpg_healing_status,489.jpg,train,Healed,1,640,853,d411d541cadf1e4c4a04cd314ac324d4959c17a6ced3a8086a88b7cc4b9226bf,f0f8fc7ebf0f0300,datasets/surgwound/processed/images/train/489.png
+978.jpg_healing_status,978.jpg,train,Not Healed,0,1080,1080,5c1bff5f69fd35b88e99b846a826c03f0d44600a443848c1852731a56aa98fab,0787c7c3c3c3e3fb,datasets/surgwound/processed/images/train/978.png
+169.jpg_healing_status,169.jpg,train,Not Healed,0,640,853,a74ca481e0ef7325df5cd19d5ee2aa24368aea274e82db3c4b4d13b0e28eb42e,6464646666666667,datasets/surgwound/processed/images/train/169.png
+10.jpg_healing_status,10.jpg,train,Healed,1,1080,1439,6c136a3ffa5eee341dba81e9ad680de2bacf709c15ff8f64acbb97921f977ea6,3f3f3f1f07070703,datasets/surgwound/processed/images/train/10.png
+59.jpg_healing_status,59.jpg,train,Healed,1,640,853,908b664cd66be3102b7c06b46f1d58589dcb2d91cf6e2b9bf3fe056f3f1ebe12,1c1c3e3f170f1703,datasets/surgwound/processed/images/train/59.png
+292.jpg_healing_status,292.jpg,train,Not Healed,0,640,480,744f29d09bae0afd436450953893d53710a7bf5f985ef8b294fce6a8b9f2cbd5,0303070707cfdfcf,datasets/surgwound/processed/images/train/292.png
+643.jpg_healing_status,643.jpg,train,Not Healed,0,640,339,6c1a3838e6f3a0b726f62927002a9f675ba3bedb6e956c1c378ca57d3b59fba2,ffff3f0060703000,datasets/surgwound/processed/images/train/643.png
+1009.jpg_healing_status,1009.jpg,train,Healed,1,1139,854,34d5e316814b5df335c4f004f4a282983db42c71146f98136e465d833e74f3d3,00001c3c7efcfefe,datasets/surgwound/processed/images/train/1009.png
+950.jpg_healing_status,950.jpg,train,Not Healed,0,1152,2048,863f91dea821f936a74ca5a2989fb0498c00ea2b754fbedc7dc280724674f989,00ffffff7b791400,datasets/surgwound/processed/images/train/950.png
+120.jpg_healing_status,120.jpg,train,Healed,1,640,853,578bee382e6319f3657eab922f6f4386b3e78431f6277a8039ca3af9ce4377c9,e30141c1e1f8fc3e,datasets/surgwound/processed/images/train/120.png
+175.jpg_healing_status,175.jpg,train,Healed,1,640,759,2f28a1b39b5bbc7c9d976e420690662acc90f79a16351eeddb205afa080a8ae5,3c7edece6efcf878,datasets/surgwound/processed/images/train/175.png
+29.jpg_healing_status,29.jpg,train,Healed,1,1440,1080,2865a594e184da283ad4e944bb5bcbb1a888c0596fc75a6a165fea5477c3fe58,f8fcfcfcfcf88000,datasets/surgwound/processed/images/train/29.png
+316.jpg_healing_status,316.jpg,train,Healed,1,1920,1837,6fd86c4383a0ae8caf7121f57b1b39ab45ca81999f6c482faec3bc7b40d6f82d,80f1f1f9f0f0f8fc,datasets/surgwound/processed/images/train/316.png
+889.jpg_healing_status,889.jpg,train,Not Healed,0,1080,1080,1539ebb4587d51f3ad9e5b5b3ddc053e90c122e3bda05508c22aa151b1d4305a,060e3f7fffe6e404,datasets/surgwound/processed/images/train/889.png
+862.jpg_healing_status,862.jpg,train,Healed,1,612,612,523c270f3d898c0af0d8d330366bf77149028ff724711518960a1520a045b47b,ffff7f0f0f070101,datasets/surgwound/processed/images/train/862.png
+682.jpg_healing_status,682.jpg,train,Healed,1,640,481,792278ad7154cc8a2a4c472e69d7caf6f921c444ce16990830c3c2535f95381a,dfffe7c266e6040c,datasets/surgwound/processed/images/train/682.png
+92.jpg_healing_status,92.jpg,train,Healed,1,640,1387,b762611fa186a09480e8b9c56cebfdd9fae23eefc55835ed98066dacb29a85e6,1f0707070707070f,datasets/surgwound/processed/images/train/92.png
+318.jpg_healing_status,318.jpg,train,Healed,1,640,853,1071a64f7b7b0a564a276146f3a21ce7669e04d502943bda02f811fb3152cac5,dffefeff2e060301,datasets/surgwound/processed/images/train/318.png
+456.jpg_healing_status,456.jpg,train,Not Healed,0,640,1138,95d98ef04a8d5232b21b4544424fede9c5947461335fe16dba791b430cf3eeee,ffffffe0f0e0e0c0,datasets/surgwound/processed/images/train/456.png
+670.jpg_healing_status,670.jpg,train,Healed,1,640,480,b1375e9891b378e45e4594d47224949d233057c3c75fcac8e9662ad1055edfdc,ffffc080e0e0c080,datasets/surgwound/processed/images/train/670.png
+646.jpg_healing_status,646.jpg,train,Not Healed,0,640,709,e64df556827ac9c74fd50a214aad03a8ad2ad2295b39dac3a9bebffbb510bbb4,3efeffefe4c0e0fc,datasets/surgwound/processed/images/train/646.png
+911.jpg_healing_status,911.jpg,train,Not Healed,0,1080,1080,79417d34564c00269dacc2344230d1cecbf59196ba817a14fb44221599e9d09b,3b33733331313131,datasets/surgwound/processed/images/train/911.png
+147.jpg_healing_status,147.jpg,train,Healed,1,640,853,51b99d83e6cb95e6ac449855ff54ecbee4df4d2d05086a9ce7fae787ed34dd26,00c0f0e0fcfcfcf8,datasets/surgwound/processed/images/train/147.png
+226.jpg_healing_status,226.jpg,train,Healed,1,640,1388,22c546aa00c80d858636ccfcb97c0ccc8a268304a63ce01230a813d127b23ba4,fffdf0e0e0c0c000,datasets/surgwound/processed/images/train/226.png
+529.jpg_healing_status,529.jpg,train,Not Healed,0,640,853,3d14828c700aac8879193f4a006b6b768573b628f48b463f72f2417043dd05f9,ffffc70303020000,datasets/surgwound/processed/images/train/529.png
+680.jpg_healing_status,680.jpg,train,Healed,1,640,853,88a2db079f9cdb7cd7cda0a927145567cf256b4cf2e2d5314e14f3afb3282b1a,c3c3e3e3c3c3c181,datasets/surgwound/processed/images/train/680.png
+502.jpg_healing_status,502.jpg,train,Healed,1,640,1138,500f917d1dcd44b48a2e1771235faee9774f3c3457b6cd0166961a1a9028260c,3f3f7fff0f0f0f07,datasets/surgwound/processed/images/train/502.png
+848.jpg_healing_status,848.jpg,train,Healed,1,640,480,6188e0d4b1884cb610c76860bed9f3b2873fe5bcc63a268883c5790eca44b6ed,ffffbf80808084c0,datasets/surgwound/processed/images/train/848.png
+618.jpg_healing_status,618.jpg,train,Not Healed,0,640,295,af5709700604784c3e40de2d53d4b380a7c684c0a04bacc09cb9b4129859abf9,010008ffffffffff,datasets/surgwound/processed/images/train/618.png
+995.jpg_healing_status,995.jpg,train,Not Healed,0,1291,1940,355d34a612a3583531edf162a05f753c8d85f7869d3bc32aab4531407f1c52f6,6367e7e7e7e7e000,datasets/surgwound/processed/images/train/995.png
+713.jpg_healing_status,713.jpg,train,Healed,1,640,726,557d29330d80ad98d8e73b330e4aec7056fdcd461596faad5ebb0b2a060d4360,070f37e3c3c78f9f,datasets/surgwound/processed/images/train/713.png
+571.jpg_healing_status,571.jpg,train,Healed,1,640,853,5da4097f9eededa0af3fb77d0ba372f73d98c4d0c8b4e851e429100bdc9495c0,ffffff0000000f0f,datasets/surgwound/processed/images/train/571.png
+176.jpg_healing_status,176.jpg,train,Healed,1,640,853,21f2939581f296bd8a57b2a0433d418f2a0bba0b53f2e85cb26047749ad09001,00e0e0f8fcfef0f0,datasets/surgwound/processed/images/train/176.png
+78.jpg_healing_status,78.jpg,train,Healed,1,640,853,fa9e73a200ffb977bb51ae7d18915af306812e3c0b80f8d11bb8107ebc718bbc,f9e1838393f7313b,datasets/surgwound/processed/images/train/78.png
+617.jpg_healing_status,617.jpg,train,Healed,1,640,592,3160eacb24b8c4252edfcc94e3c04734afa6c3e56242fe7c1bff329034e8972c,ffffffcfefffe040,datasets/surgwound/processed/images/train/617.png
+295.jpg_healing_status,295.jpg,train,Healed,1,1678,1670,d6561309303d14b0d60cf87444abaf6efb8fc43a2bb263499d4b1220d837f84e,ffc18181c1c7cf3f,datasets/surgwound/processed/images/train/295.png
+850.jpg_healing_status,850.jpg,train,Healed,1,640,853,8531fe49bca637a53182120e3b59bc15c39de9e5ddb4127b2b5be7bf6d0098e0,fcfffe7e10000100,datasets/surgwound/processed/images/train/850.png
+630.jpg_healing_status,630.jpg,train,Not Healed,0,640,853,2bf650d62643190aa5eb74344f47246fc3520d013a87350e5a1fe208c152a48e,e0e0f0f0f8090f0f,datasets/surgwound/processed/images/train/630.png
+559.jpg_healing_status,559.jpg,train,Not Healed,0,640,853,2450621abc13a250ab34c493f37aabf8eadaa3e904bb8612974ce0ad82fbb3bc,030307f1fff9f1f3,datasets/surgwound/processed/images/train/559.png
+998.jpg_healing_status,998.jpg,train,Not Healed,0,1080,1080,6da7bcee344a21bf1e85c95c01ef40a2ffce088309feeb0fe04d9d5f4425b18f,1f1f1f80000307ff,datasets/surgwound/processed/images/train/998.png
+359.jpg_healing_status,359.jpg,train,Healed,1,640,853,1df583568fe29850590823d2e506079024cf2da6f06bfc5443b9a4c6fd84c0f7,0286b070fcfcfc7c,datasets/surgwound/processed/images/train/359.png
+509.jpg_healing_status,509.jpg,train,Not Healed,0,640,1385,0af6a95e9708884772b13620001290c8200a2ff861f4c8b1b1cd5a4d3bc94ed1,f8fff7000000e0f0,datasets/surgwound/processed/images/train/509.png
+288.jpg_healing_status,288.jpg,train,Healed,1,640,853,55a073e317f1df9a4ca8e31412e9901d99f4ebb2f39b5f1a68b15b1efe211f23,dfffff0318000000,datasets/surgwound/processed/images/train/288.png
+838.jpg_healing_status,838.jpg,train,Healed,1,640,853,2e03d16f20909fe39d4256344074a72bd01d909a57b11559008622745a9b2f80,1f3f3fff1f1c0000,datasets/surgwound/processed/images/train/838.png
+812.jpg_healing_status,812.jpg,train,Healed,1,640,122,0782fa7d61f80fe325961c7f16dd4e003e4461c3876f832389e4ba7b5b623ef4,f0f0f0f0f0f0f8f8,datasets/surgwound/processed/images/train/812.png
+247.jpg_healing_status,247.jpg,train,Not Healed,0,640,360,a51fb31311325394b1d6ee01755021a456de81740dd6af861958df49a54d02d1,183c787879616130,datasets/surgwound/processed/images/train/247.png
+989.jpg_healing_status,989.jpg,train,Not Healed,0,1080,1080,67e9400b7b4f7521c179fd7956b860e4a6139162d97f43c05783f787cd495f8a,013f7f7f7f3f0f00,datasets/surgwound/processed/images/train/989.png
+704.jpg_healing_status,704.jpg,train,Not Healed,0,640,853,d4bc7bb7b0dae802c16b4c2da5ef6a045e1b8a64e9bb4ce97fe5ef4420c05ce7,73fbf9c1c1c1c1f1,datasets/surgwound/processed/images/train/704.png
+48.jpg_healing_status,48.jpg,train,Healed,1,640,225,fb019552439f2898eba20a4f330eeb79025e8d89fb91afca5ad1be51c0266944,8f07030307070707,datasets/surgwound/processed/images/train/48.png
+416.jpg_healing_status,416.jpg,train,Not Healed,0,640,1416,2b7298aa0af63d6ca24f66c984fd1b1cef77cf14cdb3e48112332af9fa69289d,7fffffef7f1e0000,datasets/surgwound/processed/images/train/416.png
+14.jpg_healing_status,14.jpg,train,Healed,1,640,853,eef3b2b8c7ebbf819486f8c71681599bcf40183a1b4cfb597199676ccaf9aa78,ffffc0007fe3c000,datasets/surgwound/processed/images/train/14.png
+199.jpg_healing_status,199.jpg,train,Not Healed,0,640,480,af4c9ed5f2633f01e197fa64b48e9e3b2d2995d10549febd719d3e82e6bc0cd8,003c7eff076fdf3f,datasets/surgwound/processed/images/train/199.png
+126.jpg_healing_status,126.jpg,train,Healed,1,640,853,5ba9251b244d2492884fad4ad015996e8661d4df6f99c10970cf56446e890187,80001c3fffffffff,datasets/surgwound/processed/images/train/126.png
+936.jpg_healing_status,936.jpg,train,Not Healed,0,960,960,b15e2f22ad86587efd24f0c2fb9851e3c910a5a6d86ddaa7937f700e042ea5cb,ffffbf0180000011,datasets/surgwound/processed/images/train/936.png
+469.jpg_healing_status,469.jpg,train,Healed,1,640,1139,c10e1a25735a60d64134a1026d16b186b87f96c534f08a0d21fcc8598c07f7e4,f8fcfefefcfcc000,datasets/surgwound/processed/images/train/469.png
+519.jpg_healing_status,519.jpg,train,Healed,1,640,853,61db6aef0fe58157959e23e2fb39925a407379d4e87d49073933ef85dc0b74d6,fefcf0e1f1f0f8f8,datasets/surgwound/processed/images/train/519.png
+887.jpg_healing_status,887.jpg,train,Healed,1,1080,1350,1f368fa20e020365bb34bddb8c6038b66f407ac8284f3ff5f210f6b0775b3042,3c7efefffefe0000,datasets/surgwound/processed/images/train/887.png
+720.jpg_healing_status,720.jpg,train,Healed,1,640,853,55ccad7d6f166615804999319d4c93cf16059c0b1291773a83c7a59ebc892533,4cfcdcc40c0d8ecf,datasets/surgwound/processed/images/train/720.png
+739.jpg_healing_status,739.jpg,train,Not Healed,0,450,800,596636c0f320ab844ccd3f48b7776b61d4050fbff260e6d9586c8ba58d41a8a1,f880c0e0f9fcf0e1,datasets/surgwound/processed/images/train/739.png
+926.jpg_healing_status,926.jpg,train,Healed,1,1080,1080,50a7362105a12b6f8cc6533b8caecccf09fff12e925ee95691b419c9d736628c,dcf9fbf3e3e2e000,datasets/surgwound/processed/images/train/926.png
+892.jpg_healing_status,892.jpg,train,Not Healed,0,1080,809,69a62a4d65155bd13eafa9affa529ec8c6103ed5fd6f829fdc125b7e88d6694d,00387c7e7e3c0000,datasets/surgwound/processed/images/train/892.png
+640.jpg_healing_status,640.jpg,train,Healed,1,640,360,ab5729935784de73d454e1aa3fb608811521a86d6ed00119c8e1c1c6ae650da0,1e3f7f1f1f070101,datasets/surgwound/processed/images/train/640.png
+347.jpg_healing_status,347.jpg,train,Not Healed,0,640,1138,e2f5a4a9576c88199b2903f932087c38a3614fc6e1efc16ffa1b7b2a126984b3,c6fcfcc600070f1f,datasets/surgwound/processed/images/train/347.png
+610.jpg_healing_status,610.jpg,train,Healed,1,640,640,ad6f57509aa782413d8537a62be0103b2b1b4ee20a66f283309c9f0bd574161c,fbf3e3e7c1830303,datasets/surgwound/processed/images/train/610.png
+159.jpg_healing_status,159.jpg,train,Not Healed,0,640,853,d1a95dc22b3aef4b79c3d25809208a9ffd06464688cfceaa4a94fa75c26e4619,7e7e3c386cf8f0c0,datasets/surgwound/processed/images/train/159.png
+57.jpg_healing_status,57.jpg,train,Healed,1,640,256,f75747ae650a8436ccf230b9a04d22d4c9f5c8f021ac5f43b070aabe7fbc67e4,1f1f1f1c1c3e3e3e,datasets/surgwound/processed/images/train/57.png
+323.jpg_healing_status,323.jpg,train,Healed,1,640,480,dc5059be5f747391153023c9a30a903c4ad12b49da9d13d6c859805a3e92bee0,3c1edfdfc1c0c0c0,datasets/surgwound/processed/images/train/323.png
+510.jpg_healing_status,510.jpg,train,Healed,1,640,1138,855043093fb9f4b94d7e6c7c5a9bf9176608449f10c21b016408bf46c92c4ce7,40446f3f3f1f0f07,datasets/surgwound/processed/images/train/510.png
+410.jpg_healing_status,410.jpg,train,Not Healed,0,640,642,faa215d366265078eac3bad9012a13c92e14e3a4ad05d7b56ddb8014fadcb073,e7e3431f0f0f0707,datasets/surgwound/processed/images/train/410.png
+902.jpg_healing_status,902.jpg,train,Not Healed,0,480,480,09ad2ad8a213fda2120c2add35d0e3b7c563da5d35d8bf4f247262fa2193b4c4,000038feffffff00,datasets/surgwound/processed/images/train/902.png
+846.jpg_healing_status,846.jpg,train,Healed,1,640,480,b0d6524f22a410e297b5a3d0d560e7babd72b335e51f034f9dc26ccaf6759527,f3ffdf0787c3e0f0,datasets/surgwound/processed/images/train/846.png
+584.jpg_healing_status,584.jpg,train,Healed,1,640,853,60170a7ec227e869525cb3ac369edceab7759f900a6c495c7d1bbac292b121a2,fcccc5848787c1e9,datasets/surgwound/processed/images/train/584.png
+773.jpg_healing_status,773.jpg,train,Not Healed,0,640,480,ffc037a9ac1ea688fb24817cd64adb2017304f726df6b9cfef2a8e8f42d10af6,ffeffffe8c3c9800,datasets/surgwound/processed/images/train/773.png
+622.jpg_healing_status,622.jpg,train,Not Healed,0,640,1138,9bb84f443b27773e892f95bed9d50357abfaace6362c64b842d64acebdb5cac6,c000041f27f7fffc,datasets/surgwound/processed/images/train/622.png
+460.jpg_healing_status,460.jpg,train,Healed,1,640,896,f73945404b137775e0bb8ee396629203e2797af1ce5f35eb9734eff798d73014,c1c3c3e7ffff3f00,datasets/surgwound/processed/images/train/460.png
+357.jpg_healing_status,357.jpg,train,Healed,1,640,853,c44dac432d11a19653931df1e6e9953006b986624696fa96d6fb38c1782eb3de,1080001c1e1f8fc7,datasets/surgwound/processed/images/train/357.png
+160.jpg_healing_status,160.jpg,train,Healed,1,622,682,255fbace48a39d3f352c6926b97c783e27b200fa91397a85177df43bb6225f68,07f3ede7f7f0c0c0,datasets/surgwound/processed/images/train/160.png
+184.jpg_healing_status,184.jpg,train,Not Healed,0,640,853,0df7b04a0f5f3ea96f4cab3aa8aa8820d86baf73875152d59f1d1a7d2d73ec2a,fcfffffe9c081818,datasets/surgwound/processed/images/train/184.png
+639.jpg_healing_status,639.jpg,train,Not Healed,0,640,1186,47374b3c701fc4d2df6a34fe219c85ce0a406e96d31e120036f4893d4f8651df,fcfc5c00004e7f7f,datasets/surgwound/processed/images/train/639.png
+389.jpg_healing_status,389.jpg,train,Healed,1,640,853,fb86ae5ee16bf34ca111bfc4fc0d5a9bd91bc97fe58309f95af3139a6d6930dd,3f3f0f0707070f0f,datasets/surgwound/processed/images/train/389.png
+689.jpg_healing_status,689.jpg,train,Not Healed,0,640,712,739a8bce19f94b11a60167f8c654158ecf9b672f555578b9bd119fed200f044d,000000383878f8fc,datasets/surgwound/processed/images/train/689.png
+5.jpg_healing_status,5.jpg,train,Healed,1,640,480,37e3d77e079ff6c6a41fc6199e97e17f9d0b18e11dc7dac785c390e4d77b1cf9,3f3f3f3737020180,datasets/surgwound/processed/images/train/5.png
+211.jpg_healing_status,211.jpg,train,Not Healed,0,640,853,7f96533db7d45028793216080f057caeb633999f8b03193cd7ac6492a22e5fa3,fffefe1820202b27,datasets/surgwound/processed/images/train/211.png
+796.jpg_healing_status,796.jpg,train,Not Healed,0,640,1421,3d19e803138ab0f2e14c30382c3135d3ad5aac930d9f875839750a08207ba897,f0f0f3e3f111307c,datasets/surgwound/processed/images/train/796.png
+85.jpg_healing_status,85.jpg,train,Healed,1,1080,1440,3312f98b64a9c4b9cd1ea2a17a85262a7520228e13d58f0d380ff1952d6d0577,3cffff3d3fc98100,datasets/surgwound/processed/images/train/85.png
+360.jpg_healing_status,360.jpg,train,Not Healed,0,640,853,c3e40caaa319172ad5deb887cd8477282c2c702f94d76a7e02f0ebe07e5dc4f9,e0c0d088c4e4ffff,datasets/surgwound/processed/images/train/360.png
+556.jpg_healing_status,556.jpg,train,Not Healed,0,640,853,5d30bed6d95c0224a6d6ec7ac0ab47b92b4955686f26c0137e7c8152bac729fb,e4c7c6c6c7c7c3c3,datasets/surgwound/processed/images/train/556.png
+955.jpg_healing_status,955.jpg,train,Not Healed,0,1080,1080,08c0001cca245dd61ca278b0053f37b39b75a08e79f888680cdf74e924487a27,1f19f9f1f10303ff,datasets/surgwound/processed/images/train/955.png
+325.jpg_healing_status,325.jpg,train,Healed,1,640,299,8117d82ab9dd472a00bb92516887a59662ea94b45d98b83da9b993816347434f,ffffffffc7000000,datasets/surgwound/processed/images/train/325.png
+186.jpg_healing_status,186.jpg,train,Healed,1,640,853,daf0ead09572840e69add3ccc120e0fa71efc60a14bd19753b960cc10e2d2d0a,78783e1f3e3e3e1c,datasets/surgwound/processed/images/train/186.png
+278.jpg_healing_status,278.jpg,train,Not Healed,0,640,853,f6b4d7534978d446c4918d36974922fcb701036d9bdfa9bd7b5601e615b4521d,001f3d3d3970e1e1,datasets/surgwound/processed/images/train/278.png
+931.jpg_healing_status,931.jpg,train,Not Healed,0,1080,1080,55a1798971817043c5a7bed224ae721a2c9ec20ff361c1e592c4236b7a04f259,ff7e7c180001fcfe,datasets/surgwound/processed/images/train/931.png
+794.jpg_healing_status,794.jpg,train,Healed,1,640,564,8f9fb7abb199aa54fcec9f4244938e3665aaed57fd52337cea380bd1870922a9,00000000fbffffff,datasets/surgwound/processed/images/train/794.png
+650.jpg_healing_status,650.jpg,train,Healed,1,640,853,f993b69388a1256dd988da399b13902e284b39d3dd136dbda8e8528de6a59374,f0f87ce4f0f0f0c0,datasets/surgwound/processed/images/train/650.png
+574.jpg_healing_status,574.jpg,train,Healed,1,640,853,0252947132cbfce61250a3890a4c43bfcbe143b56f1e39952c4aa0c87b8dcc58,000801e3f3f79f3f,datasets/surgwound/processed/images/train/574.png
+863.jpg_healing_status,863.jpg,train,Not Healed,0,612,612,5c3e31ea506ed5b05781055d28c49f1f210b9337003c4cd254e04aa5f6eb1f95,0020383c3c3f3f3f,datasets/surgwound/processed/images/train/863.png
+399.jpg_healing_status,399.jpg,train,Healed,1,640,480,dfd9d406e37f360456503e512450539da8b55441b11196e607b4f4ca363ba92d,f0f85c7e7f0f03f0,datasets/surgwound/processed/images/train/399.png
+913.jpg_healing_status,913.jpg,train,Not Healed,0,1080,1122,9921935a3e9edcfedb7c52ef2f6005786e28fbe6c72a71ca458ba5155b907268,f8e0e0e0c0c0c1c1,datasets/surgwound/processed/images/train/913.png
+658.jpg_healing_status,658.jpg,train,Not Healed,0,640,853,de93c4ac1902bf9d1da1f5166b3829037063d053e2ee6ebd9923199d42faed64,fefcccc7cfc080d0,datasets/surgwound/processed/images/train/658.png
+940.jpg_healing_status,940.jpg,train,Healed,1,1080,1241,942c1c6996ef4f648dc54212d49fb25968c4d324f799b11359e757d3f6788aa6,0f8f8f8f8f8f8f00,datasets/surgwound/processed/images/train/940.png
+131.jpg_healing_status,131.jpg,train,Healed,1,640,853,76e289f8592aff7833627ecf675b9650b0f059aaab4061ae4a707dc317c3816e,03070f0707070fff,datasets/surgwound/processed/images/train/131.png
+959.jpg_healing_status,959.jpg,train,Healed,1,1440,1440,876fbd4fa5ba6b824d34c6da43cde94b14d3a6162fbabfbfbbde4807b34d9415,c3e6f2fc7c380000,datasets/surgwound/processed/images/train/959.png
+258.jpg_healing_status,258.jpg,train,Healed,1,640,611,eab4c5c0c17b5f4cb98e4afa499ef0a94bc6517762ac5e8e41d01a0c31dc1a75,0707070303efffff,datasets/surgwound/processed/images/train/258.png
+784.jpg_healing_status,784.jpg,train,Healed,1,1440,1920,2e6ecb6a8a765e603443a9f0f77a2a196b2005dad456f059949173745c6090f9,fcfcfcfcf8f8f0c0,datasets/surgwound/processed/images/train/784.png
+122.jpg_healing_status,122.jpg,train,Healed,1,640,739,5cb93c91bead7c48369d5950848afbf860e94a235864fffd2ad54ac794854df1,e7f7e7e725212060,datasets/surgwound/processed/images/train/122.png
+531.jpg_healing_status,531.jpg,train,Healed,1,640,1138,255323dddf06d0201d0ce975ed4e192e716aabde9c03fc1d4880fe12278e04ce,ff3c3c0c0c0f1f3d,datasets/surgwound/processed/images/train/531.png
+266.jpg_healing_status,266.jpg,train,Healed,1,272,560,cac0f266c5e4419efa0650ca20058f328c14cda5a34883f84f73ee78eb34be12,fefcf8e0c0000001,datasets/surgwound/processed/images/train/266.png
+595.jpg_healing_status,595.jpg,train,Healed,1,640,521,fd8a5664be135df6ca0b4aac4f12237428bd9be3b5cf8067d3c135fbd47e2b14,ffc7000000f8ffff,datasets/surgwound/processed/images/train/595.png
+1000.jpg_healing_status,1000.jpg,train,Not Healed,0,1024,678,d5dc7b9bfaf1c7f858882e08b402aec8c8f44cfb4bd3875c683ca8e61704a514,bebe9e0f4f270600,datasets/surgwound/processed/images/train/1000.png
+605.jpg_healing_status,605.jpg,train,Not Healed,0,640,853,cd6a3858d91c779fb7cac0d1d598ff3c3c878adf19fd4a7136880cfe2d770401,feceffdf00e40400,datasets/surgwound/processed/images/train/605.png
+802.jpg_healing_status,802.jpg,train,Healed,1,640,853,8766d16776c2834f5c234fc5b2e6af96b79e51565471f806f8f0356499b9c27d,1e9f8f9efcf8e0c8,datasets/surgwound/processed/images/train/802.png
+554.jpg_healing_status,554.jpg,train,Not Healed,0,640,853,30731fbe904260b8085eb49fe476d9aa0eedfec59754fd0e44d1255c4f0a44a4,ffffdf3f00033818,datasets/surgwound/processed/images/train/554.png
+24.jpg_healing_status,24.jpg,train,Healed,1,640,853,53b5ef1064d58199e49d73ef692d7525e4938e385bd1e78cc752dc4d67b82f5f,089000c3f3f3f3f3,datasets/surgwound/processed/images/train/24.png
+172.jpg_healing_status,172.jpg,train,Not Healed,0,640,1094,5a84b0594309eafb5d60f446b3aa758132b65b755f208d1fc9e846e45abb9877,00c0fcfffffc0c01,datasets/surgwound/processed/images/train/172.png
+374.jpg_healing_status,374.jpg,train,Not Healed,0,640,853,f13484fbf7c5c42d8f9737df273081149a49427f5b38bac2151783de4c376654,3f17030707030103,datasets/surgwound/processed/images/train/374.png
+191.jpg_healing_status,191.jpg,train,Healed,1,640,480,fce2323f520f0429d790ec1a7b4ffa72b29ac6ed3fdc88be5aed8e3b70a253f4,fffff8c00001e0f0,datasets/surgwound/processed/images/train/191.png
+434.jpg_healing_status,434.jpg,train,Not Healed,0,640,853,aaf45598944e4da2153d7af323e71862a1d1fce288dcd8ae44cc5d7133e6e558,fefcfcfce0e00000,datasets/surgwound/processed/images/train/434.png
+711.jpg_healing_status,711.jpg,train,Healed,1,640,853,48bb5363a08742d9cdc106cdda18d1e34b7dc7f0cec3a6443ab9d53fe08c92ea,3c3e3f1f1f1f0f0f,datasets/surgwound/processed/images/train/711.png
+895.jpg_healing_status,895.jpg,train,Not Healed,0,640,640,b6e4cdb869b50a374a4637d369a1f71b0aec3c7e7a982dc45a795d9a279c1c79,1f1f1f0f03030303,datasets/surgwound/processed/images/train/895.png
+1001.jpg_healing_status,1001.jpg,train,Healed,1,1200,675,8ca6dcac85728f997c7b56b8fc767f8241cbc683561eb417aca92967d9512136,003e7e9c98f43c1c,datasets/surgwound/processed/images/train/1001.png
+654.jpg_healing_status,654.jpg,train,Not Healed,0,640,480,1cf89e99a4d98b13c642fd181c2f2c0c3b1c69ded9789d52e7bb2e287226b5dc,3f7e3f3f3b300000,datasets/surgwound/processed/images/train/654.png
+921.jpg_healing_status,921.jpg,train,Healed,1,1080,1350,3787ae63c5021d054caa3ebf120acda32afff2c6b2c292ce5e47310528e2d52a,1e1f393870713b1f,datasets/surgwound/processed/images/train/921.png
+227.jpg_healing_status,227.jpg,train,Healed,1,640,797,87397d96043339ae47b899e1e32094cb9ca5def3cbdccc550a5c8209755a16b5,3e3c3c3e3f3f3f7e,datasets/surgwound/processed/images/train/227.png
+488.jpg_healing_status,488.jpg,train,Healed,1,640,853,617801b0808ab3d25e4f5614c0fecf638f2107e3b0efb5551f83bb5435bfa88f,f80603e700fffefe,datasets/surgwound/processed/images/train/488.png
+536.jpg_healing_status,536.jpg,train,Not Healed,0,640,853,aa6f05e1020038c58b853b3ebbe641461f3a17c6d1f1b8af1b04825159e3dc7e,d0c0e0fcceccfcf8,datasets/surgwound/processed/images/train/536.png
+171.jpg_healing_status,171.jpg,train,Not Healed,0,640,853,2ec5e786efc4c62a8898422c9972bb97b706752aa7d6d67ae3f6745ac7afb236,e0f8fcfcfcdcfcfc,datasets/surgwound/processed/images/train/171.png
+164.jpg_healing_status,164.jpg,train,Not Healed,0,640,480,0c240c3a416bc91198130480b0ca865372b7f49d4bbc3c0a1df018500219a8e8,3860400003077fff,datasets/surgwound/processed/images/train/164.png
+210.jpg_healing_status,210.jpg,train,Healed,1,640,763,b28774a2a37a317bda2a5c54653915a7e9c987b240fbda2d37191bac3613f71e,f0f0e0e0e0e0e0f0,datasets/surgwound/processed/images/train/210.png
+274.jpg_healing_status,274.jpg,train,Healed,1,640,1138,9fd422ced472b08ae255473cca7bd24a28b027e759722da75e2b7386b066d65f,ffffc743c1c00000,datasets/surgwound/processed/images/train/274.png
+953.jpg_healing_status,953.jpg,train,Not Healed,0,1080,1080,24eee5a744144060196ec519780796e9fd6c44e998be8c6ad7a72552110d7126,18fee7f6f6e4c3c1,datasets/surgwound/processed/images/train/953.png
+929.jpg_healing_status,929.jpg,train,Not Healed,0,1080,1080,76577928f4443f766efa8af9253231f60352809ce9af37af5afd5f1ca21ae391,8100f0f0c080f0ff,datasets/surgwound/processed/images/train/929.png
+43.jpg_healing_status,43.jpg,train,Not Healed,0,640,509,adf9c95bfb6d16ce031493ff5275f8367fbf1a134c6785dfb759d3fed2b70f9a,7c7e3e0707030303,datasets/surgwound/processed/images/train/43.png
+356.jpg_healing_status,356.jpg,train,Healed,1,640,480,b33e8a31ebb1a44c5a7e991ebfc99a64445b93ca38f8b78698c26a3cdc6070f0,063e3ebc9c1c1800,datasets/surgwound/processed/images/train/356.png
+867.jpg_healing_status,867.jpg,train,Not Healed,0,1080,1350,f33ae76938514f06413d74e4f560dc1ab507d160802efa8c30d41322a849d93d,f3cfdf3f1e383020,datasets/surgwound/processed/images/train/867.png
+55.jpg_healing_status,55.jpg,train,Healed,1,640,605,bb2e441a1fd2173f849c25d449d2b1e1d914079a898fcff2bdfa5fef148d5616,f0f8fcfefefe0606,datasets/surgwound/processed/images/train/55.png
+462.jpg_healing_status,462.jpg,train,Healed,1,640,1590,ec39f667ea09687e52e76a7916cfb207ffcb2f00873bc381702c4aeda28dbdba,8c0f1f1f0f0f0f1f,datasets/surgwound/processed/images/train/462.png
+144.jpg_healing_status,144.jpg,train,Not Healed,0,640,761,2600b5838f7701f8d11577b17ba7e3c8fd9c418480dbeb8452ed387033777e90,fc7e7fdf31010163,datasets/surgwound/processed/images/train/144.png
+958.jpg_healing_status,958.jpg,train,Not Healed,0,1080,1080,a29179c10a768ddf6c7544e1c03fde514de2bf953841c8d85833309c87f3dbf8,f0fc7e7e7e7c3000,datasets/surgwound/processed/images/train/958.png
+60.jpg_healing_status,60.jpg,train,Healed,1,640,611,2763ea3af7935abeb6a5bec8938cc1c2e43922e7918807e47801cbe6f6945cd8,fcfcfee666040000,datasets/surgwound/processed/images/train/60.png
+962.jpg_healing_status,962.jpg,train,Not Healed,0,1080,1080,49728c272ee6a23d4946bbbb159e242bf9c13ecebd8337b26047864703fcc447,e7676767e7e76600,datasets/surgwound/processed/images/train/962.png
+966.jpg_healing_status,966.jpg,train,Not Healed,0,1080,1080,c1c4af5ab7f8a31ff59bbe08bc0c2a9d245d1b1c6a01877221900d78ef8eb6da,fffdf8f0000001f3,datasets/surgwound/processed/images/train/966.png
+685.jpg_healing_status,685.jpg,train,Not Healed,0,640,854,02fca90b092970da98c36db0989e28be0f74dea5d05cb2d8b521782a85ad9b5d,0000008fcfefffff,datasets/surgwound/processed/images/train/685.png
+11.jpg_healing_status,11.jpg,train,Healed,1,640,854,cc19c2d2a8b92f0dcf45fb9cf8f21e793983184a70ee7516f6982afb941b3ed6,bfbfbf3f07050000,datasets/surgwound/processed/images/train/11.png
+888.jpg_healing_status,888.jpg,train,Healed,1,1080,1350,26f41f8696fb3ff58d6448c50c70ca22e901dbd67dfa89f0f6df5053e85f8619,003e7f7f7f7f3f00,datasets/surgwound/processed/images/train/888.png
+730.jpg_healing_status,730.jpg,train,Not Healed,0,640,640,90a08211136232e13dbb1e0820bc5c976b7caeedaad6803ac06625340eeb3420,707878181e7e6e7e,datasets/surgwound/processed/images/train/730.png
+492.jpg_healing_status,492.jpg,train,Not Healed,0,640,853,3c850966d46996115d86eb1d0ade584705c59e96c5e3cdd0b49047e483affa4d,002076fefeee8000,datasets/surgwound/processed/images/train/492.png
+38.jpg_healing_status,38.jpg,train,Not Healed,0,640,543,98e3a75598f6fc2806d96a015443823a7d01f938d1504ca763b67444d03c3d60,ffffe7e7c7060000,datasets/surgwound/processed/images/train/38.png
+849.jpg_healing_status,849.jpg,train,Healed,1,640,525,28bd29b991e07cfe011deddb92daa3276d141f6041bd626922bf648529984d9b,011f0f8fc7373f3f,datasets/surgwound/processed/images/train/849.png
+598.jpg_healing_status,598.jpg,train,Not Healed,0,640,640,b43ae402cbe65937b890599075b5b684ef42c28cb25cebd80cdf909476b0ac63,00073f3e3f0f0f07,datasets/surgwound/processed/images/train/598.png
+504.jpg_healing_status,504.jpg,train,Healed,1,640,853,4cb2d96c80bb623e3c33ec39c5323bf189e70e95fc9a68a15105bf207efa25ed,00003c7f7b3bbc7c,datasets/surgwound/processed/images/train/504.png
+215.jpg_healing_status,215.jpg,train,Not Healed,0,640,854,058b30b7a4417015e8f7800efa779b2b92d4ea30e08434f5b1d3e77913b7e97a,38107fcf8fffff7f,datasets/surgwound/processed/images/train/215.png
+587.jpg_healing_status,587.jpg,train,Healed,1,640,1385,e29827e2e2c11bd53212ad0e9b0170c05fabf494ace74959a0b49260dd2f8126,ffffffcf371f0700,datasets/surgwound/processed/images/train/587.png
+102.jpg_healing_status,102.jpg,train,Healed,1,600,833,1a5aa383d819dcd5a5c27d1412fda258782192b5f4888b299c517b3fa4bd8ed0,f8f8f0f0f8fcc0c0,datasets/surgwound/processed/images/train/102.png
+547.jpg_healing_status,547.jpg,train,Healed,1,640,853,98ccc024f6e956cc1990c81677f3a2eda996748885b8cd3ca5e80a7cf0cc93a4,f8f8f0f0f0f0f078,datasets/surgwound/processed/images/train/547.png
+138.jpg_healing_status,138.jpg,train,Healed,1,640,680,9f3db088f6443431bcfacdffe08c3b5dffd94d3201f48e3af0daefaf7e3852f4,88ffffccc0e0e0b0,datasets/surgwound/processed/images/train/138.png
+858.jpg_healing_status,858.jpg,train,Healed,1,640,480,4978f61602a629bf37fbb32af993b287548395dd1f300c5675325cb3303b675b,3f3b030303070e1e,datasets/surgwound/processed/images/train/858.png
+919.jpg_healing_status,919.jpg,train,Not Healed,0,1080,1080,0a458bec2c962cf1b8da35c47f1bcf938d66978f68b9800dc924b168c7895eca,c3e7e7672727273f,datasets/surgwound/processed/images/train/919.png
+969.jpg_healing_status,969.jpg,train,Not Healed,0,1080,1080,908a238ebca08005c84c8daf9d4864beb59a3f910a0cb65292d93b332d458d20,001010f1fbd7e7ff,datasets/surgwound/processed/images/train/969.png
+774.jpg_healing_status,774.jpg,train,Healed,1,640,1138,c79a78e5f646ee041ef231375e45b0b64346b4273687b41ff615cd3f2a37f610,01397d7c7efe7c00,datasets/surgwound/processed/images/train/774.png
+922.jpg_healing_status,922.jpg,train,Not Healed,0,1080,1080,508448c2b2b74e394643e958f8ffeeef4f6376fd7e01fcc257e2bbea7a05e730,3c3c7c7c7c7c7c7c,datasets/surgwound/processed/images/train/922.png
+648.jpg_healing_status,648.jpg,train,Healed,1,640,1387,687886f3b65abc3cb35ab6e70c41d5b67e4f7bc583d8826bae7d7ea897a7087c,0000f0ffffff0000,datasets/surgwound/processed/images/train/648.png
+764.jpg_healing_status,764.jpg,train,Healed,1,640,901,7e0b93aa0093465b7c3df4156f005794cad73933249f77069ccf1e553f288733,ff9f0f0f67e0e002,datasets/surgwound/processed/images/train/764.png
+136.jpg_healing_status,136.jpg,train,Healed,1,1080,810,48482360ab056552dbccffacc7bd7223e3e3ed6ed0fcbd078e6c2329765c4de6,03c0fcffffffe000,datasets/surgwound/processed/images/train/136.png
+116.jpg_healing_status,116.jpg,train,Not Healed,0,640,854,e19df587004462460361ffccb42c0e176cc0c7292e5cc092c5cd4820ba72c2c3,fffff3e347070300,datasets/surgwound/processed/images/train/116.png
+192.jpg_healing_status,192.jpg,train,Not Healed,0,640,481,677ae1e8b3d7d07fb043d52a4f79b8032dc9eebd5f201b78899d9d80554dd74e,3f3f07070707070f,datasets/surgwound/processed/images/train/192.png
+581.jpg_healing_status,581.jpg,train,Not Healed,0,640,551,f18f0c620b6ca71ec7b1038c2871ade5e8eb87084c0b50f465dc531abc372c77,ffff07070f0f0301,datasets/surgwound/processed/images/train/581.png
+429.jpg_healing_status,429.jpg,train,Healed,1,640,853,da21da8e6d38f72a209c5f01d5c1cd33332e6b202a5468e64ba4e4f45eca4d88,2707c7c3c3c3c181,datasets/surgwound/processed/images/train/429.png
+310.jpg_healing_status,310.jpg,train,Healed,1,640,622,51d8ad2b949e9a5a41d324be1c751e789bdd9da662148b5214c66acc4c635094,f8f8f0f060c0e0fc,datasets/surgwound/processed/images/train/310.png
+260.jpg_healing_status,260.jpg,train,Healed,1,390,520,e681d94c9b96d62fb57a22ac558fc65333f7d3d17118a4eebd19f166ddb36631,ffdfdf0e0e0c0c0c,datasets/surgwound/processed/images/train/260.png
+296.jpg_healing_status,296.jpg,train,Healed,1,640,853,fff613563fa4e7000c8c6cfd61d2d1828f0968f90603c648ba345f7f002a39f8,fffcf9c101016747,datasets/surgwound/processed/images/train/296.png
+900.jpg_healing_status,900.jpg,train,Healed,1,1064,1064,f8282d76b759bde20d928daae41be67fa63b6cf6632e89e74ff9e715678b4389,f87c7f3703030f0f,datasets/surgwound/processed/images/train/900.png
+407.jpg_healing_status,407.jpg,train,Healed,1,640,615,257fdd2224784fa5243818974e27a543479bd7647d578e83b263e3dd58e0a738,00061e1e1e3e3f3f,datasets/surgwound/processed/images/train/407.png
+540.jpg_healing_status,540.jpg,train,Healed,1,640,480,2b065e51bbee458480fbe2c8e44a5753536e0cf8083947ad0080bed2356324bc,3fffffe6f0e0c0c0,datasets/surgwound/processed/images/train/540.png
+656.jpg_healing_status,656.jpg,train,Not Healed,0,640,530,1d2da82898c2f30253a6094d69f4e2e2493f43d246d74bb5cbfb2c3c388af246,f0f0c0cb9f830707,datasets/surgwound/processed/images/train/656.png
+482.jpg_healing_status,482.jpg,train,Healed,1,640,1138,5a44c22bb70cd998ccc54353b4d03efd7078335d1c5ffaa8759ef52ef0c21a52,01031f7ffef8e0c0,datasets/surgwound/processed/images/train/482.png
+551.jpg_healing_status,551.jpg,train,Not Healed,0,640,238,2434100d881eb62bb3ee5150068a9aacf6665e27293fd0fb72a35c1b8924ab7d,1f1f0f07070f1f1f,datasets/surgwound/processed/images/train/551.png
+137.jpg_healing_status,137.jpg,train,Healed,1,640,1138,23bf1553701e2e86293a12474b02265523a14e203e37f462d03d7e094304dc5e,7337070c1e7efcc0,datasets/surgwound/processed/images/train/137.png
+106.jpg_healing_status,106.jpg,train,Healed,1,640,713,a87bc77d338aa60cb1ca4abf5bb28bdf8b45297b65c4865e84f032c08bd5e859,00c0e30f8f878783,datasets/surgwound/processed/images/train/106.png
+825.jpg_healing_status,825.jpg,train,Not Healed,0,640,853,ccb8558ab8572baab60046a6fb47c9e8db2a89c89a1495fcfd5d67a226c679e4,0007efffff7f1f19,datasets/surgwound/processed/images/train/825.png
+692.jpg_healing_status,692.jpg,train,Not Healed,0,640,853,01882d88c4383ba0e03faa8edeeb750d2a6ae2c0282b4d4373f66ee08365aa98,00e06f41030fcfff,datasets/surgwound/processed/images/train/692.png
+629.jpg_healing_status,629.jpg,train,Healed,1,640,1422,4e08fd9345e08f69d80e7d43cf80a69769513820ae40cb7b0b8eac8dd5b10028,ffffff0303030303,datasets/surgwound/processed/images/train/629.png
+338.jpg_healing_status,338.jpg,train,Healed,1,640,1138,f72f8ab2c0f20fbe1bd7b43caf01b576ceae9dbe11f13f9626a111a70550d25e,00000038ffffff00,datasets/surgwound/processed/images/train/338.png
+130.jpg_healing_status,130.jpg,train,Healed,1,640,1037,46966a0b9ee622eee7c610d6d4fce4ee7a036c940b2a86b83362d2280bceaa77,f0f0fefe7c3c3c1c,datasets/surgwound/processed/images/train/130.png
+36.jpg_healing_status,36.jpg,train,Healed,1,640,853,433e2acebe3d8beb319b0ed7ac47a1b235b53c85b9ba848174eb50075f6e43b0,fcf8f8f1e0e0e0e0,datasets/surgwound/processed/images/train/36.png
+608.jpg_healing_status,608.jpg,train,Not Healed,0,640,853,60934555719f51d5a98a1db02d997a6ab97e0e2e0293b0053a6646994c17fb98,0e1e1c3d78f8f0e0,datasets/surgwound/processed/images/train/608.png
+874.jpg_healing_status,874.jpg,train,Not Healed,0,640,360,18fc9d1c51b5af5042b31d2252abd130bc7e042938a22ad5d35a35d8e95272f8,ffffcf0303020000,datasets/surgwound/processed/images/train/874.png
+123.jpg_healing_status,123.jpg,train,Healed,1,640,660,a077652b4e4bf1b361bcb9d9e449b64b44194213131fbbf37f21aef02b13abee,ffff7e1c0c0c0000,datasets/surgwound/processed/images/train/123.png
+506.jpg_healing_status,506.jpg,train,Healed,1,640,853,db7397ca3677751edb130826382709994507c14db420d604c08aa545db4cf73c,7000f0ff7f3f1d19,datasets/surgwound/processed/images/train/506.png
+628.jpg_healing_status,628.jpg,train,Healed,1,640,853,faf78e3d244195cdf456ed03de5ea0042099e191b94f37e53bca0e93dbe5350f,f0f8f8fcfc7c3c18,datasets/surgwound/processed/images/train/628.png
+277.jpg_healing_status,277.jpg,train,Healed,1,640,853,c97619f832e9c95e2903fa22e5b4f74c5969d9f5b60acaddde34459b27e7f7c6,01ffe7ef87830105,datasets/surgwound/processed/images/train/277.png
+993.jpg_healing_status,993.jpg,train,Healed,1,1080,1080,776b56a33482fc1d1288dc63b1a054953f691ada6222d77844bf1d8fa37b1ed3,3f3e787878983939,datasets/surgwound/processed/images/train/993.png
+322.jpg_healing_status,322.jpg,train,Healed,1,640,636,9367453e32e0823b3e9d3554e916fe3d2e8173f63e3238a7a8e555462b088990,78587878fcfcfcf8,datasets/surgwound/processed/images/train/322.png
+793.jpg_healing_status,793.jpg,train,Not Healed,0,640,853,0dba9920d93c50c52df5298d68cb484aac7d21b123286cf0f646c02b9d27816d,ffffff1f1f070000,datasets/surgwound/processed/images/train/793.png
+35.jpg_healing_status,35.jpg,train,Healed,1,640,640,04487f3a191c4596e39cee644380be7b64b3071597f009f12e229fc99003243d,e0f0f070e0c480c2,datasets/surgwound/processed/images/train/35.png
+6.jpg_healing_status,6.jpg,train,Not Healed,0,640,480,b191f03b8ad2d0ef943545be3523c7ea7ac62ed757d847246a5a43f81d8aa64f,80909c9cb4e6e7ef,datasets/surgwound/processed/images/train/6.png
+485.jpg_healing_status,485.jpg,train,Healed,1,640,480,223f05e7e801e971b9d6d35c80c472fcf2d8e787591a224c06306baba215fbe0,fff7eef8f0f0f0e0,datasets/surgwound/processed/images/train/485.png
+758.jpg_healing_status,758.jpg,train,Healed,1,1920,1440,a1ce6089d2a2c8f7647351c435142f518f5a337520995c2d9ef91d8cc39d34f2,fff0e0e0e0e0f199,datasets/surgwound/processed/images/train/758.png
+733.jpg_healing_status,733.jpg,train,Healed,1,640,853,21530b67e79b32ebf36dc68607ae5622e1d8f2c8ffd231828d4d165a79627345,c6cecece8e8e8687,datasets/surgwound/processed/images/train/733.png
+255.jpg_healing_status,255.jpg,train,Not Healed,0,640,592,f7156eae845228e087002de43293289e95293cddbf4f2d3f3a51707abe11b184,9f1fe9fcfcfc0600,datasets/surgwound/processed/images/train/255.png
+448.jpg_healing_status,448.jpg,train,Healed,1,640,853,394b1b23129cbc49cef7b2f02902b0653afc27694c84c89676e059927e390d4c,ffffffe700000021,datasets/surgwound/processed/images/train/448.png
+631.jpg_healing_status,631.jpg,train,Healed,1,640,660,9d46140324a98d88f51cabb1d6439f57d748d3a8b26fba860dd3c634e2d3bba5,ffffffff87030000,datasets/surgwound/processed/images/train/631.png
+97.jpg_healing_status,97.jpg,train,Healed,1,640,853,ef8c03246c1d509c60275dbb94e3bc4e4f9dc5dd123c6b00af187a5444d3993c,ffff7e2020000000,datasets/surgwound/processed/images/train/97.png
+688.jpg_healing_status,688.jpg,train,Healed,1,640,1137,57689be2fbe2f1545235a3b06f0acb6426ea6641eee49c8784b72512800a180e,787e7f7f7f018103,datasets/surgwound/processed/images/train/688.png
+128.jpg_healing_status,128.jpg,train,Healed,1,640,360,a96abd18b888cec09742ed3f60c14aa63757b50b95a88010d5aba03fb1ad391c,f0f0f8fcfcf8f8f8,datasets/surgwound/processed/images/train/128.png
+53.jpg_healing_status,53.jpg,train,Healed,1,640,853,f52344a9cdad215b9ccaeaf9a23ea09a53ca488f02ba135bac184c5cd45a82e5,fcfefcfce0e0e080,datasets/surgwound/processed/images/train/53.png
+293.jpg_healing_status,293.jpg,train,Healed,1,640,891,c05074a86c23e7cc1c2ae214c72644c0e7c706a8c5dea5be35196ef7a5097cb8,e0e0f0f8f8f8f87c,datasets/surgwound/processed/images/train/293.png
+852.jpg_healing_status,852.jpg,train,Healed,1,640,853,d26217b8caf1c8a8dfc58b5fa17a4d5a809be8bdd9d567b4e68c220b6fa60134,f6f7e7e5e1c18181,datasets/surgwound/processed/images/train/852.png
+433.jpg_healing_status,433.jpg,train,Healed,1,640,480,1339c084cdd8b479a75844450cc2297ab4fda8d9ffdfc44937879cac89691661,007effff00003c7e,datasets/surgwound/processed/images/train/433.png
+569.jpg_healing_status,569.jpg,train,Not Healed,0,640,627,92ed7a268df544a063aaef53b5e76b5976db45ed817459115b1c721c6cba92f1,7e7e7e7c7c3c18f8,datasets/surgwound/processed/images/train/569.png
+703.jpg_healing_status,703.jpg,train,Not Healed,0,640,308,c01cbb32f097dd74754a713dc367e250f5db9bb07575772c25926f3eb510ed8d,e0c0c0c0e3ffffff,datasets/surgwound/processed/images/train/703.png
+1002.jpg_healing_status,1002.jpg,train,Not Healed,0,1000,750,11fb967fe21ec9afbdfb5dc03df02f275ee8ba58f7982c1c318edc426c305b38,0700000103ffffff,datasets/surgwound/processed/images/train/1002.png
+487.jpg_healing_status,487.jpg,train,Healed,1,640,853,d3833cb5d165f94fbdcaf22296a5cd5a51dddac2198ef9eaa27f67e2e35a7e2d,3f1f0f3f3c7c7838,datasets/surgwound/processed/images/train/487.png
+594.jpg_healing_status,594.jpg,train,Healed,1,640,1137,e2b68932d5f84ea1cbc03b33afbbf5c874e6da52a0bbfac3e2004cd91940951f,0000fffffee0c000,datasets/surgwound/processed/images/train/594.png
+541.jpg_healing_status,541.jpg,train,Healed,1,640,853,fa2b122a64f291660085dd46dd1e9d11c4b05eb88b123ceb422d9029f9068c02,7e7cfcff7d310100,datasets/surgwound/processed/images/train/541.png
+150.jpg_healing_status,150.jpg,train,Not Healed,0,640,480,c29be21ed93e3b885f2e9a746410e40534b1a1169b7cb9450a2bac64302f4eaf,01010307efffffff,datasets/surgwound/processed/images/train/150.png
+763.jpg_healing_status,763.jpg,train,Healed,1,640,853,7a5618091858a6b99cfc564599f48af400c926b818876e07972ebda4c9386791,ff7d1909090b0f1f,datasets/surgwound/processed/images/train/763.png
+230.jpg_healing_status,230.jpg,train,Healed,1,640,853,3e796063009d096238c0d1ec2b8edb02b75a4eb5d29b8416a77fc5bac608a0a9,3c3c3c3c1d0f0f0e,datasets/surgwound/processed/images/train/230.png
+245.jpg_healing_status,245.jpg,train,Not Healed,0,640,853,8b12a32048a32dfdc42f686b669581ce7f004cba91879d439e49b8c1d919a078,3f3f4ffefefcc000,datasets/surgwound/processed/images/train/245.png
+166.jpg_healing_status,166.jpg,train,Not Healed,0,640,853,b422cf8d3d8184c346ff8338234b49e385ade362444d2f2338e407402f8be225,0000fefffffffe00,datasets/surgwound/processed/images/train/166.png
+133.jpg_healing_status,133.jpg,train,Healed,1,640,853,ef77d1fe57e9cfd8bb824d506e7239c455cf1dbfa3449700592bdf77e3e037ba,040f007bffffcfc1,datasets/surgwound/processed/images/train/133.png
+684.jpg_healing_status,684.jpg,train,Not Healed,0,279,493,fc4d36637bfa1ad607385445058461deb871744e13c41b87e551b0233634cac9,7c787860c0f0f8f8,datasets/surgwound/processed/images/train/684.png
+250.jpg_healing_status,250.jpg,train,Healed,1,640,439,6f40bd90ce6f1fc0d452ea78fe8e9a55e1823242ccdda67d1f35068ad1707c85,fc80a020307078fc,datasets/surgwound/processed/images/train/250.png
+563.jpg_healing_status,563.jpg,train,Healed,1,640,110,030d5f5655478a249efd54887e0e4cdad56ce6973c480c53daead56a889ba862,df8b0301193d3f3f,datasets/surgwound/processed/images/train/563.png
+808.jpg_healing_status,808.jpg,train,Healed,1,640,480,e39e61945451ee54a888ad0a2eabb460a9070a8e78d8fc4c89af4cb59f674d4a,737afeb622030302,datasets/surgwound/processed/images/train/808.png
+355.jpg_healing_status,355.jpg,train,Healed,1,640,1138,abebfb0478223fd9884a4df9dec5cbda505e8963e545362d167f563cbe3365f4,fffffffec0030100,datasets/surgwound/processed/images/train/355.png
+681.jpg_healing_status,681.jpg,train,Healed,1,640,395,4468c28025d3b3805608874c48d9acecd9ca5f549ffba964917276ca24528c46,70f8fcf8f8f0f0e0,datasets/surgwound/processed/images/train/681.png
+967.jpg_healing_status,967.jpg,train,Not Healed,0,1080,1080,e076b297864940f09f36f5682422bbbbee8f2177d94aed1778aef7f6fe1f0f87,00f07f07007cffff,datasets/surgwound/processed/images/train/967.png
+924.jpg_healing_status,924.jpg,train,Not Healed,0,1440,1440,cde40f3bbb94c670a14aa4c42dc655d191f0901a77787f3e739e0cd4417bede9,077f3fffd3430000,datasets/surgwound/processed/images/train/924.png
+427.jpg_healing_status,427.jpg,train,Not Healed,0,640,1559,5db44524aaace41fe6550f8d4434ca1ffba4a8b3b75e373e6970abe73e762a62,c7e7e3e0e0e0e0c0,datasets/surgwound/processed/images/train/427.png
+406.jpg_healing_status,406.jpg,train,Not Healed,0,640,1422,8a85f144c7a173fd772482460cf0588b23a90e1acf7185de88f94c90ad7ee046,fffffec0c0e36300,datasets/surgwound/processed/images/train/406.png
+770.jpg_healing_status,770.jpg,train,Healed,1,640,853,eaeef0ebf4f611352d9eb01090619a7399304652d03b500aa6726b0ab6748170,fee6f0e0c0f81c1c,datasets/surgwound/processed/images/train/770.png
+515.jpg_healing_status,515.jpg,train,Not Healed,0,640,853,3daa9756caef2f2fac1a4c6f7b75886f9243c5d5fec5bcdb27f6a2a5542f0d02,0081c1c3c7c74700,datasets/surgwound/processed/images/train/515.png
+740.jpg_healing_status,740.jpg,train,Not Healed,0,640,853,0a33f3a3b3774e9ca4c50d1f22d7d42c4333d96900c4f3c47ef9f538f80cef78,e0fc8e86c77078f8,datasets/surgwound/processed/images/train/740.png
+464.jpg_healing_status,464.jpg,train,Not Healed,0,640,480,1f8c99aff10aead37ba9ecbf5944303e19acb9d2edf0b61494e95349976d25a7,f9ffff6f07012030,datasets/surgwound/processed/images/train/464.png
+783.jpg_healing_status,783.jpg,train,Healed,1,640,853,0470559c2fed2f5c33ce9df90512d10b130699640501852d635d2ecb147e8b74,1f1ffff300030604,datasets/surgwound/processed/images/train/783.png
+668.jpg_healing_status,668.jpg,train,Healed,1,640,853,e2486c02ef6d44b181a3b83f327ba795dc7da349492cefdeec1da127907adb78,e0ffffe0080f0fe7,datasets/surgwound/processed/images/train/668.png
+795.jpg_healing_status,795.jpg,train,Healed,1,1547,1920,96ceb4170ea454b351b5b8cf369c21bfcbbd5ebf4ac54c18ac48aca058271569,1ebeff1f0101e100,datasets/surgwound/processed/images/train/795.png
+882.jpg_healing_status,882.jpg,train,Not Healed,0,1440,1440,8ba20fe9a623adba5bd5af5ebdf6d9406de27313e9d258446768367d50f7edc0,0d0d040044dfffff,datasets/surgwound/processed/images/train/882.png
+89.jpg_healing_status,89.jpg,train,Healed,1,1080,1440,ead8c5f7f99c6463fc3af7afe888fef474be51a043b446bb207543db24105df4,00000030666fefff,datasets/surgwound/processed/images/train/89.png
+285.jpg_healing_status,285.jpg,train,Not Healed,0,640,853,3dfc995544e18979be36b082f91d3e6b11dac343e37032b67bdad5981110ff6c,3f1fff0707000703,datasets/surgwound/processed/images/train/285.png
+339.jpg_healing_status,339.jpg,train,Not Healed,0,1080,1440,3a75e01ae0fa6d4138d467e66defe17cf5da87077508de2a9f957a125c4911a2,fefcfffff8100000,datasets/surgwound/processed/images/train/339.png
+103.jpg_healing_status,103.jpg,train,Healed,1,1080,1440,f63911bd76cf9c97467b13039478dc68f43c806588bc35023104cc7fafd3d86c,fcbcfdff0f000000,datasets/surgwound/processed/images/train/103.png
+280.jpg_healing_status,280.jpg,train,Not Healed,0,640,853,dc385c6294ad913b8e0bfdb673596211ee1bd16bae4eb38dc98a562b47ef5dcd,ffffe70707070101,datasets/surgwound/processed/images/train/280.png
+512.jpg_healing_status,512.jpg,train,Healed,1,640,480,3a75c5db01a5a9eec7e3e3b53dbbcc0c8b8efe0125003de67197303267aebec4,33fefefcf8f08000,datasets/surgwound/processed/images/train/512.png
+615.jpg_healing_status,615.jpg,train,Healed,1,640,768,7ee1eaaeeae214822b43225b0575b77e68ae2d23f7eddcade75bd3487ad7fe23,00000000bbffffff,datasets/surgwound/processed/images/train/615.png
+467.jpg_healing_status,467.jpg,train,Healed,1,640,853,4de0847dfc1fc2cdee65b480fc06d6f2a77af0bd5e62af8886d0aa5673b08666,eeefff01000080c0,datasets/surgwound/processed/images/train/467.png
+845.jpg_healing_status,845.jpg,train,Not Healed,0,640,853,1dfc61fd66cd9a4e1d06515fb67aba4374a5a2023e29be8f3644f4c16242378b,00000b3ffffff9e1,datasets/surgwound/processed/images/train/845.png
+19.jpg_healing_status,19.jpg,train,Healed,1,640,853,2b05de35c0ffe9b04d5f2fed21ebda66767f9f1caacf4f9516b66b9a09666243,607078797e7c7870,datasets/surgwound/processed/images/train/19.png
+88.jpg_healing_status,88.jpg,train,Not Healed,0,1080,1440,b1d2814c6589d55c5cee3dae2b717ff53c043e0200b05cd24e980080e627a5e4,efefe7e667e20203,datasets/surgwound/processed/images/train/88.png
+565.jpg_healing_status,565.jpg,train,Healed,1,640,853,734ed6ca29cdbc1298a6d1cc3679b4effabbe01ecaaf35a612d59f88a1720849,1c0f07630383e7ff,datasets/surgwound/processed/images/train/565.png
+881.jpg_healing_status,881.jpg,train,Healed,1,1440,1440,b8874b16aa1a08ac42f2050c8309decfab453635e38ffd4a438958ab317bf2eb,7f1f8f8383030303,datasets/surgwound/processed/images/train/881.png
+813.jpg_healing_status,813.jpg,train,Healed,1,1492,1120,e2b443fb1c63ad4c7af176071984d4be92db617cdcc9cbdd99dd88ba91f4f14e,03070f0f0f7f70f0,datasets/surgwound/processed/images/train/813.png
+337.jpg_healing_status,337.jpg,train,Not Healed,0,640,853,bdca3e321a0ad11aa9dd94bd3d04c3da715dd46e5fd1b61cf0ba318c742c80fe,3f3f3e3c38380000,datasets/surgwound/processed/images/train/337.png
+132.jpg_healing_status,132.jpg,train,Not Healed,0,640,359,119d2cefdbefa153f9f3c98da4b3a6727aa0bf6a6f01df2d533743bb6b6761fc,ffffff6720010183,datasets/surgwound/processed/images/train/132.png
+271.jpg_healing_status,271.jpg,train,Not Healed,0,640,853,916e3a9e839e8a583ec111bd918999f0caabbdec1e24b58ce65e31ea6da19750,38f8f9e387071f3f,datasets/surgwound/processed/images/train/271.png
+872.jpg_healing_status,872.jpg,train,Healed,1,1080,809,253e1306607237e90beb7fb8ec51d920b675019d986d9fd9280218015218759d,fe7f41dd83041f13,datasets/surgwound/processed/images/train/872.png
+916.jpg_healing_status,916.jpg,train,Not Healed,0,1080,720,4d2600d9894c7000f9a897ad5b0e735e3a70fdca6fca1235b20160912ae75301,1818383838383838,datasets/surgwound/processed/images/train/916.png
+707.jpg_healing_status,707.jpg,train,Healed,1,640,853,f909797d767c6fce3169ee691c6738e28e71d3c9bc2827660499711fe9c0e39e,10e04000007fffff,datasets/surgwound/processed/images/train/707.png
+449.jpg_healing_status,449.jpg,train,Healed,1,640,1138,89c0cd750c39d8b3c99140ff1580c1692e3448520b5eadc97909191805ea2416,1f9f9f9f0f070301,datasets/surgwound/processed/images/train/449.png
+961.jpg_healing_status,961.jpg,train,Not Healed,0,1281,1900,5588391fe81a7ab857552c480e9f5f9f56c67afaa7418970c0038758fc578c41,e7e7e7e7e7e70000,datasets/surgwound/processed/images/train/961.png
+970.jpg_healing_status,970.jpg,train,Healed,1,1080,1080,852364a555b2d9c138170542d3c80df0492e5d187917f3ced5f8136cb6af3702,ff007efeef660000,datasets/surgwound/processed/images/train/970.png
+897.jpg_healing_status,897.jpg,train,Not Healed,0,1080,1080,b498585163bffdc699444a1f0e235ed6f59c0cd31db86d2907f49e81288d19fd,efc7c3c3c307c3e1,datasets/surgwound/processed/images/train/897.png
+83.jpg_healing_status,83.jpg,train,Healed,1,640,853,0e6cd5099a517c681c1ae39080d314485e9fd06b8c501f54f36becd4fc29190b,8c8cfcfcfcfcdc98,datasets/surgwound/processed/images/train/83.png
+694.jpg_healing_status,694.jpg,train,Healed,1,640,480,e1256236ba060fa7344885050abb2c03bec1fc766ad740f931c9d394396b25a0,0000070f7fff3fff,datasets/surgwound/processed/images/train/694.png
+331.jpg_healing_status,331.jpg,train,Not Healed,0,640,480,140cb83d06f29822e0b704151c7d53229077be1cdee88c65b83e3ab42c7630d9,030707070727ffff,datasets/surgwound/processed/images/train/331.png
+927.jpg_healing_status,927.jpg,train,Healed,1,1080,1350,5d44118019337d1216a0d98d3c2350d49face9652f3b943f109668110ce0b85e,4040c0c0808fff7f,datasets/surgwound/processed/images/train/927.png
+555.jpg_healing_status,555.jpg,train,Healed,1,640,853,6056cbb07e43c775d48cd49fd642fa92257f420dbcefdbd9dac59de369c403b8,c0c1c1a3ffe0e0fb,datasets/surgwound/processed/images/train/555.png
+468.jpg_healing_status,468.jpg,train,Healed,1,640,853,22c85a52752df26aa6d7a60c93e3901f476accfa35afc4d8217c5fedd41f9f58,63c1043cfcb93970,datasets/surgwound/processed/images/train/468.png
+996.jpg_healing_status,996.jpg,train,Not Healed,0,1152,2048,60f20db72047f0fce2cc5edd374bd85f97a903dfe4daf4f19f8f6c7f327e13a8,03a31f0300ece7ff,datasets/surgwound/processed/images/train/996.png
+365.jpg_healing_status,365.jpg,train,Healed,1,1080,1920,98833f8828307eb86802ae0564b56f4be5ce06684c0500021795a93c43174d1e,000000ffffffffc0,datasets/surgwound/processed/images/train/365.png
+939.jpg_healing_status,939.jpg,train,Not Healed,0,1080,1080,75e5299eaf75e24ee27f481afea413c101338b2fd5ea1bb08d0f902d8911b797,033f3f3f3f3f0d00,datasets/surgwound/processed/images/train/939.png
+891.jpg_healing_status,891.jpg,train,Not Healed,0,1953,965,31dc82410433abc779eafb62b672cd0261af82b56e9e08f494098a72b697f209,3f3f00012901033f,datasets/surgwound/processed/images/train/891.png
+33.jpg_healing_status,33.jpg,train,Healed,1,1280,959,99e7a3b45cc6c4afab9c26dadd898e6db9f4fb2c3c78b28803031267470eb19c,3f3f3f3f1f3f1f1f,datasets/surgwound/processed/images/train/33.png
+61.jpg_healing_status,61.jpg,train,Healed,1,640,640,cf7feb119a7450329345d63fa43ddfbf7a7a0363d7cff5234921aea38e5c1852,ffffffff00000008,datasets/surgwound/processed/images/train/61.png
+118.jpg_healing_status,118.jpg,train,Healed,1,1920,1440,9811ba933bdc9bddb2a3dad46856b2f16091d599766fb52223d25cf1732d8338,000283c3e7c7e7f3,datasets/surgwound/processed/images/train/118.png
+101.jpg_healing_status,101.jpg,train,Healed,1,1440,1080,e0d1bda584a403a95c5457f6b345363acfc7407a6ba3f407d1d7874695857fc4,1000e3f3e7ffe301,datasets/surgwound/processed/images/train/101.png
+420.jpg_healing_status,420.jpg,train,Not Healed,0,640,347,be5a6ec0b9db00b8a78487e64a60b76b6a15ee6c54a772dd888fd88a4db40049,dcfcfcfc98f878f8,datasets/surgwound/processed/images/train/420.png
+39.jpg_healing_status,39.jpg,train,Healed,1,640,853,f3bd92e7ce2b868d2a66e210845b766d6b6af3c3afc811517868bb8ef3e363b5,e0f0f0f0f2f67d03,datasets/surgwound/processed/images/train/39.png
+187.jpg_healing_status,187.jpg,train,Healed,1,563,1000,3d1862a1a5f34fe1c842158b254609df855f73e519705dd95ddb548765a3de3d,fbfbfbf080307261,datasets/surgwound/processed/images/train/187.png
+0.jpg_healing_status,0.jpg,train,Not Healed,0,1080,1080,cf653c7783dce22384a0c5d773c296b1b9d0fa0d18085a28aec63143d7b1827c,0100fe3801e3f7f9,datasets/surgwound/processed/images/train/0.png
+370.jpg_healing_status,370.jpg,train,Healed,1,640,485,96acce462b91247f9378afe442a985d3025872ddbfb4aa550f524f35cd974ed2,8000f8fcf8f8f0e0,datasets/surgwound/processed/images/train/370.png
+964.jpg_healing_status,964.jpg,train,Not Healed,0,1080,1080,fc98f4bcd84bf41398d3df38a682d2e50e0affa0288d960956576d6b959d7fb1,f8f8e2c2c2e0f0f8,datasets/surgwound/processed/images/train/964.png
+49.jpg_healing_status,49.jpg,train,Healed,1,640,853,2e0a190267e40188b81964abc2092dc635b9f699fd1101e76130ac05c7c5693b,00f9f7f7fe7e000c,datasets/surgwound/processed/images/train/49.png
+857.jpg_healing_status,857.jpg,train,Healed,1,1080,1080,8266097673680f8e3b0674cebfa1cb363c492d1f8374a71f3d2f3d36a45bf72d,e7df373323000303,datasets/surgwound/processed/images/train/857.png
+26.jpg_healing_status,26.jpg,train,Healed,1,640,854,34968ee957c9bdd7903ef4906d3a5d5c13d0d57f4edf57c5ce72ddb37bd247c6,281c78138fcedc9c,datasets/surgwound/processed/images/train/26.png
+21.jpg_healing_status,21.jpg,train,Healed,1,640,480,48a8cc04598a9048edb0085adab4dc87b146a2a2d73e7c50fb666229bb4af809,02eeffffed017141,datasets/surgwound/processed/images/train/21.png
+463.jpg_healing_status,463.jpg,train,Not Healed,0,640,853,55fcd5c9e0db8183582112d48716782a7321be499e44988a12c83b798b651cc5,030327ffffefc0c0,datasets/surgwound/processed/images/train/463.png
+415.jpg_healing_status,415.jpg,train,Healed,1,640,853,3ac208f82ecc2e3978415d84cdadf244e97899d83e5fdc06c69eb5c8fd9075da,f8f8f0f0f0f0f070,datasets/surgwound/processed/images/train/415.png
+408.jpg_healing_status,408.jpg,train,Not Healed,0,640,360,e1fd83b8a036fa6dada0ddd7508c63717642ce634d74fb2362e8ae9b2c515ade,3f7f070303070747,datasets/surgwound/processed/images/train/408.png
+42.jpg_healing_status,42.jpg,train,Healed,1,640,853,0088cf38c4839869814bf8a5265893966741d8ea0908ede2de588f626abfb012,fffffef770000000,datasets/surgwound/processed/images/train/42.png
+702.jpg_healing_status,702.jpg,train,Healed,1,640,853,62f4e315a9168a3f88e72ba0f8c3182377bbe1f6080864ebff336c9130bf464e,ffe7c383c7ffc000,datasets/surgwound/processed/images/train/702.png
+513.jpg_healing_status,513.jpg,train,Healed,1,640,452,a9038895ef98794ebd67819658bc633b68e2a095c7676f53d34c62193064cc1d,78787c7c787efefe,datasets/surgwound/processed/images/train/513.png
+117.jpg_healing_status,117.jpg,train,Healed,1,640,480,563aff2c534dbd3980d0e6d0776fe57113a78e4774824b750f98222516954c11,1f1f1e3c70e1e1fe,datasets/surgwound/processed/images/train/117.png
+527.jpg_healing_status,527.jpg,train,Healed,1,640,543,28fc768895848db750500e9922469ac800cb23b583367d3cc0a7d423cbb98337,e363630303030303,datasets/surgwound/processed/images/train/527.png
+696.jpg_healing_status,696.jpg,train,Healed,1,640,853,85b226a09551b31ccdac94f2f3681c5b1ab34e5d43024bb231d7037dcdf18cc9,0c05070f0f0f1f1f,datasets/surgwound/processed/images/train/696.png
+153.jpg_healing_status,153.jpg,train,Not Healed,0,640,480,ce49b8ec7612fe966115a8d0588ba8e7afda511ade2c0bfacc514adb0d04f03e,3f2f8f8081e1a3ff,datasets/surgwound/processed/images/train/153.png
+585.jpg_healing_status,585.jpg,train,Healed,1,640,853,5aa4c983a1796853bba682160ae125c3581e09994c5fed5ff93f663c1b4e0324,f8f8787c7c7c3c08,datasets/surgwound/processed/images/train/585.png
+312.jpg_healing_status,312.jpg,train,Not Healed,0,482,259,56dd87d47c4b8103588657d737d3f2629a946631552531006116f33e73c7a5e6,1fdfdfdefe3e0c04,datasets/surgwound/processed/images/train/312.png
+16.jpg_healing_status,16.jpg,train,Healed,1,1440,1080,f0a33375e32ecb1d73483c76a26004b22e82f07c53efe06dec22b9eef7e19188,ffff1f0700800000,datasets/surgwound/processed/images/train/16.png
+71.jpg_healing_status,71.jpg,train,Healed,1,713,1052,e30eceaf1bdc4f26a73551cd0669c5b58634293c7a7615a331a7da1a3549eff8,f3eceee6e0e0e000,datasets/surgwound/processed/images/train/71.png
+743.jpg_healing_status,743.jpg,train,Healed,1,640,480,3f4cbb5429c98c1eb9c503ebe9a698db4f5432adbc2267cb4dba423d3fb906f6,f0f9ffef01401f1f,datasets/surgwound/processed/images/train/743.png
+665.jpg_healing_status,665.jpg,train,Not Healed,0,640,862,8c923dc15dfe444ac8c80cfc9c56c515856d3bed4cef4bfcaa19602262df1abd,8fffffff000000c0,datasets/surgwound/processed/images/train/665.png
+394.jpg_healing_status,394.jpg,train,Healed,1,640,1384,c68e7ac01a811037a181f49f2a54af2c07aad790c651859d20d1ce632e5ad8c6,cfcfc3e1e1e080e3,datasets/surgwound/processed/images/train/394.png
+51.jpg_healing_status,51.jpg,train,Healed,1,640,508,54427e6dc3514830a1cc6f3eef7d3928f0945368c1e6bce6d663d2dd81b0b4d6,f8f9e1c0c0c0f0d0,datasets/surgwound/processed/images/train/51.png
+723.jpg_healing_status,723.jpg,train,Not Healed,0,640,853,68e6b2b5fea70218fe57b06b386457ee37be60ba845765e29e776c0f79261e21,020f7f3f3f3d3d37,datasets/surgwound/processed/images/train/723.png
+174.jpg_healing_status,174.jpg,train,Not Healed,0,640,480,8cfc1b4fd4b75142e16d8a4aa5f162ec485b0b9d417b2bdb64187232639b38d0,27277f7f4001000c,datasets/surgwound/processed/images/train/174.png
+34.jpg_healing_status,34.jpg,train,Healed,1,640,480,e201a7df429bab5271042a47f8ec5308ee2a36687edf8e84b67665efac76a934,060600c0c0181f7f,datasets/surgwound/processed/images/train/34.png
+156.jpg_healing_status,156.jpg,train,Healed,1,640,853,a076b7718b9d67b010d560604df1a207e327db36dd4dc5b6e4a20a4922b0f835,e38180989c6f7fff,datasets/surgwound/processed/images/train/156.png
+876.jpg_healing_status,876.jpg,train,Healed,1,1440,1440,caf71c7be7f0289054bb40ee6c34bd62bca64d26913f75299ca48627c95a4155,868783878180c0fe,datasets/surgwound/processed/images/train/876.png
+667.jpg_healing_status,667.jpg,train,Healed,1,640,853,0e2c259e53aa91bd66d12e118ffa523c35480b158d0a71e1db35187c4662440f,fffffff3fc1e0000,datasets/surgwound/processed/images/train/667.png
+141.jpg_healing_status,141.jpg,train,Not Healed,0,640,1138,a3bda6542d8897eb8df37ad2e882f2bd3cc0b1c93ed86c315ef3a81ebbac95bb,e0e06078f87effff,datasets/surgwound/processed/images/train/141.png
+546.jpg_healing_status,546.jpg,train,Healed,1,1080,1440,c3a4ab77005a4271332ac915afd91f5f09ceabf492ac3b52390fef5284c0817d,0003dfffffffc301,datasets/surgwound/processed/images/train/546.png
+493.jpg_healing_status,493.jpg,train,Not Healed,0,640,853,7ab3b110b09c220a615b1d6449fd5e240e36632e08270e7c48aa7fdf4615d6d8,013f3f73737f7ffb,datasets/surgwound/processed/images/train/493.png
+803.jpg_healing_status,803.jpg,train,Healed,1,640,853,d32121d5ecef77d9e5dd394d2f8fbce332e2dda45b391fdbc50857567935bb3a,fffcfffff3c00000,datasets/surgwound/processed/images/train/803.png
+52.jpg_healing_status,52.jpg,train,Healed,1,640,758,19f7fcff4e5c025da8efb337c45157529e219d0f3b62e9b694a2380888baada9,0183fffffff7f400,datasets/surgwound/processed/images/train/52.png
+956.jpg_healing_status,956.jpg,train,Not Healed,0,1080,1080,c9025376afa5ed949ce2c6a5bb4402a29ff22e2cd28563128d21f3dd985a4725,ff3f1f0fc0f1f0ff,datasets/surgwound/processed/images/train/956.png
+938.jpg_healing_status,938.jpg,train,Not Healed,0,1440,1440,998208929b11b8e98c383f9ed43d3a02c2d6749373174c28d49b2110b40a8985,f8f8f8f0e0e0e080,datasets/surgwound/processed/images/train/938.png
+789.jpg_healing_status,789.jpg,train,Healed,1,1920,1439,0df6a2a5df3f3678c6190178e47b28052837af4d4ec56e1d2444f8bacfdfaecb,070f1f1f1e1e1e1e,datasets/surgwound/processed/images/train/789.png
+906.jpg_healing_status,906.jpg,train,Not Healed,0,1080,1080,d3ba41c9b054e7313e916af7f6750bc239aa76921967eb8535319fb8514b47e5,00a0f8fcfcfcf81c,datasets/surgwound/processed/images/train/906.png
+472.jpg_healing_status,472.jpg,train,Healed,1,640,853,9fec00e12c716e9b9247c2477d2fb7d4b5b991d4f55d6a071a9b52e2ad12aa93,3f1f0f0f0f0e0e0c,datasets/surgwound/processed/images/train/472.png
+712.jpg_healing_status,712.jpg,train,Healed,1,640,533,7ef8ad12728ae435b80b4d989412e692f59c25a3c823c1b6036e888c463bc5b0,3ffffef081830f0e,datasets/surgwound/processed/images/train/712.png
+386.jpg_healing_status,386.jpg,train,Not Healed,0,640,853,55ebba0f92bd5440f5242cb34cf45543ac896deb1fdf35d92fa0fa073a60c999,fffffee6060e0e0f,datasets/surgwound/processed/images/train/386.png
+994.jpg_healing_status,994.jpg,train,Not Healed,0,1080,1080,b87e0776180709516416ef804980ae2b46137c89190d2922f4c5e030462a3f0b,071f3f7f3f3f0e00,datasets/surgwound/processed/images/train/994.png
+593.jpg_healing_status,593.jpg,train,Healed,1,640,854,36536a2587b783b53bf01eeb24c131ac6b6e749096ecec1e9f32d20ee94131d6,98f8f8f8f8bcfc78,datasets/surgwound/processed/images/train/593.png
+760.jpg_healing_status,760.jpg,train,Healed,1,640,679,b6f96436f738d4b751b083a5f9fa6d67eb70bc60d4e24a9b87df3dd35c0b36fa,41637f7efc7c7838,datasets/surgwound/processed/images/train/760.png
+762.jpg_healing_status,762.jpg,train,Not Healed,0,640,480,9891e1eb271c2e224b65e178cb562facc07569db4bf8c95c3788c1b675a6bb58,fefefbf0e0e0c000,datasets/surgwound/processed/images/train/762.png
+135.jpg_healing_status,135.jpg,train,Healed,1,1440,1920,60e01032b5be4550f6709d826769ca2a070bb2e3283d56d865a5f66ba55c26b6,fffcc4c4e4e4c606,datasets/surgwound/processed/images/train/135.png
+941.jpg_healing_status,941.jpg,train,Not Healed,0,1728,1296,09041631c6d3321ea334c8424567bf4b143bd34965a2ec880c8119a19a79d49f,3f3f3f3f1c3d0100,datasets/surgwound/processed/images/train/941.png
+835.jpg_healing_status,835.jpg,train,Healed,1,1080,1080,0a9f44bdac349824bffc2084dbabb9ca7d68dc72931b71ff8757d76f68732e30,cee82d27278383b3,datasets/surgwound/processed/images/train/835.png
+363.jpg_healing_status,363.jpg,train,Not Healed,0,640,640,00cbc3edd7469efc85e171177f3443135f58334b3075207d2deafe66c7c91108,e7e3e3e3e3e3e0c0,datasets/surgwound/processed/images/train/363.png
+375.jpg_healing_status,375.jpg,train,Not Healed,0,640,853,124d49cfa6f914e6f1be8a18279ccc2719b5186b8101f37e1ac85ef95ce1599e,ffcf830143071f1f,datasets/surgwound/processed/images/train/375.png
+526.jpg_healing_status,526.jpg,train,Not Healed,0,640,561,411adee2c779de405aef79e2ce897ec4888f0cfa55e91009cd4aa91fed83ff17,e0c0c0c3e7fffbf9,datasets/surgwound/processed/images/train/526.png
+661.jpg_healing_status,661.jpg,train,Not Healed,0,640,853,7c0e6865a086d569e4a695b54f323dae21ff837b5480d64da3416ac46a6826e7,1f3f3f3f3f3f0701,datasets/surgwound/processed/images/train/661.png
+105.jpg_healing_status,105.jpg,train,Healed,1,640,853,d025a8001c5bc7e21998dbd3ca6a58bdf1f4a57c87a6469d95704d84c07cf3c8,f8f8f8f0e0e0273f,datasets/surgwound/processed/images/train/105.png
+412.jpg_healing_status,412.jpg,train,Healed,1,640,1422,719f64acfbb3e865923db83d10c0a0ee58a7b98131a66b1cda8cb1ab1bb1972f,80ffc080800f1f3f,datasets/surgwound/processed/images/train/412.png
+37.jpg_healing_status,37.jpg,train,Healed,1,1080,1440,1cb29a9f9e7e90482c72051f5b7887e07ec5933d8f2cad5c89e8b6bfe2f3b776,2dfdfcf8f8e8e080,datasets/surgwound/processed/images/train/37.png
+583.jpg_healing_status,583.jpg,train,Healed,1,640,853,859c2b277f0a00d114980f87ad891b1890e50362f4919eea5c8bd5234abb6b4c,80010307171fbfff,datasets/surgwound/processed/images/train/583.png
+946.jpg_healing_status,946.jpg,train,Not Healed,0,1080,1080,ba3038ebad00f7bd86aa32bcd9cea8f053f3b7fa7f85803c3660a1cf2dcb4964,80fcfcfc7c7c7919,datasets/surgwound/processed/images/train/946.png
+840.jpg_healing_status,840.jpg,train,Healed,1,640,853,809a7e0faccbb36c55a3faeb0c401b4a1231e3b596dcb4e38c6765238bfd127d,0e0e0e9f9f1f1f0f,datasets/surgwound/processed/images/train/840.png
+893.jpg_healing_status,893.jpg,train,Healed,1,1080,1080,084b0e9764ed8e9eb4e41f2ea11187b6e7a3c6ed9cad488c3aeee249a49aae4f,fbf9f0f1e3060400,datasets/surgwound/processed/images/train/893.png
+771.jpg_healing_status,771.jpg,train,Not Healed,0,640,853,94410d45039dfad46f21e42fcaae37b13bae9e587fa996059882bc01420e9174,7f3f3f1f0f0f0f02,datasets/surgwound/processed/images/train/771.png
+107.jpg_healing_status,107.jpg,train,Healed,1,640,853,f58aa4ce226620484b4868adfc9f858657151c52412410997f764e6866043a47,0818183838787870,datasets/surgwound/processed/images/train/107.png
+2.jpg_healing_status,2.jpg,train,Not Healed,0,1080,1080,0bd8da646e93903aa96295c0c146d2ba1aec9ba34592167f9df2233451bbf75c,3c3e3e3e3e3e3c3c,datasets/surgwound/processed/images/train/2.png
+443.jpg_healing_status,443.jpg,train,Not Healed,0,640,480,508d2b8355684ef367efe1d8cdc7c52964d656c4ca2cf6c5f0e075863660cdc2,3f1f0f83c0c0e060,datasets/surgwound/processed/images/train/443.png
+479.jpg_healing_status,479.jpg,train,Not Healed,0,640,853,ca1262abb825119eb13ac7856e8c61c2a75587dde08eb1fd36fae0a8e7b19bec,ffffff6300000000,datasets/surgwound/processed/images/train/479.png
+1.jpg_healing_status,1.jpg,val,Healed,1,1080,1080,cec27ff676e02e4b1bc435eee43c7ebd079433fa129c930ac41a9861d03efaff,f8f8f8f8f000013f,datasets/surgwound/processed/images/val/1.png
+1005.jpg_healing_status,1005.jpg,val,Healed,1,648,861,e7bffa364d221f75e16b85f1e1d6213562db8f424defd683986fb106f5ea8345,0618ffffffff0000,datasets/surgwound/processed/images/val/1005.png
+112.jpg_healing_status,112.jpg,val,Healed,1,640,1138,26d55881c9e324973b9e49367c1e29c257fcdd8f930d323e1d77898b9c9f7d62,f0fceee3c1c0e0f3,datasets/surgwound/processed/images/val/112.png
+12.jpg_healing_status,12.jpg,val,Not Healed,0,640,480,d0633da4a60d8971e0b2867e91b22a2a8f63e1a86c59bd833b05b45dac3eaacd,0e1e0edcfcfcf101,datasets/surgwound/processed/images/val/12.png
+140.jpg_healing_status,140.jpg,val,Not Healed,0,640,480,229b97062ab6366f0dde73783c3cabfef783fc6d571957ab94249f23178be012,783c3e1f1f1f3810,datasets/surgwound/processed/images/val/140.png
+149.jpg_healing_status,149.jpg,val,Not Healed,0,432,576,f8035675cdf617771598f4d5dc78f32b52740b3a106ab8bfd3a825a63f57acf7,ffffff000000000f,datasets/surgwound/processed/images/val/149.png
+157.jpg_healing_status,157.jpg,val,Not Healed,0,460,676,20245249ac8d24e321dcd5ae5f2c4c7440767af0af87c8252cabd917294182a9,fcfc3c3e383d3838,datasets/surgwound/processed/images/val/157.png
+163.jpg_healing_status,163.jpg,val,Healed,1,640,480,30cba29aac4e77518706c8b7cf74dd21c2edfbb4231da8eec644e41cad7fc7a0,3e3e3e1c0043e393,datasets/surgwound/processed/images/val/163.png
+183.jpg_healing_status,183.jpg,val,Not Healed,0,640,620,4ca2382a4ae662b54b040e0672eff66d1487bd7d06ad6d5b70ed5a5d842bda48,18081c1c1c1c1c1c,datasets/surgwound/processed/images/val/183.png
+190.jpg_healing_status,190.jpg,val,Not Healed,0,612,762,a426fd803debe62e5f4310c466e62a6be7ea1f17e1d913633cc38e83b052484e,0001fffff3e0f0f0,datasets/surgwound/processed/images/val/190.png
+20.jpg_healing_status,20.jpg,val,Healed,1,640,853,c4485ddc61ed6a95d547e3b6b6d6a68c2e67f4ba22a7e5eb54e47b9421922687,80e0e0e1fdffffff,datasets/surgwound/processed/images/val/20.png
+206.jpg_healing_status,206.jpg,val,Healed,1,640,853,352fc85148cc7e19cc0b5989a1e09e82ecc43a6edab766b57516cd0aaf6da8b4,0683c7078f073321,datasets/surgwound/processed/images/val/206.png
+207.jpg_healing_status,207.jpg,val,Healed,1,640,766,0938c6cd56b49413509c8237261918b454191812e5dfd387523263560f78f778,c3c1e0c0e09e1f0f,datasets/surgwound/processed/images/val/207.png
+216.jpg_healing_status,216.jpg,val,Not Healed,0,640,853,b57ba823fd49a9e88bf8590f624836fc36f80334a4c13c85fbcff3ac0f6217d9,7f7f3f3f0c010100,datasets/surgwound/processed/images/val/216.png
+284.jpg_healing_status,284.jpg,val,Healed,1,640,853,f302f8ec055d2c8adf13d5a7eb8ce0b7457ca4ddf99270e83b2e34cf5fd6a521,ffffffff06a0f0f0,datasets/surgwound/processed/images/val/284.png
+287.jpg_healing_status,287.jpg,val,Healed,1,640,853,0c868f6ddb1ce22d06a9c07eae9790ab1bd042015e02018ddc311a2e397a8bf7,c0f0fcfcfefefc3c,datasets/surgwound/processed/images/val/287.png
+302.jpg_healing_status,302.jpg,val,Healed,1,640,840,092f8a3a0f182b8b804300330e7eb5550053f0058aebbccb9c14e44211be2be5,1e0f3f0703030706,datasets/surgwound/processed/images/val/302.png
+314.jpg_healing_status,314.jpg,val,Not Healed,0,640,1422,4c0005981218ebf3beb3b1d7b66c66b9aea14d8532e41246457c93f6ddc58e5f,ffff7f470f0f0000,datasets/surgwound/processed/images/val/314.png
+320.jpg_healing_status,320.jpg,val,Not Healed,0,640,420,b9487ceb38d84802af606e441efa86843096e2e448cc46281d9da92698550244,7f3f070707070303,datasets/surgwound/processed/images/val/320.png
+342.jpg_healing_status,342.jpg,val,Healed,1,640,640,31b11c3277d577fa616dad59cc0922750fcbc5ff887d7378250e8eeacb84f134,dffcc0809090c2d3,datasets/surgwound/processed/images/val/342.png
+378.jpg_healing_status,378.jpg,val,Not Healed,0,640,480,2fa06b9c129280aa35495045e22fbab98844c7c00f69ea8e28d1cfcf7ea4c20e,3f3f0f0e0e3e7e3e,datasets/surgwound/processed/images/val/378.png
+379.jpg_healing_status,379.jpg,val,Healed,1,640,853,e4bad6a14fe68c4b026793a91665f02f5ab3921b9f6d2cb08ecf50f5ca57a6a6,1f1f0f0707070f1f,datasets/surgwound/processed/images/val/379.png
+387.jpg_healing_status,387.jpg,val,Not Healed,0,640,945,87c05dacb89928a379c425aeb9f0b66e45409b3864e47fd2a27ab3cbe385da06,00000003070fdfff,datasets/surgwound/processed/images/val/387.png
+402.jpg_healing_status,402.jpg,val,Healed,1,1080,1440,edd5ae4917386ad06cdbace998389e7cfb0022f55c16a5cc3cd1eabb103d3383,feff0f0f0f07f1f0,datasets/surgwound/processed/images/val/402.png
+404.jpg_healing_status,404.jpg,val,Healed,1,459,1920,b1cc5660655e1a660b14cca5910c5ed2f262e29c5cca478e8440bd5c3555e274,ffff7331f0000000,datasets/surgwound/processed/images/val/404.png
+422.jpg_healing_status,422.jpg,val,Not Healed,0,640,288,450e04b2afd38816d41f11405fd3dd4a9202d8ea1154e6ab110b34a593cf0df3,fffffff940000000,datasets/surgwound/processed/images/val/422.png
+425.jpg_healing_status,425.jpg,val,Healed,1,640,853,9b9aa20d435afc903c687dd3930c14ecaac3cb06e3b619dc62dbd197673acb3b,3c3e3e3e7e7c3c3c,datasets/surgwound/processed/images/val/425.png
+430.jpg_healing_status,430.jpg,val,Healed,1,591,1329,943bf31cbeba51e33adac073f113e2b86250d64507541fffafee4137ea52847e,000103f7f7270f0f,datasets/surgwound/processed/images/val/430.png
+446.jpg_healing_status,446.jpg,val,Healed,1,640,853,f4f84642326516b5cf6f498ea20cb656be3270b4dc73aab82906cd457e773ae6,fcf103fffec00000,datasets/surgwound/processed/images/val/446.png
+47.jpg_healing_status,47.jpg,val,Not Healed,0,640,576,7cd468428929845167c3f78de09a2a0c96365348a2702a31f61c7459c1e39235,f020787c667cfcf8,datasets/surgwound/processed/images/val/47.png
+480.jpg_healing_status,480.jpg,val,Healed,1,640,853,05199cbad51199a85840c98a7ccbe8f872f38e09901d734021df4fd7f9bb1d51,f0f0ff3f0f030300,datasets/surgwound/processed/images/val/480.png
+50.jpg_healing_status,50.jpg,val,Not Healed,0,640,455,5590c48b84946b65e78549d5da04c38acfefd097e3a4b62c15ff74d043db8444,f8f1f1e1c30f0f0f,datasets/surgwound/processed/images/val/50.png
+503.jpg_healing_status,503.jpg,val,Healed,1,640,198,c504010f939922d274b0f27da0805a0f65c864dfc496a826ef38cb420bd8e1da,f9f0f0e4c4c4ecec,datasets/surgwound/processed/images/val/503.png
+516.jpg_healing_status,516.jpg,val,Healed,1,640,480,264901c3b4b0f880d4399634d9b38c1540e4987c9fed7b46cb1c2fd2d0253dbb,383c1cd898b8bc3c,datasets/surgwound/processed/images/val/516.png
+517.jpg_healing_status,517.jpg,val,Healed,1,640,1412,3a32826d48ae96fc4d7f16fb0a6ec2d7454742e5271fe75cfbc7c0ac553d3b96,07ff9f1fc0f60100,datasets/surgwound/processed/images/val/517.png
+532.jpg_healing_status,532.jpg,val,Not Healed,0,640,453,743af64031062c7a5ed0fd20bbbbb516fe870d93176b5a9505d077c740d2e5b8,103a2707637f3f7f,datasets/surgwound/processed/images/val/532.png
+550.jpg_healing_status,550.jpg,val,Not Healed,0,640,853,55baace45d9e469af2b765bb7f5e8bec34754477a92a03934e52347f10bd6c25,38f8ffe743470707,datasets/surgwound/processed/images/val/550.png
+568.jpg_healing_status,568.jpg,val,Healed,1,640,1283,d9cffe71dc207c8c6a31690552f1b362e704ec24efcb374bef763990196b7941,ffffff1f01000000,datasets/surgwound/processed/images/val/568.png
+597.jpg_healing_status,597.jpg,val,Healed,1,640,925,88902b5370f0bbbfb6823eec4943e20fb300b9affac82c16f49349a0c42cffb6,c0e0f0f0fbf3f1f0,datasets/surgwound/processed/images/val/597.png
+627.jpg_healing_status,627.jpg,val,Not Healed,0,640,853,63a44d3a91aabba44c823cd44d24870a3780173eada59f69afb40e4c5b2f05a7,ff0f0f0f07020eef,datasets/surgwound/processed/images/val/627.png
+64.jpg_healing_status,64.jpg,val,Healed,1,640,445,883dd7ae9a40c51c5c2d10670b8adb848d9010877a9e8736026e592dd39575b8,ffff7f7f3e1e0000,datasets/surgwound/processed/images/val/64.png
+653.jpg_healing_status,653.jpg,val,Healed,1,640,414,4cc6df1c1ee7910d076ac28b9129c7862d1a88a5032db2caf58116b600b83195,3f7fc3c1c1838101,datasets/surgwound/processed/images/val/653.png
+666.jpg_healing_status,666.jpg,val,Healed,1,640,855,3ed068efe17327e8bd9ca62e2713227cd76869fb7975d599c3df1322be0b0c77,3f7f3f3f0f1f1e1c,datasets/surgwound/processed/images/val/666.png
+671.jpg_healing_status,671.jpg,val,Not Healed,0,640,423,b945ee214bb93e2918659e2de3039f2fe10aa69e71b3da52176acda5d3520f42,78f8f8c898f8f8f8,datasets/surgwound/processed/images/val/671.png
+698.jpg_healing_status,698.jpg,val,Healed,1,640,1137,d6410f09fa135cfd60ee6e9eccc9b09d2605edcc0dfddd770e5567e31019b978,8080c0ecfefeffff,datasets/surgwound/processed/images/val/698.png
+70.jpg_healing_status,70.jpg,val,Healed,1,640,853,de15da38285a5cd2670ebe7f5d3a95d5b43b13f1e27578ea9bf07c4a33e60468,ff9f03c1c1c1e1c1,datasets/surgwound/processed/images/val/70.png
+715.jpg_healing_status,715.jpg,val,Not Healed,0,1441,1920,27e1b096765237fc606f02df56f7089e3875ffdfd2d057f5fa82e9da84632d2b,ff7ff3c0c0e03000,datasets/surgwound/processed/images/val/715.png
+725.jpg_healing_status,725.jpg,val,Healed,1,640,853,f6c0932114ec93edd22af5db7d73d892f5aac7a5b26e2747b9d84ddf71fcb5c7,000000c3ffffffff,datasets/surgwound/processed/images/val/725.png
+731.jpg_healing_status,731.jpg,val,Healed,1,640,512,4a892d1a05eb6fc21b38d44bee054cf5bc5720ecb5ece22140429afd3720e1d0,4f0f0f0f07070703,datasets/surgwound/processed/images/val/731.png
+736.jpg_healing_status,736.jpg,val,Not Healed,0,640,855,1a6ed7b17bc231a213a441cc54053189724fbb5e4a2dba242cce70f79e7aefc5,0000ffffffff0f0f,datasets/surgwound/processed/images/val/736.png
+750.jpg_healing_status,750.jpg,val,Healed,1,640,480,4400096f569cc9df7f4e978f8640e5e59cb9ada1453a755b264cbd4acd75cd07,fcfefee0e00000fc,datasets/surgwound/processed/images/val/750.png
+753.jpg_healing_status,753.jpg,val,Healed,1,640,1138,3742e5ec694dc7ef6df390ff4f4a8118353662f770d191e6faeacc5501302733,cfcfc70300000000,datasets/surgwound/processed/images/val/753.png
+755.jpg_healing_status,755.jpg,val,Not Healed,0,640,653,ba7521ad6e8be39c06d4d346e4bc3e8116f5de766350e3864c304ff47b660231,1f071f3f3d3f0f80,datasets/surgwound/processed/images/val/755.png
+761.jpg_healing_status,761.jpg,val,Not Healed,0,640,853,2159d479674c22ba5424202df975c44c35dca304dadf8f9752d8f780142ad731,f9f8f0f0e0f0f0b8,datasets/surgwound/processed/images/val/761.png
+797.jpg_healing_status,797.jpg,val,Healed,1,640,853,222f025caedc4da912a15152ba549fbcfc04a01ce95be87f5f60b529087de1cd,3c3c1e1f0f1f0f0f,datasets/surgwound/processed/images/val/797.png
+798.jpg_healing_status,798.jpg,val,Healed,1,640,853,2df8ac2e07a988eb03b39cd3e15e1a5a98f75726e3c64de130198c652996f5be,f0f0f0f0f0f0f0f0,datasets/surgwound/processed/images/val/798.png
+804.jpg_healing_status,804.jpg,val,Not Healed,0,640,543,6711a824df77c3816d5d6a7363a7cdddd6459e9db16acc36f8c6d714f28237be,783f3f1f050c1f1f,datasets/surgwound/processed/images/val/804.png
+810.jpg_healing_status,810.jpg,val,Not Healed,0,640,853,7538066ff3180d2781cacdbfa45e757a7adfce2d4d94376b40a1ccc1e9f7651c,1f1b9c1c0d1933ff,datasets/surgwound/processed/images/val/810.png
+82.jpg_healing_status,82.jpg,val,Healed,1,640,480,5d126b3ad1c71525e502434941fe483dacd44fe23b1c82ed282eaaaae654a2d2,383c7ecf3f3f1f1f,datasets/surgwound/processed/images/val/82.png
+837.jpg_healing_status,837.jpg,val,Healed,1,640,853,ad5d6887567a6343885e284b8385944c4148d7e0f47f78cc960a6ea065c3f40f,7c7c7cfcfcfc787c,datasets/surgwound/processed/images/val/837.png
+84.jpg_healing_status,84.jpg,val,Healed,1,1080,1167,b9b0cf37b08c5cb1f079515ecb446c65295058e62120b76ce124eb06ffc934d4,1f7fffffc784b898,datasets/surgwound/processed/images/val/84.png
+890.jpg_healing_status,890.jpg,val,Healed,1,1080,1080,3551889ad008522380a3faab59d299c5df90e657ecba3c6b7c08c60f3ed49cac,00003b7767c6c87c,datasets/surgwound/processed/images/val/890.png
+94.jpg_healing_status,94.jpg,val,Healed,1,640,1385,654d90b71453c1a41aa982e941db3e3fa6ece1131ec70aceb5663cabbd8dcbd8,0000fcfeffff0000,datasets/surgwound/processed/images/val/94.png
+945.jpg_healing_status,945.jpg,val,Healed,1,1728,1296,aaed7bc2eb9fff0a18294b430b387d0130f01c8dd49ce095d5fbbab5136a8f7d,7eff7f7e7e181800,datasets/surgwound/processed/images/val/945.png
+95.jpg_healing_status,95.jpg,val,Not Healed,0,640,853,2ddd48743101f8254ced6c0b29d2d1d6ffc7d66f7b55531b84e0ffb66033368a,67c3e0f0f83878f8,datasets/surgwound/processed/images/val/95.png
+971.jpg_healing_status,971.jpg,val,Not Healed,0,2048,1152,b76e191e699c980512c8c6c5e52ce4246951b51d3a8a9a3aacb85c91db56a759,1f0f47c7cece0800,datasets/surgwound/processed/images/val/971.png
+976.jpg_healing_status,976.jpg,val,Healed,1,1080,1080,887a768f3e99026f6316c6943b94d796c9c73d426ef822dc302d560b10a06710,ffffffc0000c10df,datasets/surgwound/processed/images/val/976.png
+979.jpg_healing_status,979.jpg,val,Healed,1,1152,2048,cba9774071ffdcbc848737d3e4cc0e11df506e20555d080aa573342ceda9c6a7,f3ff7d5371190c0c,datasets/surgwound/processed/images/val/979.png
+988.jpg_healing_status,988.jpg,val,Not Healed,0,960,960,67302b8aa8765a617bb45d866a51fb5c2f1f46798ea39965be708e26a9c87f3a,1c1d05070707c7e7,datasets/surgwound/processed/images/val/988.png
+424.jpg_healing_status,424.jpg,test,Not Healed,0,640,647,83b2e671748f52206fabefc85c6de65189de1dbff1c5c5ca1ac4b694fc94fae0,fffffff7e0c0c000,datasets/surgwound/processed/images/test/424.png
+679.jpg_healing_status,679.jpg,test,Healed,1,640,853,cfaaa386c9244f499caa0d339f0b111bfc29a766eca9a362301b7b7ab257ad61,ff3f1f0107070f0f,datasets/surgwound/processed/images/test/679.png
+663.jpg_healing_status,663.jpg,test,Healed,1,640,853,e817fa653e12699d383743ad78024569b73129a353ce8569e27ee9f0bf7d031e,c3c3c3c3c3c14141,datasets/surgwound/processed/images/test/663.png
+714.jpg_healing_status,714.jpg,test,Healed,1,640,1143,4fdeb0e2a33bc4606203ab8bc127370e244f05ab16330600c4a1d5eae46b7f99,ff7e7e7e7c7c3800,datasets/surgwound/processed/images/test/714.png
+880.jpg_healing_status,880.jpg,test,Not Healed,0,1440,1439,2a56a53180c8ad043df31cd9c8306d9b5c97b8e98f64237900c06326593f7cfa,ff3f3f7fc3030000,datasets/surgwound/processed/images/test/880.png
+457.jpg_healing_status,457.jpg,test,Healed,1,640,640,5d8d5e1a3d2787c480305abaf49e8df05c5a66c34be6d111fd30cd1de1c1b6d0,8fffffe70080d8f8,datasets/surgwound/processed/images/test/457.png
+194.jpg_healing_status,194.jpg,test,Not Healed,0,640,1422,16317b24e36f55d1e1d80f3697352558f74d8bae6a9adc530d729c32522fd7fb,0fffffff7f030000,datasets/surgwound/processed/images/test/194.png
+501.jpg_healing_status,501.jpg,test,Healed,1,640,853,34e2b0f810d3b108b0e58a52f3c5bd39713918922ccfc54bca2254434180294a,0000707c7f7f7f00,datasets/surgwound/processed/images/test/501.png
+93.jpg_healing_status,93.jpg,test,Healed,1,640,480,6c9507447cd6a7ec8d2ee100b24d3756176a0a5a64969acc69e5062e5429df50,fffcf83c3c387060,datasets/surgwound/processed/images/test/93.png
+110.jpg_healing_status,110.jpg,test,Healed,1,640,400,c5fcb901f1683c8fc3511d50cfb2d11ea7148edf9d36bc71dafc7762de8501d1,27273f0703030303,datasets/surgwound/processed/images/test/110.png
+470.jpg_healing_status,470.jpg,test,Healed,1,640,853,266d08d852215f65ee47cfd365302151a714dd1ae17b6e41c1dfd7d4d6a1bd0e,0000fcf8fcdcb8e0,datasets/surgwound/processed/images/test/470.png
+41.jpg_healing_status,41.jpg,test,Healed,1,640,244,1de78dff80a5883183b3a9a90a22ba577999cc57e10569aad7ed88b1f631b63b,c3c3c3c3c3c3c3c3,datasets/surgwound/processed/images/test/41.png
+807.jpg_healing_status,807.jpg,test,Healed,1,640,853,ae9dfccfa2bc65021f3862a5f6a9c51bee392ca0fe2b148447e6b60d3b3b22ec,ffc7c3830371f180,datasets/surgwound/processed/images/test/807.png
+3.jpg_healing_status,3.jpg,test,Not Healed,0,1080,1080,bcab67fa1af9d19034c90ac6382056c98d8b4dd487a4f12b4d67f1e146692a94,3f17173323230707,datasets/surgwound/processed/images/test/3.png
+385.jpg_healing_status,385.jpg,test,Healed,1,640,360,20a1582185319d02795c51b7b6f4fbaaac57efa8a4773e59224220a543cc1c31,ffbfef0707070000,datasets/surgwound/processed/images/test/385.png
+267.jpg_healing_status,267.jpg,test,Not Healed,0,640,1138,40fc9a14168ba1b79dfd4bb7375ff98ccb3f56e49fa68c2ec416de59b811be3e,07defcfc7c3e1e00,datasets/surgwound/processed/images/test/267.png
+590.jpg_healing_status,590.jpg,test,Not Healed,0,640,373,a6e44b3b5827552d870b9a3e04a50b992706c645b42fd5115d644e62af9de81a,43c7ffffff7f0600,datasets/surgwound/processed/images/test/590.png
+125.jpg_healing_status,125.jpg,test,Healed,1,640,853,dc5b44deff845f29cc0579c4c508e6566025d65fc85fd5c8abe5e61169ea81d6,fcf8fcde1f3f0f07,datasets/surgwound/processed/images/test/125.png
+46.jpg_healing_status,46.jpg,test,Healed,1,640,853,4af0a7dd66c9d02ae0bf976025ac283bef33fed02a295deb150c01afa17b2e4b,7f3f1f3f7cf0c000,datasets/surgwound/processed/images/test/46.png
+237.jpg_healing_status,237.jpg,test,Not Healed,0,640,853,4d6f864620e4893f9b06dc6b7df51a5281b6980e98d698a4ab6626de4363a90d,0381818383e392ff,datasets/surgwound/processed/images/test/237.png
+899.jpg_healing_status,899.jpg,test,Not Healed,0,480,480,75ca13a026b7a19dd02e4b2b5ef47e034b74844d9c8bcc432e55adbb715de445,070e0e0c18fcfcfc,datasets/surgwound/processed/images/test/899.png
+709.jpg_healing_status,709.jpg,test,Not Healed,0,640,853,ead732e7fa9d741e403cdb132a14645964b518127d2430270e159ced289a67dc,f1f1f1e1070f0747,datasets/surgwound/processed/images/test/709.png
+193.jpg_healing_status,193.jpg,test,Healed,1,640,707,b560d83edcf4695f4fc3ebdaa6454644e26ede09210dced87b683cdfff19ea4d,e8083c7effe70707,datasets/surgwound/processed/images/test/193.png
+984.jpg_healing_status,984.jpg,test,Healed,1,1080,1080,821f641a667f93a76585569857706a7ec1df1d03fcb82970b7b8959cf8a5696a,fefffcfc01011f3f,datasets/surgwound/processed/images/test/984.png
+311.jpg_healing_status,311.jpg,test,Healed,1,640,662,fcdc69f778d85727ba7fc63a065fba83d6c80cdedbc6b69e43e26dc3e141964d,4021073ffcf0e39f,datasets/surgwound/processed/images/test/311.png
+44.jpg_healing_status,44.jpg,test,Healed,1,640,853,c2df9f9dbc48a8748c7d41e61f70cca6da6492d378bac8f7fe9eaf5c247b84b2,070f1f3f3f3f0302,datasets/surgwound/processed/images/test/44.png
+111.jpg_healing_status,111.jpg,test,Not Healed,0,640,853,15121ababd441901131d68de184466cded4246130332c34b9535ab8a1180223d,ffe7e37f1c00c2e0,datasets/surgwound/processed/images/test/111.png
+478.jpg_healing_status,478.jpg,test,Not Healed,0,640,853,b5e57c9e702bf594983198828c4fdb121787fb8f337f2d4ece43d562e5ed91dd,0007fffffff70000,datasets/surgwound/processed/images/test/478.png
+459.jpg_healing_status,459.jpg,test,Not Healed,0,640,220,733e145cdcfddbcd89d8e1facb2cc5d07915b415d382a0640d99ab3095b44390,ffe7c3060080c347,datasets/surgwound/processed/images/test/459.png
+626.jpg_healing_status,626.jpg,test,Healed,1,640,853,cfeeec15adf1afd3cb44882fdb5cca4c683f9f6fabc728fe47d63a42422fb302,7efee2273f070000,datasets/surgwound/processed/images/test/626.png
+25.jpg_healing_status,25.jpg,test,Not Healed,0,640,854,b62df25461656815391c04f108df877ba0dd1dacc1db1f5c26c4bee352d0d03f,e0f9ffe7e67c0000,datasets/surgwound/processed/images/test/25.png
+253.jpg_healing_status,253.jpg,test,Not Healed,0,640,339,fe3c4835545e9758b9ad1a586406eb8be881d2415c6e2154ec4bbcee45a5b6a3,c70707038387e7ff,datasets/surgwound/processed/images/test/253.png
+146.jpg_healing_status,146.jpg,test,Not Healed,0,640,520,d30915432b9bbc22f1b646e27c823a96f526f86ccbc7b7cd0c4977eccebd3824,ffffcfc3c3c18000,datasets/surgwound/processed/images/test/146.png
+139.jpg_healing_status,139.jpg,test,Healed,1,563,1000,257b37a10fc793a32b26e5fde99d95fd60f49c7243e90a73bc8148bccb2432a8,ffffffff3e000000,datasets/surgwound/processed/images/test/139.png
+79.jpg_healing_status,79.jpg,test,Healed,1,1080,1440,46948e10e422ec366a4bd98507804d23de4661a11ffb245d451363705da3f78b,8787e630909cce46,datasets/surgwound/processed/images/test/79.png
+521.jpg_healing_status,521.jpg,test,Healed,1,640,640,3b42aa38bebebe2249b2a4dcfb096a0f607cbd30bbd01aaae85da92f8be690f3,f0fceec607070707,datasets/surgwound/processed/images/test/521.png
+419.jpg_healing_status,419.jpg,test,Not Healed,0,640,853,55a040f37b5b880d2187933ca85703e6250ea8e35461a0b4ef6b9d374be4b442,ff7ffefc80800000,datasets/surgwound/processed/images/test/419.png
+842.jpg_healing_status,842.jpg,test,Healed,1,1919,1080,4039f65033a8da311442452afcef39585cd19a60a146a14abe0ac40f682cbddd,fefcf8e0e0c08000,datasets/surgwound/processed/images/test/842.png
+787.jpg_healing_status,787.jpg,test,Not Healed,0,640,1044,e62edee7b4bfa5a44433520ff0d89f126cec8e9356d2b4aa33ea4bb4a6554163,fcfe3c3800fcfc50,datasets/surgwound/processed/images/test/787.png
+578.jpg_healing_status,578.jpg,test,Healed,1,822,1698,9baa0d2d778d5645947e11b31526844041065631ff6fc35514ab482be43610ff,0000c7fcfcfffffc,datasets/surgwound/processed/images/test/578.png
+937.jpg_healing_status,937.jpg,test,Not Healed,0,1080,1080,a859856463c86db930f581163b76c5e68a75ad88e8984be6e689efeb43287bb2,ffff0000000f3fff,datasets/surgwound/processed/images/test/937.png
+700.jpg_healing_status,700.jpg,test,Not Healed,0,640,480,ac18f1497933b11a81f87191555a06cafca924497d638ae735784c29b0d86057,00000083c3c7efff,datasets/surgwound/processed/images/test/700.png
+143.jpg_healing_status,143.jpg,test,Healed,1,732,976,dd520d9c823ff2e1b5e121b4a6a94769b480b866e92668190f8ab8ab1d6c68d4,ffdff3f0e0e0e0f0,datasets/surgwound/processed/images/test/143.png
+944.jpg_healing_status,944.jpg,test,Healed,1,1080,1080,18c54b7393b8ccc9e3980f2d6473e5aea3add2ce51f832e0c5efd7bf9efada84,3f3f0f070000009f,datasets/surgwound/processed/images/test/944.png
+66.jpg_healing_status,66.jpg,test,Not Healed,0,640,640,70aa94305297df08b063a662fa8c342a9cbd40966fa273265d4c0b350303d97b,ffffff1e0c0840c0,datasets/surgwound/processed/images/test/66.png
+68.jpg_healing_status,68.jpg,test,Healed,1,640,853,2a28928e6c0bf3024afa516ffb28d5ed517b2d7f0155b8f10b650670dc64571e,f0f1f0f0f0f8f8f8,datasets/surgwound/processed/images/test/68.png
+299.jpg_healing_status,299.jpg,test,Healed,1,640,853,b61c66674b59ae1574d8b797b1b053e9c7b7f6cfdc1ef2ba279fdafd60adce33,ffffffe3c0c00000,datasets/surgwound/processed/images/test/299.png
+63.jpg_healing_status,63.jpg,test,Healed,1,640,480,36e30086464f22cf29e9603ffb0131cacc213a16a36fa9479486871e7c93c38c,00e0fffffe340000,datasets/surgwound/processed/images/test/63.png
+87.jpg_healing_status,87.jpg,test,Not Healed,0,1080,1440,1468a8aa41de5453c158d9701eff92fbfedea9da2971350ba3f30aa69ef34c26,fffefcfce4e0c000,datasets/surgwound/processed/images/test/87.png
+334.jpg_healing_status,334.jpg,test,Healed,1,592,1280,e80ac05fd7dd96d7cef7b2115579a67dc278d35874dbbe5394df486dd437745f,083ebe9f9f9f0f0f,datasets/surgwound/processed/images/test/334.png
+124.jpg_healing_status,124.jpg,test,Not Healed,0,640,853,adee2041bdd5127c08ea3a2d55dd6337d003badd5fc58bccab2c65764ec87b16,fefef4f0801838fd,datasets/surgwound/processed/images/test/124.png
+411.jpg_healing_status,411.jpg,test,Healed,1,640,639,fe49b50258fd03396a6a8a3fde2ce1f9a6fb340749adad2b30b390c9897921ea,0701081e1f1b9f9f,datasets/surgwound/processed/images/test/411.png
+705.jpg_healing_status,705.jpg,test,Not Healed,0,640,573,52d03775c724fa4c2edbc0f95d352059bda78325b316deaba30ada807d919f7e,c0e0e0fc3f030307,datasets/surgwound/processed/images/test/705.png
+13.jpg_healing_status,13.jpg,test,Healed,1,1080,1439,2f8308f98edf522d6b729595640a0e2f8f60e1b249f34b9be4604869c9651a1d,e1f8eec3c1070f07,datasets/surgwound/processed/images/test/13.png
+178.jpg_healing_status,178.jpg,test,Not Healed,0,640,526,f661ede86e966481dd4ed4b69cf17537715d1a4581518ab02469708a3362553a,fffff7e3e3e0f0f8,datasets/surgwound/processed/images/test/178.png
+477.jpg_healing_status,477.jpg,test,Not Healed,0,640,853,8bd1f64b4792b0395d6e89306a394d9b33bdcfc1bc941fe7f780d834c20a299a,00173f7f7f7fc1e3,datasets/surgwound/processed/images/test/477.png
+214.jpg_healing_status,214.jpg,test,Not Healed,0,640,201,bb90a052916ceeb1b216f94a9889af8ce5d60f0dfd76fe4da1dd6a518aff78a8,fcf8f00001c1f3ff,datasets/surgwound/processed/images/test/214.png
+22.jpg_healing_status,22.jpg,test,Healed,1,1440,1080,a732b9d39115dccd5a97775934dac2c44649f20de361e809c5285cf90e787a29,c79fffff33000018,datasets/surgwound/processed/images/test/22.png
+811.jpg_healing_status,811.jpg,test,Healed,1,640,684,626710406f796925d778550f60b904d7735f6f948e0b5ad758c750af073b1287,7ffffffffffc0000,datasets/surgwound/processed/images/test/811.png
+788.jpg_healing_status,788.jpg,test,Not Healed,0,640,1387,b6d96b2f61e6138b06caa360c5e181af5d01f6115000bbc3b9e4a4090c444440,000f070301f0ffc0,datasets/surgwound/processed/images/test/788.png
+659.jpg_healing_status,659.jpg,test,Healed,1,640,1138,f260b98b7a8e570593f2c44c9d407e1df96f951343190a3fdc1624d2c8816854,000004ffffff7d00,datasets/surgwound/processed/images/test/659.png
+602.jpg_healing_status,602.jpg,test,Healed,1,640,640,60f64bd9255e58c7d998bac26f681349447160a06b864997c3f021ab835f0d02,ffffc30000000073,datasets/surgwound/processed/images/test/602.png
+974.jpg_healing_status,974.jpg,test,Healed,1,1080,1080,dfa270fd8b2a90992933ae87d0ee7c4e0e5a917ba7455827107fc549cbb5958b,00003783c7e7f7fd,datasets/surgwound/processed/images/test/974.png
+100.jpg_healing_status,100.jpg,test,Healed,1,640,480,f388cf0b28fa1ea3ce9244ccde67fd22c02092029bda7d8e3ed180d54abb008a,4fc6ffffc1808000,datasets/surgwound/processed/images/test/100.png
+436.jpg_healing_status,436.jpg,test,Not Healed,0,640,853,67ba1558c6b604ab7c0bb0a399338644eb840e59e8aee3e5dbde7caf93d339ae,3f38f8f0f22f0e80,datasets/surgwound/processed/images/test/436.png
+315.jpg_healing_status,315.jpg,test,Not Healed,0,640,853,bad7b159010827feff67c592bbabe1cc84f282406d80e69ace92ce8eb464e38f,ffffefefff3e0000,datasets/surgwound/processed/images/test/315.png
+392.jpg_healing_status,392.jpg,test,Healed,1,640,854,366ce4a8ae71cef0b70558555784bffd435934430d9d11114b0f4e7916d431af,88dffffff3400000,datasets/surgwound/processed/images/test/392.png
+495.jpg_healing_status,495.jpg,test,Healed,1,640,1138,c981d5c09177944fad2f6ddcf0057a43d3115104187c67cd3414965029e0c4dc,0707fffe9f0f0101,datasets/surgwound/processed/images/test/495.png
+686.jpg_healing_status,686.jpg,test,Healed,1,640,642,a44a09a2fd9ddd2f0780546e2578617e973f1e0ecbb93e2179b69b8e1e2fe442,0000ffffffffffff,datasets/surgwound/processed/images/test/686.png
+30.jpg_healing_status,30.jpg,test,Healed,1,640,480,c93e18f1734a994d1a27e93f995047822461572407d7dc7af38419cd0fdd2958,00000f0fbfffc180,datasets/surgwound/processed/images/test/30.png
+257.jpg_healing_status,257.jpg,test,Not Healed,0,640,853,b580b71b43076e02eaf5ff2a899de2975cbe88661559b44f4978924b3f90f3aa,00000e004107ffff,datasets/surgwound/processed/images/test/257.png
+104.jpg_healing_status,104.jpg,test,Healed,1,640,1409,34e420196f63b08a6af3c4c814edd68fe96ae55516cc9a0207354a8778464e2d,00000000effffcfc,datasets/surgwound/processed/images/test/104.png
+544.jpg_healing_status,544.jpg,test,Healed,1,640,1137,0f3218f68653d89889afab0cedb8f55f0ae08297f0f5a3e9f5f81b1f1e62fcae,0000ffffffe00000,datasets/surgwound/processed/images/test/544.png
+75.jpg_healing_status,75.jpg,test,Healed,1,640,853,07eff7d6b2827e77339d4661be477b83879cd3a574a4aea27f76099341e0976c,0c0e1f1f0c7ddfdf,datasets/surgwound/processed/images/test/75.png
+67.jpg_healing_status,67.jpg,test,Healed,1,640,1138,274652eceb1f4cf3fad0b92b15fe278d9a327ac1e7045f6efceec5b61eaeaa4f,000130b7f77fffb7,datasets/surgwound/processed/images/test/67.png
+268.jpg_healing_status,268.jpg,test,Not Healed,0,640,1138,06f76668ed118dbb5585a67f8009f250b39dbc1ee7348890baf979fdad83a2fe,06063efff0f0f0f0,datasets/surgwound/processed/images/test/268.png
+985.jpg_healing_status,985.jpg,test,Not Healed,0,1080,1080,1954f71a33d7efdef08cad3900cda675f790029871e2fdb4964d21cd286710ae,0f0e3f3701e300ff,datasets/surgwound/processed/images/test/985.png
+134.jpg_healing_status,134.jpg,test,Healed,1,640,853,d3a8bb858bbd096c7d2b319ed07b0dbd913572b321633cfab3ad9aea27c4c7f4,c0f80103071fffff,datasets/surgwound/processed/images/test/134.png
+592.jpg_healing_status,592.jpg,test,Not Healed,0,640,1138,b1af01d000cc455e47d1aecc9d3a1840e00843d4e61c685a4554805ae2b98c90,f0f1c0c0e0c10d1f,datasets/surgwound/processed/images/test/592.png
+777.jpg_healing_status,777.jpg,test,Not Healed,0,640,914,f4f791f6174781e6d64c2721892cdc37cbfaff9963a91e7ddd4b3de81d5da905,101effff7e3cf8f0,datasets/surgwound/processed/images/test/777.png
+180.jpg_healing_status,180.jpg,test,Healed,1,640,764,5a2d9e697951cfb578ef3d36f0b29b4c9f9bca27790fe91a3506fba3ba2ab0ce,081b3ffffffe7c18,datasets/surgwound/processed/images/test/180.png
+15.jpg_healing_status,15.jpg,test,Healed,1,1080,1440,bc33a4d5494ebd17ae70143f90dbc640b5f68c0bf8270b149123cda17ce633a5,3e7f7ce0e0e0e0c0,datasets/surgwound/processed/images/test/15.png
+884.jpg_healing_status,884.jpg,test,Healed,1,1440,1440,119370cba42798fcde5c61eef06b1bd7c197dc02e2dc903c1e25175d78690801,df878707070f0f0f,datasets/surgwound/processed/images/test/884.png
+983.jpg_healing_status,983.jpg,test,Not Healed,0,862,2030,7af5fbf91ac9085861aa95ee848341652963a6dfed6b0b476d83ac59aee00728,ffef8783c10c1c01,datasets/surgwound/processed/images/test/983.png
+612.jpg_healing_status,612.jpg,test,Not Healed,0,640,480,b955f44f3f9346681e8d0d4d363bf4b7617d3be4efc5f6142cd721151e83bd8f,0f0f0f03070f0f1f,datasets/surgwound/processed/images/test/612.png
+786.jpg_healing_status,786.jpg,test,Not Healed,0,640,853,98fc4f951d22bb92ed9076a955376087afb5a9be5eb43ec2bc5781bc5e8b4c33,1f0f0f0f0f07071f,datasets/surgwound/processed/images/test/786.png
+465.jpg_healing_status,465.jpg,test,Not Healed,0,640,853,5ac7aaf0145777412641a02561f8cb006408aa9572f9f3c9123fb97833d6440a,111f3efcf0e08000,datasets/surgwound/processed/images/test/465.png
+657.jpg_healing_status,657.jpg,test,Healed,1,640,853,e9c0a9bd6439f1e814b4ead0882857b93e0e813b94ca1534dea45543baa89b32,707cc0808fc3e7e7,datasets/surgwound/processed/images/test/657.png
+942.jpg_healing_status,942.jpg,test,Not Healed,0,1080,1080,f6c0283657e98771f685e2ff42afe4d614ca6606dad69fa5a89733ad493d1c6b,0000001e0fffffff,datasets/surgwound/processed/images/test/942.png
+99.jpg_healing_status,99.jpg,test,Healed,1,640,853,4b4e53b9f080aff78cf1a101af7a31a18ecbc29843df3571fea5ca64cd580b9b,8e0c0d0c989c9f9f,datasets/surgwound/processed/images/test/99.png
+928.jpg_healing_status,928.jpg,test,Not Healed,0,1080,1080,42efb02b7e49ad107067f81c31d2dce03f84bd7166321dd1a8741bf4a0d3e8cd,001080ffffcfefef,datasets/surgwound/processed/images/test/928.png
+973.jpg_healing_status,973.jpg,test,Not Healed,0,1080,1080,7299f942266a2dd9c72942b00c1b0b2fef6693fcc1cd9eb067a567ed8092142a,00057bfbf18101ff,datasets/surgwound/processed/images/test/973.png
+533.jpg_healing_status,533.jpg,test,Healed,1,640,480,4f7c4434dde18c4b562981696ffa83e71e31a3cfca2cf31c21da79636339f533,1f1f0f0f1f1f1f0f,datasets/surgwound/processed/images/test/533.png
+511.jpg_healing_status,511.jpg,test,Healed,1,640,853,adddf954c4a14201a9f7172f807c07557f47df08206846b57262581f04a07c94,0000003339f9f8f9,datasets/surgwound/processed/images/test/511.png
+718.jpg_healing_status,718.jpg,test,Healed,1,640,1138,d46b1101fa9bd5a1a7c223bd63d4bed817d65a67cbe8ce14036079884cb41659,0f8fcfcf8f8f0f0f,datasets/surgwound/processed/images/test/718.png
+209.jpg_healing_status,209.jpg,test,Healed,1,640,853,178a01fb24cf0ce4df2feb8a466522ac7913acb779f7675dda4fc05a39d06681,01071f3f3d7cf8f8,datasets/surgwound/processed/images/test/209.png
+291.jpg_healing_status,291.jpg,test,Healed,1,640,480,0580f40f6cedd20535650bd288a198a39e176bce19aa7c09f6942fbdee4a5332,0f1f1f1f1f7f7f0f,datasets/surgwound/processed/images/test/291.png
+282.jpg_healing_status,282.jpg,test,Not Healed,0,640,622,425ae7a2b64dc0cecb7f04372075f1948b379b2c4c31516b5851f7d07092dc4f,0000fcfcfeceecfe,datasets/surgwound/processed/images/test/282.png
+90.jpg_healing_status,90.jpg,test,Not Healed,0,640,853,514fc71316eeec2ce505d3c19abb96308365ec3ca17aeb9eada3d258b1cd223b,0000c0c0cfcfcfef,datasets/surgwound/processed/images/test/90.png
+276.jpg_healing_status,276.jpg,test,Healed,1,640,1421,755b2fd8bf6b1c29ff422dd0eb2dc1f8bb648ec59c171c46de3deb38f69c207a,dfcfc7033140e070,datasets/surgwound/processed/images/test/276.png
+471.jpg_healing_status,471.jpg,test,Healed,1,592,1280,e152a8a24d1cf5dd6bfe8ae7f264f0af180f65d6c75053df94300ea5013f453b,00007fffffff3f0f,datasets/surgwound/processed/images/test/471.png
+119.jpg_healing_status,119.jpg,test,Not Healed,0,480,640,ee4b519079a603554e215bb995c70a6462bec70d9bee9f04f4db6038696610fc,fefef4f0801838fd,datasets/surgwound/processed/images/test/119.png
+520.jpg_healing_status,520.jpg,test,Not Healed,0,640,480,09aeac5deada332d075d9230deb40c4a1ebc6ef0086e5b565c7897aa0e549bb7,ffffe1e0f0f0e0c0,datasets/surgwound/processed/images/test/520.png
+588.jpg_healing_status,588.jpg,test,Healed,1,640,360,f0b22f44a943e983acae3b04d713b22ea3ecc7683e2e7b97cb96a0507de0bd1b,00010307e7ffffff,datasets/surgwound/processed/images/test/588.png
+933.jpg_healing_status,933.jpg,test,Not Healed,0,1054,1318,a3d774da7081466bb6de543917b83f5ba279f07da0b3b33571c68ddd744e7edf,ffff1e06038383c3,datasets/surgwound/processed/images/test/933.png
+582.jpg_healing_status,582.jpg,test,Healed,1,640,853,ce7bbed22f161adc8d6d7943e7f681ef18b67bff648895ceafd7bc53228ccb2d,efefeff7f3010100,datasets/surgwound/processed/images/test/582.png
+560.jpg_healing_status,560.jpg,test,Healed,1,640,853,3e5b9643de8b5c659d59449c84f909183b720eca9df62175b573c1689e4276ef,008020feffffffe0,datasets/surgwound/processed/images/test/560.png
+734.jpg_healing_status,734.jpg,test,Healed,1,640,853,82b650dbcf670af5c51fa07d2708261033dd3112dc8a2f364df63841215713bb,00000f373f3f7f7f,datasets/surgwound/processed/images/test/734.png
+625.jpg_healing_status,625.jpg,test,Not Healed,0,640,853,f454ac1d48ee5984d0da41fcf0d66955c54a6cdf17a4ca1199fa0be1216a6623,fffebe3c3c3c0c06,datasets/surgwound/processed/images/test/625.png
+717.jpg_healing_status,717.jpg,test,Not Healed,0,640,672,5f4b4164d6b6979b73028cc7839596c8160ec321b1e3960927d560f920475d4c,e7e3e1e1f1f9fdfd,datasets/surgwound/processed/images/test/717.png
+442.jpg_healing_status,442.jpg,test,Healed,1,640,853,ce77abba7d917d37e599d334895b9488272e1c1f0e06aecdb44cccccdc054521,3cf8fcdfff170b03,datasets/surgwound/processed/images/test/442.png
+675.jpg_healing_status,675.jpg,test,Healed,1,640,640,7874e94632ea64647387d62bf176b7fa7e13cab1163cca7948789ffec36724d8,3f07011f1f1f1f0f,datasets/surgwound/processed/images/test/675.png
+943.jpg_healing_status,943.jpg,test,Not Healed,0,1440,1440,0b3d6263401c85461d23ea96c6f0465b8c5165fe900c1efd1dc0bb36e8ce63e4,ff003e0080cedfdf,datasets/surgwound/processed/images/test/943.png
+77.jpg_healing_status,77.jpg,test,Healed,1,644,600,350dc803de86ac833b730ff220487593be09965b6ae47303ac5d18f59aeed415,f0f8f8f0e0e0f0f0,datasets/surgwound/processed/images/test/77.png
+265.jpg_healing_status,265.jpg,test,Not Healed,0,640,421,5d0d97b875229cab6e695113bc306887060a629de7feb28545459392b7b45039,fffffff6e0600000,datasets/surgwound/processed/images/test/265.png
+396.jpg_healing_status,396.jpg,test,Healed,1,640,853,43aa1d350e7446a9277d9e1e6e11986270ab9d8ea3ea511d20fd353b4e4f32aa,0100e0f0f8fcfcfe,datasets/surgwound/processed/images/test/396.png
+155.jpg_healing_status,155.jpg,test,Not Healed,0,640,1138,2d46661d0c2bb18fe2ca47665272d452b140dc99b26e6d37ec3c0b4a27e6ad8a,f8f8e9e1c6c080b1,datasets/surgwound/processed/images/test/155.png
+805.jpg_healing_status,805.jpg,test,Not Healed,0,640,853,2a63d551dfb72b294ca8b3b3e17ab0310785be62ef4fc08a14533e474dc2588d,0b0b0307ffbf0f00,datasets/surgwound/processed/images/test/805.png
+240.jpg_healing_status,240.jpg,test,Healed,1,640,480,e63bca17d0d2b8a1ca64c8c9b5fd4ee6055ac8721948d8a5ea75549b0e523e12,80fcfeff05039331,datasets/surgwound/processed/images/test/240.png
+405.jpg_healing_status,405.jpg,test,Healed,1,640,685,0ac06a9b9b4f81e470f9cd7b4153a39bfeba085c3f8a63af4a5d13daa89241ba,2020f0f8fcfcfefe,datasets/surgwound/processed/images/test/405.png
+575.jpg_healing_status,575.jpg,test,Healed,1,640,940,419c41642f199b941736b2950f4518f1b6735e8d77aa4e5998986ab686fe4cb3,007c7f7f1f1f0707,datasets/surgwound/processed/images/test/575.png
+377.jpg_healing_status,377.jpg,test,Healed,1,640,853,675ef97fc7648003d4f6c2fd01a4a5f972ee1917e274de3ebacf24434ff24bbd,ffffff8303010101,datasets/surgwound/processed/images/test/377.png
+31.jpg_healing_status,31.jpg,test,Healed,1,640,853,b806fe5fd9c60722db614caf2b1589e28f63f599c149bd2976b08390eea48c2f,0f060606fffdfcfe,datasets/surgwound/processed/images/test/31.png
+451.jpg_healing_status,451.jpg,test,Healed,1,640,854,7ff27a1b244569d9054ffbfc8b1cf053f03cd14a261d8f24695710ffc53c3126,00001cf68cecfff7,datasets/surgwound/processed/images/test/451.png
+372.jpg_healing_status,372.jpg,test,Healed,1,640,727,06046f35c8c10271dddb8280701e588b8de4eceb61e32d559a94965eedd75728,e3ffefc7d5040000,datasets/surgwound/processed/images/test/372.png
+576.jpg_healing_status,576.jpg,test,Healed,1,640,480,f3da812667be715cc0045635e51efedb37b8c72e5652e8f71ab0b14aa6c73848,7ffffef8f8000000,datasets/surgwound/processed/images/test/576.png
+634.jpg_healing_status,634.jpg,test,Healed,1,1440,1080,06dd198a3531cc9d00acc6d4153665863e8bcaf16292f73460d7132d6ff400ca,030707c30301c7c7,datasets/surgwound/processed/images/test/634.png
+623.jpg_healing_status,623.jpg,test,Healed,1,640,853,7bdf14edb1a913ddeece607787fc8ab01a1176f56fec9cddf2c9874a7c46a51b,fcfcfeee84041c1c,datasets/surgwound/processed/images/test/623.png
+674.jpg_healing_status,674.jpg,test,Healed,1,640,853,30363970784c56186bbcf80f7ba7c6c71522082fad435cd81f5607261181602c,73efc3c0e0f0f070,datasets/surgwound/processed/images/test/674.png
+476.jpg_healing_status,476.jpg,test,Healed,1,640,853,24b3efabd66bf1c6ec9715c50592fa4d5f996984053fac6e653a655b76020a29,f3f3f1f1c0808080,datasets/surgwound/processed/images/test/476.png
+553.jpg_healing_status,553.jpg,test,Healed,1,640,365,5e4f05c7204f3427b2716c2d82a3bd90c604897819e214bdeb4652de1d186237,f8fc7cfc706062fe,datasets/surgwound/processed/images/test/553.png
+806.jpg_healing_status,806.jpg,test,Healed,1,640,853,2e36aecf43933ca9b387fe80212da2481dcb59c44bc7f21be5a7451234c612a2,00c8f0e0feefcf07,datasets/surgwound/processed/images/test/806.png
+481.jpg_healing_status,481.jpg,test,Not Healed,0,640,480,21521d39438732e192fa8868aea4107f4e57319bf2def3ca0ea7db378038ab4a,737373f1603173f3,datasets/surgwound/processed/images/test/481.png
+767.jpg_healing_status,767.jpg,test,Not Healed,0,640,480,40ea182b5a31b61fa68edb8fc4c2421c2a50dff9155a10c42bb24d31555d3b7e,0f8fcfcee8642400,datasets/surgwound/processed/images/test/767.png
+445.jpg_healing_status,445.jpg,test,Not Healed,0,640,1387,611510958e1968534e469f44dfe76ec6124b43fdc618eea47a6c53066d4f48a7,003cfcfcf8f8f800,datasets/surgwound/processed/images/test/445.png
+907.jpg_healing_status,907.jpg,test,Healed,1,768,768,d9e632b76a509b90b23d18f9b5da832c21826c738db493cf4753882f3f456ab8,1f0f0fff7f0f0f1f,datasets/surgwound/processed/images/test/907.png
+382.jpg_healing_status,382.jpg,test,Healed,1,640,853,cb1ea7836ffd735223896393a9009493c79882b20597d65fc2a632c8dc5e6ce0,01030f0f07071f91,datasets/surgwound/processed/images/test/382.png
