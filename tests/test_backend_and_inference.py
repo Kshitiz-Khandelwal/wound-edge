@@ -1,0 +1,189 @@
+"""Unit and integration tests for WoundTrack Edge backend and PyTorch inference pipeline."""
+
+from __future__ import annotations
+
+import io
+import os
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BACKEND_DIR = REPO_ROOT / "backend"
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+# Use an isolated test SQLite DB and storage directory
+os.environ["DATABASE_URL"] = f"sqlite:///{(REPO_ROOT / 'database' / 'test_woundtrack.db').as_posix()}"
+
+from ai.inference.pipeline import (  # noqa: E402
+    ModelRegistry,
+    execute_inference_pipeline,
+    validate_and_decode_image,
+)
+from ai.models.classifier import build_wound_classifier  # noqa: E402
+from ai.models.unet import WoundUNet  # noqa: E402
+from app.db import Base, engine  # noqa: E402
+from main import app  # noqa: E402
+
+
+def _make_png_bytes(width: int = 320, height: int = 200) -> bytes:
+    img = Image.new("RGB", (width, height), color=(190, 120, 100))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+@pytest.fixture(autouse=True)
+def reset_test_db():
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+def test_validate_and_decode_rejects_corrupt_and_empty():
+    with pytest.raises(ValueError, match="empty"):
+        validate_and_decode_image(b"")
+    with pytest.raises(ValueError, match="Invalid"):
+        validate_and_decode_image(b"not-an-image")
+
+
+def test_inference_honestly_unavailable_without_checkpoints(tmp_path: Path):
+    validated = validate_and_decode_image(_make_png_bytes(160, 120))
+    registry = ModelRegistry(tmp_path)
+    out = execute_inference_pipeline(validated, registry)
+
+    assert out.status == "unavailable"
+    assert out.classifier_confidence is None
+    assert out.pixel_area is None
+    assert "original" in out.artifacts
+    assert "mask" not in out.artifacts
+    assert any("No promoted model checkpoints" in w for w in out.warnings)
+
+
+def test_inference_pipeline_with_real_pytorch_models(tmp_path: Path):
+    validated = validate_and_decode_image(_make_png_bytes(320, 200))
+    registry = ModelRegistry(tmp_path)
+    cls_model = build_wound_classifier(num_classes=2).eval()
+    seg_model = WoundUNet(base_channels=8).eval()
+
+    stages: list[str] = []
+    out = execute_inference_pipeline(
+        validated,
+        registry,
+        cls_model_override=cls_model,
+        seg_model_override=seg_model,
+        on_stage=lambda s, _st, _d: stages.append(s),
+    )
+
+    assert out.status == "completed"
+    assert out.classifier_label in ("Healthy", "Wound")
+    assert 0.0 <= (out.classifier_confidence or 0.0) <= 1.0
+    assert out.pixel_area is not None
+    assert out.bounding_box is not None
+    assert {"original", "preprocessed", "probability_map", "mask", "overlay"} <= set(out.artifacts.keys())
+    mask_img = Image.open(io.BytesIO(out.artifacts["mask"]))
+    assert mask_img.size == (320, 200)
+    assert "result_assembled" in stages
+
+
+def test_end_to_end_auth_patient_wound_observation_sse_and_report():
+    with TestClient(app) as client:
+        # 1. Health
+        h = client.get("/api/health")
+        assert h.status_code == 200
+        assert h.json()["status"] == "ok"
+
+        # 2. Register two patients
+        r1 = client.post(
+            "/api/auth/register",
+            json={"email": "patient1@example.org", "password": "strongpassword1", "role": "patient"},
+        )
+        assert r1.status_code == 201
+        token1 = r1.json()["access_token"]
+        headers1 = {"Authorization": f"Bearer {token1}"}
+
+        r2 = client.post(
+            "/api/auth/register",
+            json={"email": "patient2@example.org", "password": "strongpassword2", "role": "patient"},
+        )
+        assert r2.status_code == 201
+        headers2 = {"Authorization": f"Bearer {r2.json()['access_token']}"}
+
+        # 3. Create patient & wound under patient1
+        p = client.post("/api/patients", json={"pseudonym": "PT-TEST-01", "cohort": "Test"}, headers=headers1)
+        assert p.status_code == 201
+        patient_id = p.json()["id"]
+
+        # Ownership check: patient2 cannot create a wound on patient1
+        w_forbidden = client.post(
+            "/api/wounds",
+            json={"patient_id": patient_id, "site": "Left ankle"},
+            headers=headers2,
+        )
+        assert w_forbidden.status_code == 403
+
+        w = client.post(
+            "/api/wounds",
+            json={"patient_id": patient_id, "site": "Left ankle"},
+            headers=headers1,
+        )
+        assert w.status_code == 201
+        wound_id = w.json()["id"]
+
+        # 4. Upload RGB image -> Observation + ModelRun
+        obs_res = client.post(
+            "/api/observations",
+            data={"patient_id": patient_id, "wound_id": wound_id, "calibration_status": "uncalibrated"},
+            files={"file": ("wound.png", _make_png_bytes(240, 180), "image/png")},
+            headers=headers1,
+        )
+        assert obs_res.status_code == 201
+        obs_id = obs_res.json()["observation_id"]
+        run_id = obs_res.json()["run_id"]
+
+        # 5. Poll run until background task settles (unavailable without checkpoints)
+        run_data = None
+        for _ in range(30):
+            rr = client.get(f"/api/analysis-runs/{run_id}", headers=headers1)
+            assert rr.status_code == 200
+            run_data = rr.json()
+            if run_data["status"] in ("unavailable", "completed", "failed"):
+                break
+            time.sleep(0.05)
+
+        assert run_data is not None
+        assert run_data["status"] == "unavailable"
+        assert "original" in run_data["available_artifacts"]
+
+        # 6. SSE events stream
+        sse = client.get(f"/api/analysis-runs/{run_id}/events", headers=headers1)
+        assert sse.status_code == 200
+        assert "text/event-stream" in sse.headers["content-type"]
+        assert "image_received" in sse.text
+
+        # 7. Private artifact retrieval (authorized vs unauthorized)
+        art_ok = client.get(f"/api/analysis-runs/{run_id}/artifacts/original", headers=headers1)
+        assert art_ok.status_code == 200
+        assert art_ok.headers["content-type"] == "image/png"
+
+        art_denied = client.get(f"/api/analysis-runs/{run_id}/artifacts/original", headers=headers2)
+        assert art_denied.status_code == 403
+
+        # 8. Report generation
+        rep = client.get(f"/api/reports/{obs_id}", headers=headers1)
+        assert rep.status_code == 200
+        assert rep.json()["observation_id"] == obs_id
+        assert "not clinically validated" in rep.json()["disclaimer"].lower()
+
+        # 9. Logout revokes token
+        out = client.post("/api/auth/logout", headers=headers1)
+        assert out.status_code == 200
+        me_after = client.get("/api/auth/me", headers=headers1)
+        assert me_after.status_code == 401
