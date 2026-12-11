@@ -29,6 +29,8 @@ datasets/annotations/*
 !datasets/annotations/.gitkeep
 datasets/surgwound/raw/
 datasets/surgwound/processed/
+datasets/lower_limb_v3/raw/
+datasets/lower_limb_v3/processed/
 models/segmentation/*
 !models/segmentation/.gitkeep
 models/fusion/*

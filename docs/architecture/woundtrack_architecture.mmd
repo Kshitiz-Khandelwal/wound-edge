@@ -1,0 +1,73 @@
+flowchart LR
+    P[Patient] --> FE
+    R[Reviewer] --> FE
+
+    subgraph A["SYSTEM A — FRONTEND (Next.js 16)"]
+      FE["Next.js App Router"]
+      AUTHUI["Auth & Role Context"]
+      PATUI["Patient Dashboard"]
+      CAP["Capture & Upload"]
+      ANALYSIS["Analysis & Segmentation Viewer"]
+      HIST["Longitudinal History & Graphs"]
+      REVIEWUI["Reviewer Workspace"]
+      REPORTUI["Reports"]
+      API["Typed API Client"]
+      FE --> AUTHUI
+      FE --> PATUI
+      FE --> CAP
+      FE --> ANALYSIS
+      FE --> HIST
+      FE --> REVIEWUI
+      FE --> REPORTUI
+      AUTHUI --> API
+      PATUI --> API
+      CAP --> API
+      ANALYSIS --> API
+      HIST --> API
+      REVIEWUI --> API
+      REPORTUI --> API
+    end
+
+    API -->|HTTPS / SSE| BACKEND
+
+    subgraph B["SYSTEM B — BACKEND (FastAPI)"]
+      BACKEND["API Gateway / FastAPI"]
+      SECURITY["Bcrypt / JWT Auth & RBAC"]
+      PATIENTS["Patient & Wound Services"]
+      OBS["Observation Service"]
+      STORAGE["Private Image & Artifact Storage"]
+      RUNS["ModelRun Orchestrator"]
+      HISTORY["History & Review Services"]
+      DB[("SQLite / PostgreSQL")]
+      BACKEND --> SECURITY
+      BACKEND --> PATIENTS
+      BACKEND --> OBS
+      BACKEND --> RUNS
+      BACKEND --> HISTORY
+      OBS --> STORAGE
+      OBS --> DB
+      PATIENTS --> DB
+      RUNS --> DB
+      HISTORY --> DB
+    end
+
+    RUNS --> ML
+
+    subgraph C["ML / INFERENCE (PyTorch + OpenCV)"]
+      ML["Inference Service"]
+      PRE["Image Validation & Preprocessing"]
+      CLASS["SurgWound ResNet-18 (Healing Status)"]
+      SEG["Lower Limb WoundUNet (Segmentation)"]
+      POST["Mask Alignment & Contours"]
+      METRICS["Pixel Area & BBox"]
+      ART["Artifact Persistence"]
+      ML --> PRE
+      PRE --> CLASS
+      PRE --> SEG
+      SEG --> POST
+      POST --> METRICS
+      METRICS --> ART
+    end
+
+    ART --> STORAGE
+    RUNS -->|SSE events & status| API

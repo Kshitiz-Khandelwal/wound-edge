@@ -1,0 +1,26 @@
+{
+  "available": true,
+  "segmenter": {
+    "model_id": "lower-limb-unet-v1",
+    "version": "WoundUNet-base8-v1",
+    "architecture": "WoundUNet",
+    "base_channels": 8,
+    "input_size": [
+      128,
+      128
+    ],
+    "threshold": 0.5,
+    "checkpoint_path": "lower-limb-unet-v1/checkpoint.pth",
+    "checkpoint_sha256": "a6ae68ba678feff794e4da786d55f1db79cfe0f046d9c75338bbccb0460871cb",
+    "dataset": "Lower Limb V3 (10.17632/hsj38fwnvr.3)",
+    "best_epoch": 4,
+    "device": "cpu",
+    "training_duration_sec": 91.06,
+    "trained_at": "2026-12-11T06:12:39.338267+00:00",
+    "test_metrics": {
+      "records": 377,
+      "mean_dice": 0.4555,
+      "mean_iou": 0.3276
+    }
+  }
+}

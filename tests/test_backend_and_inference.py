@@ -185,10 +185,16 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
             time.sleep(0.05)
 
         assert run_data is not None
-        assert run_data["status"] == "unavailable"
+        seg_manifest = REPO_ROOT / "models" / "registry" / "manifest.json"
+        if seg_manifest.exists():
+            assert run_data["status"] == "completed"
+            assert isinstance(run_data["pixel_area"], int)
+            assert "mask" in run_data["available_artifacts"]
+            assert "overlay" in run_data["available_artifacts"]
+        else:
+            assert run_data["status"] == "unavailable"
+            assert run_data["pixel_area"] is None
         assert run_data["classifier_label"] in ("Healed", "Not Healed")
-        assert run_data["pixel_area"] is None  # segmentation unavailable -> never fabricated
-        assert any("Wound region not identified" in warning for warning in run_data["warnings"])
         assert "original" in run_data["available_artifacts"]
 
         # 6. SSE events stream via /api/runs/{run_id}/events
@@ -218,7 +224,6 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
         rep = client.get(f"/api/reports/{obs_id}", headers=headers1)
         assert rep.status_code == 200
         assert rep.json()["observation_id"] == obs_id
-        assert rep.json()["pixel_area"] is None
         assert "not clinically validated" in rep.json()["disclaimer"].lower()
 
         # 10. Logout revokes token
