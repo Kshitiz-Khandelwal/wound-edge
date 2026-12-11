@@ -20,6 +20,16 @@
   --border-subtle: #DFD5C5;
   --shadow-card: 0 8px 24px rgba(48, 36, 31, 0.06);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* The Red Thread — Monochrome + Vascular Red Tokens */
+  --rt-white: #FFFFFF;
+  --rt-soft-white: #F5F5F3;
+  --rt-light-grey: #E7E7E5;
+  --rt-mid-grey: #8A8A8A;
+  --rt-charcoal: #222222;
+  --rt-black: #080808;
+  --rt-red: #B51225;
+  --rt-blood: #790D1B;
 }
 
 * {
