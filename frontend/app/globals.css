@@ -20,6 +20,14 @@
   --border-subtle: #DFD5C5;
   --shadow-card: 0 8px 24px rgba(48, 36, 31, 0.06);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Cinematic Landing Palette */
+  --cinematic-oxblood: #350D18;
+  --cinematic-burgundy: #581525;
+  --cinematic-crimson: #B83245;
+  --cinematic-ivory: #F6F0E6;
+  --cinematic-champagne: #E7C9A0;
+  --cinematic-sage: #849477;
 }
 
 * {
