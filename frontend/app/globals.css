@@ -44,14 +44,20 @@ body {
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
-/* Subtle clinical field-journal paper grain <= 4% opacity */
+/* Subtle clinical field-journal paper grain <= 4% opacity with gentle ambient shift */
+@keyframes paperBreath {
+  0%, 100% { background-position: 0 0, 9px 9px; }
+  50% { background-position: 18px 0, 27px 9px; }
+}
+
 .bg-linen {
   background-color: var(--bg-canvas);
   background-image:
     radial-gradient(rgba(48, 36, 31, 0.035) 1px, transparent 0),
-    radial-gradient(rgba(184, 94, 70, 0.02) 1px, transparent 0);
+    radial-gradient(rgba(184, 94, 70, 0.025) 1px, transparent 0);
   background-size: 18px 18px, 31px 31px;
   background-position: 0 0, 9px 9px;
+  animation: paperBreath 18s ease-in-out infinite;
 }
 
 /* Restrained scrapbook tape accent */
