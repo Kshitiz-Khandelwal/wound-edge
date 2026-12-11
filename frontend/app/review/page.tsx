@@ -18,6 +18,7 @@ import { ImageCanvas } from "@/components/wound/ImageCanvas";
 import {
   ApiError,
   fetchAuthorizedImageBlobUrl,
+  fetchAuthorizedPathBlobUrl,
   fetchObservations,
   submitReview,
 } from "@/lib/api";
@@ -31,6 +32,8 @@ export default function ResultReviewPage() {
   const [observations, setObservations] = useState<ObservationDetail[]>([]);
   const [selected, setSelected] = useState<ObservationDetail | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [maskUrl, setMaskUrl] = useState<string | null>(null);
+  const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,6 +63,24 @@ export default function ResultReviewPage() {
         } catch {
           setImageUrl(null);
         }
+        if (first.model_run?.mask_url) {
+          try {
+            setMaskUrl(await fetchAuthorizedPathBlobUrl(first.model_run.mask_url));
+          } catch {
+            setMaskUrl(null);
+          }
+        } else {
+          setMaskUrl(null);
+        }
+        if (first.model_run?.overlay_url) {
+          try {
+            setOverlayUrl(await fetchAuthorizedPathBlobUrl(first.model_run.overlay_url));
+          } catch {
+            setOverlayUrl(null);
+          }
+        } else {
+          setOverlayUrl(null);
+        }
       }
     } catch (err) {
       setError(
@@ -86,6 +107,24 @@ export default function ResultReviewPage() {
       setImageUrl(await fetchAuthorizedImageBlobUrl(obs.id));
     } catch {
       setImageUrl(null);
+    }
+    if (obs.model_run?.mask_url) {
+      try {
+        setMaskUrl(await fetchAuthorizedPathBlobUrl(obs.model_run.mask_url));
+      } catch {
+        setMaskUrl(null);
+      }
+    } else {
+      setMaskUrl(null);
+    }
+    if (obs.model_run?.overlay_url) {
+      try {
+        setOverlayUrl(await fetchAuthorizedPathBlobUrl(obs.model_run.overlay_url));
+      } catch {
+        setOverlayUrl(null);
+      }
+    } else {
+      setOverlayUrl(null);
     }
   };
 
@@ -183,8 +222,8 @@ export default function ResultReviewPage() {
               <div className="lg:col-span-6">
                 <ImageCanvas
                   imageSrc={imageUrl}
-                  maskSrc={selected.model_run?.mask_url ?? null}
-                  overlaySrc={selected.model_run?.overlay_url ?? null}
+                  maskSrc={maskUrl}
+                  overlaySrc={overlayUrl}
                   contourPoints={selected.model_run?.contour_points ?? null}
                   imageWidth={selected.image_asset?.width_px ?? 640}
                   imageHeight={selected.image_asset?.height_px ?? 400}

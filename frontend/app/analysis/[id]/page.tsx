@@ -23,6 +23,7 @@ import { ImageCanvas } from "@/components/wound/ImageCanvas";
 import {
   ApiError,
   fetchAuthorizedImageBlobUrl,
+  fetchAuthorizedPathBlobUrl,
   fetchObservationDetail,
   subscribeAnalysisEvents,
 } from "@/lib/api";
@@ -38,6 +39,8 @@ export default function LiveAnalysisPage() {
 
   const [observation, setObservation] = useState<ObservationDetail | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [maskUrl, setMaskUrl] = useState<string | null>(null);
+  const [overlayUrl, setOverlayUrl] = useState<string | null>(null);
   const [events, setEvents] = useState<AnalysisStreamEvent[]>([]);
   const [streamError, setStreamError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,6 +67,24 @@ export default function LiveAnalysisPage() {
         setImageUrl(blobUrl);
       } catch {
         setImageUrl(null);
+      }
+      if (detail.model_run?.mask_url) {
+        try {
+          setMaskUrl(await fetchAuthorizedPathBlobUrl(detail.model_run.mask_url));
+        } catch {
+          setMaskUrl(null);
+        }
+      } else {
+        setMaskUrl(null);
+      }
+      if (detail.model_run?.overlay_url) {
+        try {
+          setOverlayUrl(await fetchAuthorizedPathBlobUrl(detail.model_run.overlay_url));
+        } catch {
+          setOverlayUrl(null);
+        }
+      } else {
+        setOverlayUrl(null);
       }
     } catch (err) {
       setError(
@@ -151,8 +172,8 @@ export default function LiveAnalysisPage() {
             <div className="space-y-4 lg:col-span-7">
               <ImageCanvas
                 imageSrc={imageUrl}
-                maskSrc={run?.mask_url ?? null}
-                overlaySrc={run?.overlay_url ?? null}
+                maskSrc={maskUrl}
+                overlaySrc={overlayUrl}
                 contourPoints={run?.contour_points ?? null}
                 imageWidth={observation.image_asset?.width_px ?? 640}
                 imageHeight={observation.image_asset?.height_px ?? 400}

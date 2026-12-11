@@ -344,27 +344,33 @@ export async function fetchObservationDetail(
   return apiRequest<ObservationDetail>(`/api/observations/${observationId}`);
 }
 
-export async function fetchAuthorizedImageBlobUrl(
-  observationId: string
+export async function fetchAuthorizedPathBlobUrl(
+  pathOrUrl: string
 ): Promise<string> {
+  const fullUrl = pathOrUrl.startsWith("http")
+    ? pathOrUrl
+    : `${API_BASE}${pathOrUrl}`;
   const token = getAccessToken();
   const headers = new Headers();
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  const res = await fetch(
-    `${API_BASE}/api/observations/${observationId}/image`,
-    {
-      headers,
-      credentials: "include",
-      cache: "no-store",
-    }
-  );
+  const res = await fetch(fullUrl, {
+    headers,
+    credentials: "include",
+    cache: "no-store",
+  });
   if (!res.ok) {
-    throw new ApiError(`Failed to load observation image (${res.status})`, {
+    throw new ApiError(`Failed to load artifact (${res.status})`, {
       status: res.status,
     });
   }
   const blob = await res.blob();
   return URL.createObjectURL(blob);
+}
+
+export async function fetchAuthorizedImageBlobUrl(
+  observationId: string
+): Promise<string> {
+  return fetchAuthorizedPathBlobUrl(`/api/observations/${observationId}/image`);
 }
 
 export async function submitReview(
