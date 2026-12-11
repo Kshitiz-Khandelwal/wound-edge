@@ -1,45 +1,42 @@
-from datetime import datetime
-from typing import Optional
-from fastapi import FastAPI, UploadFile, File
+"""WoundTrack Edge FastAPI Application Entrypoint."""
+
+from __future__ import annotations
+
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 
-app=FastAPI(title="WoundTrack Edge AI API",version="1.0.0")
-app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
+# Ensure repo root is on sys.path so `ai` package imports cleanly
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-DEMO=[
-{"id":"OBS-001","date":"2026-09-01","area":10.8,"temp":33.9,"distance":118,"par":0,"state":"NORMAL"},
-{"id":"OBS-002","date":"2026-09-08","area":9.9,"temp":33.5,"distance":119,"par":8.3,"state":"NORMAL"},
-{"id":"OBS-003","date":"2026-09-15","area":8.7,"temp":33.2,"distance":120,"par":19.4,"state":"NORMAL"},
-{"id":"OBS-004","date":"2026-09-22","area":7.9,"temp":33.0,"distance":120,"par":26.9,"state":"NORMAL"},
-{"id":"OBS-005","date":"2026-09-29","area":7.2,"temp":32.8,"distance":121,"par":33.3,"state":"WATCH"}]
+from app.config import CORS_ORIGINS  # noqa: E402
+from app.db import init_db  # noqa: E402
+from app.routes import router  # noqa: E402
 
-class Observation(BaseModel):
-    patient_id:str
-    wound_id:str
-    area_cm2:float
-    temperature_c:float
-    distance_mm:float
-    quality:float=.95
-    note:Optional[str]=None
 
-@app.get("/api/health")
-def health(): return {"status":"ok","service":"WoundTrack Edge AI"}
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
 
-@app.get("/api/observations")
-def observations(): return {"items":DEMO}
 
-@app.post("/api/observations")
-def create_observation(obs:Observation):
-    baseline=10.8
-    par=round(((baseline-obs.area_cm2)/baseline)*100,1)
-    return {"id":f"OBS-{len(DEMO)+1:03d}","area":obs.area_cm2,"par":par,
-            "state":"NORMAL" if obs.area_cm2<=baseline else "REVIEW",
-            "created_at":datetime.utcnow().isoformat()}
+app = FastAPI(
+    title="WoundTrack Edge AI API",
+    version="2.0.0",
+    lifespan=lifespan,
+)
 
-@app.post("/api/analyze")
-async def analyze(file:UploadFile=File(...)):
-    return {"filename":file.filename,"segmentation":{"status":"prototype","confidence":.91,"estimated_area_cm2":7.2},
-            "thermal":{"mean_c":32.8,"peak_c":34.1},"geometry":{"distance_mm":121},
-            "monitoring_state":"WATCH",
-            "message":"Prototype result. Use trained models and calibrated sensors for real measurements."}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+app.include_router(router)

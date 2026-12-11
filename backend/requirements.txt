@@ -2,3 +2,11 @@ fastapi
 uvicorn[standard]
 python-multipart
 pydantic
+sqlalchemy
+bcrypt
+PyJWT
+numpy
+pillow
+opencv-python
+torch
+torchvision

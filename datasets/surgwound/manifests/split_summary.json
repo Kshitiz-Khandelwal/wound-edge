@@ -1,0 +1,14 @@
+{
+  "train": {
+    "Healed": 282,
+    "Not Healed": 198
+  },
+  "val": {
+    "Healed": 42,
+    "Not Healed": 27
+  },
+  "test": {
+    "Not Healed": 55,
+    "Healed": 82
+  }
+}

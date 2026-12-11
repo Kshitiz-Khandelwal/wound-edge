@@ -1,0 +1,185 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7483,
+      "val_loss": 1.225,
+      "val_accuracy": 0.5652,
+      "val_macro_f1": 0.5607
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4715,
+      "val_loss": 1.0537,
+      "val_accuracy": 0.5217,
+      "val_macro_f1": 0.5115
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3935,
+      "val_loss": 1.065,
+      "val_accuracy": 0.6232,
+      "val_macro_f1": 0.5761
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2736,
+      "val_loss": 0.8898,
+      "val_accuracy": 0.7391,
+      "val_macro_f1": 0.7125
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2539,
+      "val_loss": 0.9925,
+      "val_accuracy": 0.6812,
+      "val_macro_f1": 0.6486
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1565,
+      "val_loss": 1.0556,
+      "val_accuracy": 0.7101,
+      "val_macro_f1": 0.6914
+    }
+  ],
+  "manifest": {
+    "model_id": "surgwound-healing-resnet18-v1",
+    "task": "surgwound_healing_status",
+    "architecture": "resnet18",
+    "weights_init": "imagenet_default",
+    "promotion_status": "candidate",
+    "checkpoint_path": "checkpoint.pth",
+    "input_size": [
+      224,
+      224
+    ],
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "label_mapping": {
+      "0": "Not Healed",
+      "1": "Healed"
+    },
+    "dataset": "xuxuxuxuxu/SurgWound (Healing Status)",
+    "split_manifest": "datasets/surgwound/manifests/surgwound_healing_manifest.csv",
+    "training_config": {
+      "seed": 42,
+      "epochs": 6,
+      "batch_size": 16,
+      "lr": 0.0003,
+      "best_epoch": 4
+    },
+    "device": "cpu",
+    "training_duration_sec": 160.15,
+    "trained_at": "2026-12-11T04:27:27.212025+00:00",
+    "validation_metrics": {
+      "accuracy": 0.7391,
+      "macro_precision": 0.7321,
+      "macro_recall": 0.7063,
+      "macro_f1": 0.7125,
+      "roc_auc": 0.7654,
+      "confusion_matrix": [
+        [
+          15,
+          12
+        ],
+        [
+          6,
+          36
+        ]
+      ],
+      "per_class": {
+        "Not Healed": {
+          "precision": 0.7143,
+          "recall": 0.5556,
+          "f1": 0.625,
+          "support": 27
+        },
+        "Healed": {
+          "precision": 0.75,
+          "recall": 0.8571,
+          "f1": 0.8,
+          "support": 42
+        }
+      }
+    },
+    "test_metrics": {
+      "accuracy": 0.6277,
+      "macro_precision": 0.6046,
+      "macro_recall": 0.5873,
+      "macro_f1": 0.5849,
+      "roc_auc": 0.6632,
+      "confusion_matrix": [
+        [
+          21,
+          34
+        ],
+        [
+          17,
+          65
+        ]
+      ],
+      "per_class": {
+        "Not Healed": {
+          "precision": 0.5526,
+          "recall": 0.3818,
+          "f1": 0.4516,
+          "support": 55
+        },
+        "Healed": {
+          "precision": 0.6566,
+          "recall": 0.7927,
+          "f1": 0.7182,
+          "support": 82
+        }
+      }
+    },
+    "majority_baseline_test": {
+      "accuracy": 0.5985,
+      "macro_precision": 0.2993,
+      "macro_recall": 0.5,
+      "macro_f1": 0.3744,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          82
+        ]
+      ],
+      "per_class": {
+        "Not Healed": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 55
+        },
+        "Healed": {
+          "precision": 0.5985,
+          "recall": 1.0,
+          "f1": 0.7489,
+          "support": 82
+        }
+      }
+    },
+    "limitations": [
+      "Trained on SurgWound-Bench Healing Status images only (n=480 train, 69 val, 137 test).",
+      "Dataset lacks patient IDs; image-level splits cannot guarantee zero patient overlap.",
+      "Not a segmentation model, not an infection detector, and not clinically validated."
+    ]
+  },
+  "checkpoint_sha256": "e8e0cd80439f4bf2200f5bb12294c14cb170c7d5ba719079bdc6de9e850f6490"
+}

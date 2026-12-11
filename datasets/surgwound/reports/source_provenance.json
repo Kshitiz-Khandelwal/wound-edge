@@ -1,0 +1,28 @@
+{
+  "dataset": "xuxuxuxuxu/SurgWound",
+  "source_url": "https://huggingface.co/datasets/xuxuxuxuxu/SurgWound",
+  "license": "cc-by-sa-4.0",
+  "downloaded_at": "2026-12-11T04:22:50.566785+00:00",
+  "files": [
+    {
+      "filename": "README.md",
+      "bytes": 10963,
+      "sha256": "922f7fee976ad4e40bf57bc678f7857433b37b33928fadfdaf443d65a51b38ab"
+    },
+    {
+      "filename": "train_question.json",
+      "bytes": 283016369,
+      "sha256": "e66e85ed16ac1c9b202dbdc64700a7b4c40c114fd281aee1a433964672e1079e"
+    },
+    {
+      "filename": "val_question.json",
+      "bytes": 38410854,
+      "sha256": "312b5f286e5d41405e2d05383da3f8021414457bd22875f3daf6d02b4d616f38"
+    },
+    {
+      "filename": "test_question.json",
+      "bytes": 75499462,
+      "sha256": "c97e6aaa8e574b3fce20ca6944ee79127bbeb63ab469495e5aa6d384a9e97518"
+    }
+  ]
+}
