@@ -123,9 +123,12 @@ export default function LandingPage() {
 
                 <ImageCanvas
                   imageSrc="/assets/clinical/wound-photography/arm-abrasion-day0.jpg"
-                  alt="Authentic clinical abrasion photograph with demonstration segmentation overlay"
+                  maskSrc="/assets/analysis/masks/arm-abrasion-day0-mask.png"
+                  overlaySrc="/assets/analysis/overlays/arm-abrasion-day0-overlay.png"
+                  modelVersion="WoundUNet-base8-v1 (Lower Limb V3 demo)"
+                  alt="Authentic clinical abrasion photograph with real WoundUNet segmentation overlay"
                   showCompareToggle={false}
-                  caption="Authentic clinical demonstration photo (Wikimedia CC BY-SA 3.0). Switch Original, Mask, or Overlay."
+                  caption="Real WoundUNet-base8-v1 output on Wikimedia CC BY-SA 3.0 demo photo (118,601 px²)."
                 />
 
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -257,8 +260,11 @@ export default function LandingPage() {
               <div className="lg:col-span-7">
                 <ImageCanvas
                   imageSrc="/assets/clinical/wound-photography/finger-abrasion.jpg"
-                  alt="Demonstration RGB wound photograph with segmentation overlay"
-                  caption="Demonstration output: toggle Original, Mask, Overlay, or Zoom to inspect boundary alignment."
+                  maskSrc="/assets/analysis/masks/finger-abrasion-mask.png"
+                  overlaySrc="/assets/analysis/overlays/finger-abrasion-overlay.png"
+                  modelVersion="WoundUNet-base8-v1 (Lower Limb V3 demo)"
+                  alt="Demonstration RGB wound photograph with real WoundUNet segmentation overlay"
+                  caption="Real WoundUNet-base8-v1 output: toggle Original, Mask, Overlay, or Zoom to inspect boundary alignment."
                 />
               </div>
 

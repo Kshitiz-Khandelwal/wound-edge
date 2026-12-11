@@ -16,7 +16,12 @@ import {
 } from "@/components/feedback/BandageLoader";
 import { AppShell } from "@/components/layout/AppShell";
 import { PrototypeBanner } from "@/components/ui/primitives";
-import { ApiError, fetchPatientWounds, submitObservation } from "@/lib/api";
+import {
+  ApiError,
+  createWound,
+  fetchPatientWounds,
+  submitObservation,
+} from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { DEMO_WOUNDS } from "@/lib/demo-fixtures";
 import type { WoundSummary } from "@/lib/types";
@@ -173,10 +178,6 @@ function AssessmentContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!selectedWoundId) {
-      setError("Please select a registered wound before submitting.");
-      return;
-    }
     if (!file) {
       setError("Please capture or upload an RGB wound photograph.");
       return;
@@ -188,8 +189,18 @@ function AssessmentContent() {
         router.push("/analysis/demo-obs-003");
         return;
       }
+      let targetWoundId = selectedWoundId;
+      if (!targetWoundId) {
+        const autoWound = await createWound({
+          label: "Primary Wound Site",
+          anatomical_site: "Standard RGB capture",
+        });
+        targetWoundId = autoWound.id;
+        setWounds((prev) => [autoWound, ...prev]);
+        setSelectedWoundId(autoWound.id);
+      }
       const created = await submitObservation({
-        wound_id: selectedWoundId,
+        wound_id: targetWoundId,
         file,
         capture_timestamp: new Date(captureTimestamp).toISOString(),
         capture_timezone: captureTimezone,
@@ -446,7 +457,7 @@ function AssessmentContent() {
         <div className="flex items-center justify-end gap-3">
           <button
             type="submit"
-            disabled={submitting || !file || !selectedWoundId}
+            disabled={submitting || !file}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#B85E46] px-5 text-sm font-semibold text-white hover:bg-[#934632] disabled:opacity-50"
           >
             <CheckCircle2 size={16} />
