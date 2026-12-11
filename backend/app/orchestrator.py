@@ -130,12 +130,16 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
                 )
             )
 
-        # Combine real SurgWound classification + segmentation state without fabricating segmentation metrics
+        # A healing-status classifier cannot identify a wound boundary. A run is only
+        # complete for the patient-facing wound workflow when segmentation produced
+        # a genuine region and measurements.
         warnings = list(sw_pred.warnings) + list(out.warnings)
-        if sw_pred.status == "completed" and out.status == "unavailable":
-            run.status = "completed"
-        else:
-            run.status = out.status
+        run.status = out.status
+        if out.status != "completed":
+            warnings.insert(
+                0,
+                "Wound region not identified. No wound boundary, area, or measurement was created from this photograph.",
+            )
 
         run.device = sw_pred.device if sw_pred.status == "completed" else out.device
         run.classifier_version = sw_pred.model_id if sw_pred.status == "completed" else out.classifier_version
@@ -153,7 +157,15 @@ def _run_job(run_id: str, obs_id: str, validated: ValidatedImage) -> None:
         run.bounding_box = out.bounding_box  # None when segmentation is unavailable
         run.inference_time_sec = sw_pred.inference_time_sec if sw_pred.status == "completed" else out.inference_time_sec
         run.warnings_json = json.dumps(warnings)
-        run.error_message = out.error_message
+        run.error_message = (
+            out.error_message
+            if out.status == "failed"
+            else (
+                "Wound region not identified; the original photograph has been saved."
+                if out.status != "completed"
+                else None
+            )
+        )
         run.completed_at = datetime.now(timezone.utc)
 
         if out.pixel_area is not None:

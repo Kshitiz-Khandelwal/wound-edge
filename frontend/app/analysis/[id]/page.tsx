@@ -7,7 +7,6 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Cpu,
   RefreshCw,
 } from "lucide-react";
 import {
@@ -113,6 +112,11 @@ export default function LiveAnalysisPage() {
   const run = observation?.model_run ?? null;
   const calStatus = observation?.calibration?.calibration_status ?? "uncalibrated";
   const area = formatPhysicalArea(run?.physical_area_cm2 ?? null, calStatus);
+  const woundRegionIdentified = Boolean(
+    run?.execution_status === "completed" &&
+      run.mask_url &&
+      run.pixel_area != null
+  );
 
   return (
     <AppShell
@@ -161,26 +165,31 @@ export default function LiveAnalysisPage() {
               <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-editorial text-base font-bold text-[#30241F]">
-                    Analysis pipeline status
+                    Wound identification
                   </h2>
                   <StatusBadge
                     state={
-                      run?.execution_status === "completed"
+                      woundRegionIdentified
                         ? "VERIFIED"
                         : run?.execution_status === "pending"
                         ? "WATCH"
-                        : "OFFLINE"
+                        : "REVIEW"
                     }
-                    labelOverride={run?.execution_status ?? "unavailable"}
+                    labelOverride={
+                      woundRegionIdentified
+                        ? "Wound region identified"
+                        : run?.execution_status === "pending"
+                        ? "Checking photograph"
+                        : "Wound region not identified"
+                    }
                   />
                 </div>
 
-                {run?.execution_status === "unavailable" && (
+                {!woundRegionIdentified && run?.execution_status !== "pending" && (
                   <div className="flex items-start gap-2 rounded-[10px] border border-[#F0D5AF] bg-[#FDF3E7] p-3 text-xs text-[#A66B16]">
                     <AlertCircle size={15} className="mt-0.5 shrink-0" />
                     <span>
-                      {run.message ||
-                        "Model inference is currently unavailable. Your original observation and photograph have been saved safely."}
+                      No reliable wound boundary was found in this photograph. Your original image has been saved, but no wound area, measurement, or overlay was created.
                     </span>
                   </div>
                 )}
@@ -240,7 +249,7 @@ export default function LiveAnalysisPage() {
 
               <section className="rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-3">
                 <h2 className="font-editorial text-base font-bold text-[#30241F]">
-                  Measurements &amp; provenance
+                  Measurement availability
                 </h2>
                 <CalibrationStatus
                   status={calStatus}
@@ -248,7 +257,7 @@ export default function LiveAnalysisPage() {
                 />
                 <dl className="grid grid-cols-2 gap-3 text-xs pt-1">
                   <div>
-                    <dt className="text-[#6B5B53]">Estimated pixel area</dt>
+                    <dt className="text-[#6B5B53]">Wound area</dt>
                     <dd className="font-semibold text-[#30241F] tabular-nums">
                       {run?.pixel_area != null
                         ? formatPixelArea(run.pixel_area)
@@ -262,16 +271,15 @@ export default function LiveAnalysisPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6B5B53]">Model version</dt>
+                    <dt className="text-[#6B5B53]">Image record</dt>
                     <dd className="font-semibold text-[#30241F]">
-                      {run?.model_version || "None loaded"}
+                      {imageUrl ? "Original photograph saved" : "Image unavailable"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6B5B53]">Runtime device</dt>
-                    <dd className="inline-flex items-center gap-1 font-semibold text-[#30241F]">
-                      <Cpu size={12} />
-                      <span>{run?.runtime_device || "unavailable"}</span>
+                    <dt className="text-[#6B5B53]">Boundary overlay</dt>
+                    <dd className="font-semibold text-[#30241F]">
+                      {woundRegionIdentified ? "Available" : "Not available"}
                     </dd>
                   </div>
                 </dl>

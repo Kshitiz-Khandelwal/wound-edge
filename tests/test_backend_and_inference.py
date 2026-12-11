@@ -174,7 +174,7 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
         obs_id = obs_res.json()["observation_id"]
         run_id = obs_res.json()["run_id"]
 
-        # 5. Poll run until background SurgWound classification + segmentation check settles
+        # 5. A healing-status classifier does not substitute for wound identification.
         run_data = None
         for _ in range(40):
             rr = client.get(f"/api/analysis-runs/{run_id}", headers=headers1)
@@ -185,8 +185,10 @@ def test_end_to_end_auth_patient_wound_observation_sse_and_report():
             time.sleep(0.05)
 
         assert run_data is not None
+        assert run_data["status"] == "unavailable"
         assert run_data["classifier_label"] in ("Healed", "Not Healed")
         assert run_data["pixel_area"] is None  # segmentation unavailable -> never fabricated
+        assert any("Wound region not identified" in warning for warning in run_data["warnings"])
         assert "original" in run_data["available_artifacts"]
 
         # 6. SSE events stream via /api/runs/{run_id}/events
