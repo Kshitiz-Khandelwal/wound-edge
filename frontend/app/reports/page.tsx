@@ -294,31 +294,81 @@ export default function ReportsPage() {
                     : "No segmented pixel-area measurements are available yet for this wound."}
                 </div>
               ) : (
-                <div className="border border-[#DFD5C5] bg-[#F6F2E9] p-4">
-                  <p className="mb-2 text-xs font-bold text-[#350D18]">Pixel Area Over Time (px²)</p>
-                  <svg viewBox="0 0 600 160" className="h-40 w-full bg-white border border-[#DFD5C5]">
+                <div className="border border-[#DFD5C5] bg-[#F6F2E9] p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-[#350D18]">
+                      Observed Wound Pixel Area vs. Illustrative Reference Trajectory
+                    </p>
+                    <div className="flex items-center gap-4 text-[10px] text-[#6B5B53]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-block h-0.5 w-4 bg-[#B85E46]" />
+                        Observed Area (px²)
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#78836B]" />
+                        Illustrative Reference (Not Patient Data)
+                      </span>
+                    </div>
+                  </div>
+                  <svg viewBox="0 0 600 190" className="h-48 w-full bg-white border border-[#DFD5C5]">
                     {(() => {
-                      const maxPx = Math.max(...segmentedRuns.map((r) => r.model_run?.pixel_area || 0), 1);
+                      const baselinePx = segmentedRuns[0]?.model_run?.pixel_area || 1;
+                      const maxPx = Math.max(...segmentedRuns.map((r) => r.model_run?.pixel_area || 0), baselinePx, 1);
                       const pts = segmentedRuns.map((r, i) => {
-                        const x = 40 + (i / Math.max(1, segmentedRuns.length - 1)) * 520;
-                        const y = 135 - ((r.model_run?.pixel_area || 0) / maxPx) * 110;
+                        const x = 65 + (i / Math.max(1, segmentedRuns.length - 1)) * 495;
+                        const y = 145 - ((r.model_run?.pixel_area || 0) / maxPx) * 110;
                         return { x, y, r };
+                      });
+                      const refPts = segmentedRuns.map((_, i) => {
+                        const t = i / Math.max(1, segmentedRuns.length - 1);
+                        const refVal = baselinePx * Math.max(0.25, 1 - 0.65 * t);
+                        const x = 65 + t * 495;
+                        const y = 145 - (refVal / maxPx) * 110;
+                        return `${x},${y}`;
                       });
                       return (
                         <>
+                          {/* Y-axis & grid */}
+                          <line x1="65" y1="25" x2="65" y2="145" stroke="#DFD5C5" strokeWidth="1" />
+                          <line x1="65" y1="145" x2="570" y2="145" stroke="#DFD5C5" strokeWidth="1" />
+                          <text x="12" y="88" fontSize="9" fill="#6B5B53" transform="rotate(-90 12 88)" textAnchor="middle">
+                            Area (px²)
+                          </text>
+                          <text x="58" y="34" fontSize="8" fill="#6B5B53" textAnchor="end">{Math.round(maxPx).toLocaleString()}</text>
+                          <text x="58" y="147" fontSize="8" fill="#6B5B53" textAnchor="end">0</text>
+                          {/* Illustrative reference line */}
+                          <polyline
+                            fill="none"
+                            stroke="#78836B"
+                            strokeWidth="2"
+                            strokeDasharray="5 4"
+                            points={refPts.join(" ")}
+                          />
+                          {/* Observed trajectory */}
                           <polyline
                             fill="none"
                             stroke="#B85E46"
                             strokeWidth="2.5"
                             points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
                           />
-                          {pts.map((p) => (
-                            <circle key={p.r.id} cx={p.x} cy={p.y} r="4" fill="#350D18" />
+                          {pts.map((p, idx) => (
+                            <g key={p.r.id}>
+                              <circle cx={p.x} cy={p.y} r="4" fill="#350D18" />
+                              <text x={p.x} y="162" fontSize="8" fill="#6B5B53" textAnchor="middle">
+                                V{idx + 1} ({formatShortDate(p.r.capture_timestamp)})
+                              </text>
+                            </g>
                           ))}
+                          <text x="315" y="180" fontSize="9" fill="#6B5B53" textAnchor="middle">
+                            Observation Visit &amp; Date (X-Axis)
+                          </text>
                         </>
                       );
                     })()}
                   </svg>
+                  <p className="text-[10px] text-[#6B5B53]">
+                    Note: The dashed green curve is an illustrative reference trajectory anchored to Visit 1 for visual comparison only. It does not represent a clinical prognosis or real patient cohort.
+                  </p>
                 </div>
               )}
             </section>

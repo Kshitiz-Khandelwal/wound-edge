@@ -506,6 +506,31 @@ export default function DashboardPage() {
           </div>
         </form>
       </Dialog>
+
+      <section className="mt-6 rounded-[12px] border border-[#DFD5C5] bg-[#FFFFFF] p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-editorial text-lg font-bold text-[#30241F]">
+            General Wound Care &amp; Documentation Tips
+          </h2>
+          <span className="rounded-full bg-[#F6F2E9] px-2.5 py-1 text-[11px] font-medium text-[#6B5B53]">
+            Informational only
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 text-xs text-[#6B5B53]">
+          <div className="rounded-[10px] border border-[#EFE7DA] bg-[#F6F2E9]/60 p-3 space-y-1">
+            <p className="font-semibold text-[#30241F]">1. Consistent Photo Capture</p>
+            <p>Take photos in bright, even lighting from roughly the same distance and angle at each visit so longitudinal pixel-area comparisons stay meaningful.</p>
+          </div>
+          <div className="rounded-[10px] border border-[#EFE7DA] bg-[#F6F2E9]/60 p-3 space-y-1">
+            <p className="font-semibold text-[#30241F]">2. Keep Dressing Clean &amp; Dry</p>
+            <p>Follow your clinician&apos;s dressing-change schedule, wash hands before touching the area, and avoid unprescribed ointments.</p>
+          </div>
+          <div className="rounded-[10px] border border-[#EFE7DA] bg-[#F6F2E9]/60 p-3 space-y-1">
+            <p className="font-semibold text-[#30241F]">3. When to Seek Care</p>
+            <p>Contact a healthcare professional promptly if you notice spreading redness, warmth, swelling, foul odor, increased pain, or fever.</p>
+          </div>
+        </div>
+      </section>
     </AppShell>
   );
 }
